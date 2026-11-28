@@ -1,0 +1,28 @@
+{
+  "support_proxies": 252241,
+  "within_one_grid_spacing": 116890,
+  "grid_km": 2,
+  "snapshot_hours": [
+    17,
+    20,
+    23,
+    26,
+    29,
+    32,
+    35,
+    38,
+    41,
+    44,
+    47,
+    50,
+    53,
+    56,
+    59,
+    62,
+    65,
+    68
+  ],
+  "time_basis": "UTC assumed",
+  "geometry": "straight synthetic corridor",
+  "outside": "held available"
+}

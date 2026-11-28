@@ -1,0 +1,7 @@
+field,hours,covered,outside_held_available,max_station_depth_m,stations_above_030m
+houston_aggregate_100m,192,570,4324,4.403894901275635,84
+houston_aggregate_200m,192,570,4324,6.042536735534668,88
+houston_aggregate_500m,192,570,4324,3.9861562252044678,99
+houston_aggregate_1000m,192,570,4324,4.544548988342285,119
+texas_native_90m,72,4891,3,9.9140625,160
+texas_native_1000m,72,4892,2,11.7578125,115
