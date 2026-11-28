@@ -1,0 +1,73 @@
+{
+  "case": "Texas7k_20210804",
+  "geography_vintage": "2017 cartographic boundaries, 2010 ZCTA delineations",
+  "bus_ids": 6717,
+  "positive_load_buses": 4549,
+  "synthetic_service_sites": 4506,
+  "texas_counties": 254,
+  "block_groups": 15800,
+  "zctas": 1939,
+  "block_groups_with_base_load": 15797,
+  "zctas_with_base_load": 1934,
+  "statewide_base_mw": 74666.51689515579,
+  "texas_blocks": 914231,
+  "positive_weight_blocks": 506436,
+  "synthetic_fallback_blocks": 133349,
+  "empty_sites_allocated_by_land_area": 24,
+  "blocks_without_zcta": 41911,
+  "housing_plus_jobs_without_zcta": 15343,
+  "unassigned_zip_id": "UNASSIGNED",
+  "unassigned_zip_base_mw": 163.81775942404363,
+  "method": "Every bus inherits the complete Texas7k synthetic load-site shares. Where unambiguous utility territories permit a site within 25 km, its blocks use the nearest eligible site. Other blocks use the nearest statewide synthetic load site. Within sites, shares use the sum of 2010 housing units and 2017 jobs at each block. The block-group shares come directly from the existing Texas7k complete crosswalk. ZIP shares use the 2010 Census block ID to join the official LODES7 geography crosswalk. Sites with zero housing and jobs use land-area intersection. ZCTA code 99999 and uncovered fallback land map to UNASSIGNED. Both allocations include transmission-connected and distribution-connected demand. ZIP and block-group estimates represent electrical shortfall across synthetic service areas. Display polygons use 75 m simplification and Texas-clipped ZCTAs.",
+  "source_files": {
+    "zcta_shapes": {
+      "url": "https://www2.census.gov/geo/tiger/GENZ2017/shp/cb_2017_us_zcta510_500k.zip",
+      "sha256": "2c45d84e1b90bc29af6908f9714ece27a6ca56802790c0080826709c329c0234"
+    },
+    "lodes_crosswalk": {
+      "url": "https://lehd.ces.census.gov/data/lodes/LODES7/tx/tx_xwalk.csv.gz",
+      "sha256": "578de29ba5101c2e48a69c934638b0c7cc1fddbf29bb4ea4056c16088f4641a4"
+    }
+  },
+  "public_census_inputs": [
+    {
+      "file": "tx2010.pl.zip",
+      "url": "https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Texas/tx2010.pl.zip",
+      "sha256": "bb7bfb6d6cde0415be961ab15976842824884cf4b422bca6a15d9aeca9549d71"
+    },
+    {
+      "file": "cb_2017_48_bg_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2017/shp/cb_2017_48_bg_500k.zip",
+      "sha256": "f079bfb641b628a6a672d9c2331d2bf5ca9e30c323863842d5acee7504895bd5"
+    },
+    {
+      "file": "tx_wac_S000_JT00_2017.csv.gz",
+      "url": "https://lehd.ces.census.gov/data/lodes/LODES7/tx/wac/tx_wac_S000_JT00_2017.csv.gz",
+      "sha256": "2e355d463692c9428ed228baefec7dae6f6294c75ac48ef43ff0bda3c157355e"
+    }
+  ],
+  "utility_layers": [
+    {
+      "file": "IOU.geojson",
+      "query": "https://services6.arcgis.com/N6Lzvtb46cpxThhu/arcgis/rest/services/IOU/FeatureServer/300/query",
+      "feature_count": 8,
+      "sha256": "c2623ef4c7c993fd0c8a2587c0924ca410c50e266336a9cad4fd8cd559f95a0f"
+    },
+    {
+      "file": "COOP_DIST.geojson",
+      "query": "https://services6.arcgis.com/N6Lzvtb46cpxThhu/arcgis/rest/services/COOP_DIST/FeatureServer/310/query",
+      "feature_count": 68,
+      "sha256": "673e5e98d07346c188446d9f59d77543bef1b75002df3638188ee38ad065cf4f"
+    },
+    {
+      "file": "MUNI.geojson",
+      "query": "https://services6.arcgis.com/N6Lzvtb46cpxThhu/arcgis/rest/services/MUNI/FeatureServer/320/query",
+      "feature_count": 72,
+      "sha256": "0b5d392a64e48290fb5cc728c85309f686a89e6982801411dee62f07220a1029"
+    }
+  ],
+  "buses_sha256": "4d5a3331056f90dca36bd6b563bf05f032477893fc7df39e4d6a83918215063c",
+  "station_locations_sha256": "8beaab67adbad061a8a6b6ce6fcccad0792f98712874799c23d3a1b77d8feed9",
+  "historical_crosswalk_sha256": "b5be2ef2ab1b02f76e75a2def2a53b817dda600439a3543433677f46b316c6a3",
+  "allocation_sha256": "a394c335ed8cb4d0cfc05ad7f9cff697550e16ebbfe9150f2798220249f1aee7"
+}
