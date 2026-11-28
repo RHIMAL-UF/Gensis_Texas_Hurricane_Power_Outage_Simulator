@@ -1,0 +1,2346 @@
+from_bus,to_bus,circuit,wind_geometry,selected_corridor,sample_count
+1001,1064,1,straight fallback,False,35
+1001,1071,1,corrected corridor,True,29
+1001,1071,2,omitted,True,0
+1001,1064,2,omitted,False,0
+1002,1007,1,straight fallback,False,417
+1004,3133,1,straight fallback,False,210
+1005,1061,1,corrected corridor,True,24
+1007,1015,1,straight fallback,False,334
+1008,1032,1,corrected corridor,True,96
+1008,1069,1,straight fallback,False,34
+1010,1002,1,straight fallback,False,119
+1010,1030,1,straight fallback,False,330
+1010,1015,1,straight fallback,False,252
+1012,1087,1,straight fallback,False,204
+1013,1031,1,straight fallback,False,242
+1014,1047,1,straight fallback,False,147
+1014,1083,1,straight fallback,False,169
+1016,1034,1,corrected corridor,True,98
+1017,1029,1,corrected corridor,True,134
+1018,1017,1,corrected corridor,True,69
+1019,1084,1,straight fallback,False,244
+1019,1045,1,straight fallback,False,32
+1019,1071,1,corrected corridor,True,74
+1019,1040,1,straight fallback,False,206
+1020,3059,1,corrected corridor,True,59
+1020,3130,1,straight fallback,False,67
+1022,1028,1,omitted,False,0
+1022,1003,1,straight fallback,False,20
+1022,1028,2,straight fallback,False,97
+1024,1018,1,straight fallback,False,58
+1024,1090,1,straight fallback,False,58
+1025,1005,1,straight fallback,False,76
+1025,1020,1,straight fallback,False,34
+1027,1045,1,straight fallback,False,103
+1028,3109,1,straight fallback,False,17
+1029,1056,1,corrected corridor,True,110
+1030,1038,1,straight fallback,False,397
+1031,1007,1,straight fallback,False,257
+1032,1036,1,straight fallback,False,105
+1033,3050,1,corrected corridor,True,564
+1033,1081,1,corrected corridor,True,219
+1037,1071,1,corrected corridor,True,45
+1037,1017,1,straight fallback,False,31
+1038,1032,1,straight fallback,False,169
+1040,1090,1,straight fallback,False,123
+1041,1067,1,straight fallback,False,16
+1044,3019,1,straight fallback,False,159
+1045,1064,1,corrected corridor,True,37
+1046,3009,1,straight fallback,False,234
+1047,1017,1,corrected corridor,True,168
+1047,1013,1,straight fallback,False,67
+1047,1085,1,straight fallback,False,64
+1053,1081,1,corrected corridor,True,207
+1054,1056,1,corrected corridor,True,91
+1055,1003,1,straight fallback,False,33
+1055,1089,1,straight fallback,False,107
+1056,1065,1,straight fallback,False,121
+1056,1061,1,straight fallback,False,121
+1056,1027,1,straight fallback,False,67
+1058,1087,2,straight fallback,False,107
+1058,1087,1,omitted,False,0
+1061,3042,1,straight fallback,False,227
+1065,1041,1,straight fallback,False,20
+1067,1034,1,straight fallback,False,42
+1067,1005,1,straight fallback,False,36
+1068,1016,1,straight fallback,False,148
+1069,1058,1,omitted,False,0
+1069,1058,2,straight fallback,False,50
+1071,1019,2,corrected corridor,True,74
+1081,3058,1,corrected corridor,True,411
+1082,1038,1,straight fallback,False,46
+1082,1069,1,straight fallback,False,88
+1083,1038,1,straight fallback,False,85
+1083,1030,1,straight fallback,False,351
+1084,3130,1,straight fallback,False,84
+1084,1020,1,straight fallback,False,56
+1085,1086,1,straight fallback,False,140
+1086,1013,1,straight fallback,False,169
+1087,1046,1,straight fallback,False,135
+1088,1036,1,straight fallback,False,110
+1088,1068,1,straight fallback,False,159
+1089,1054,1,straight fallback,False,187
+1090,1085,1,straight fallback,False,137
+1091,2048,1,straight fallback,False,160
+2002,2101,1,corrected corridor,True,73
+2003,2047,1,straight fallback,False,17
+2007,2114,1,corrected corridor,True,89
+2007,2122,1,straight fallback,False,62
+2008,2052,1,straight fallback,False,137
+2009,2049,1,straight fallback,False,123
+2009,2082,1,straight fallback,False,53
+2010,2091,1,straight fallback,False,180
+2010,2079,1,straight fallback,False,150
+2012,2052,1,straight fallback,False,146
+2012,2041,1,corrected corridor,True,91
+2012,2123,1,corrected corridor,True,72
+2014,2029,1,straight fallback,False,136
+2014,2008,1,straight fallback,False,164
+2015,2037,1,straight fallback,False,63
+2017,2127,1,straight fallback,False,215
+2017,2096,1,corrected corridor,True,611
+2018,2093,1,corrected corridor,True,85
+2021,2002,1,corrected corridor,True,234
+2022,2001,1,straight fallback,False,61
+2022,2040,1,straight fallback,False,161
+2025,2055,1,straight fallback,False,16
+2027,2001,1,straight fallback,False,69
+2027,2090,1,straight fallback,False,123
+2028,2109,1,corrected corridor,True,75
+2028,2045,1,straight fallback,False,36
+2029,1091,1,straight fallback,False,284
+2030,2106,1,straight fallback,False,86
+2031,2048,1,straight fallback,False,175
+2031,2087,1,straight fallback,False,159
+2032,2114,1,straight fallback,False,80
+2033,5288,1,straight fallback,False,67
+2034,2043,1,corrected corridor,True,32
+2035,2091,1,straight fallback,False,187
+2035,2066,1,straight fallback,False,141
+2036,2082,1,straight fallback,False,17
+2036,2055,1,straight fallback,False,15
+2037,2065,1,corrected corridor,True,41
+2038,2003,1,corrected corridor,True,35
+2039,2086,1,straight fallback,False,61
+2039,5455,1,straight fallback,False,37
+2040,2114,1,straight fallback,False,170
+2041,2058,1,corrected corridor,True,99
+2043,2016,1,corrected corridor,True,43
+2044,2102,1,straight fallback,False,107
+2045,2020,1,straight fallback,False,9
+2046,2034,1,straight fallback,False,34
+2049,2061,1,corrected corridor,True,91
+2050,5268,1,straight fallback,False,93
+2051,2112,1,straight fallback,False,87
+2053,5362,1,straight fallback,False,112
+2054,5236,1,corrected corridor,True,193
+2055,2020,1,straight fallback,False,13
+2058,2026,1,straight fallback,False,181
+2060,2064,1,straight fallback,False,61
+2061,2010,1,corrected corridor,True,178
+2063,2046,1,straight fallback,False,36
+2064,2022,1,straight fallback,False,56
+2065,2044,1,straight fallback,False,74
+2067,2025,1,corrected corridor,True,23
+2068,2088,1,straight fallback,False,13
+2068,2067,1,straight fallback,False,100
+2069,2016,1,corrected corridor,True,61
+2069,2072,1,corrected corridor,True,56
+2069,5074,1,straight fallback,False,74
+2070,5237,1,straight fallback,False,53
+2072,2102,1,straight fallback,False,84
+2073,3079,1,straight fallback,False,138
+2073,2066,1,corrected corridor,True,109
+2077,2110,1,straight fallback,False,21
+2077,2133,1,straight fallback,False,30
+2079,2048,1,straight fallback,False,215
+2080,2051,1,straight fallback,False,69
+2081,2129,1,corrected corridor,True,92
+2081,2038,1,straight fallback,False,64
+2086,2080,1,straight fallback,False,97
+2087,2073,1,straight fallback,False,139
+2088,2070,1,straight fallback,False,23
+2090,2121,1,straight fallback,False,129
+2090,2050,1,straight fallback,False,173
+2092,2047,1,corrected corridor,True,37
+2092,2063,1,straight fallback,False,41
+2093,2012,1,corrected corridor,True,75
+2097,3096,1,straight fallback,False,256
+2098,1091,1,corrected corridor,True,40
+2101,5083,1,corrected corridor,True,143
+2102,2107,1,corrected corridor,True,20
+2106,2129,1,straight fallback,False,31
+2107,2125,1,straight fallback,False,109
+2109,2009,1,straight fallback,False,53
+2110,2037,1,straight fallback,False,30
+2111,5187,1,straight fallback,False,96
+2111,5472,1,straight fallback,False,160
+2112,2028,1,corrected corridor,True,37
+2113,8126,1,corrected corridor,True,244
+2113,2021,1,corrected corridor,True,24
+2121,2040,1,straight fallback,False,65
+2122,2032,1,straight fallback,False,103
+2122,2030,1,straight fallback,False,74
+2123,2058,1,straight fallback,False,38
+2124,2106,1,corrected corridor,True,48
+2125,5215,1,straight fallback,False,34
+2125,5078,1,straight fallback,False,71
+2126,5220,1,straight fallback,False,38
+2126,2065,1,straight fallback,False,71
+2127,2011,1,straight fallback,False,260
+2127,5164,1,straight fallback,False,1294
+2127,2054,1,straight fallback,False,835
+2128,2026,1,straight fallback,False,88
+2129,5141,1,straight fallback,False,44
+2129,2033,1,straight fallback,False,38
+2130,2108,1,corrected corridor,True,69
+2133,2080,1,straight fallback,False,124
+3001,6177,1,corrected corridor,True,214
+3002,3107,1,straight fallback,False,68
+3003,3103,1,straight fallback,False,44
+3005,3052,1,straight fallback,False,156
+3006,3049,1,straight fallback,False,73
+3007,3145,1,straight fallback,False,84
+3007,3013,1,corrected corridor,True,116
+3007,3137,1,straight fallback,False,35
+3008,3036,1,corrected corridor,True,147
+3009,3024,1,corrected corridor,True,153
+3010,3076,1,straight fallback,False,145
+3011,3012,1,straight fallback,False,97
+3011,3124,1,straight fallback,False,129
+3012,6226,1,straight fallback,False,97
+3013,3077,1,straight fallback,False,44
+3014,3124,1,corrected corridor,True,187
+3015,3121,1,straight fallback,False,28
+3015,3128,1,straight fallback,False,40
+3015,3127,1,straight fallback,False,61
+3016,3083,1,straight fallback,False,49
+3016,3131,1,corrected corridor,True,80
+3016,3103,1,straight fallback,False,36
+3018,3050,1,corrected corridor,True,459
+3018,3058,1,corrected corridor,True,299
+3021,2131,1,corrected corridor,True,88
+3023,3067,1,corrected corridor,True,208
+3023,3115,1,corrected corridor,True,188
+3024,3019,1,straight fallback,False,73
+3025,3036,1,straight fallback,False,165
+3025,3101,1,straight fallback,False,116
+3026,5395,1,corrected corridor,True,53
+3027,3102,1,straight fallback,False,53
+3029,5241,1,straight fallback,False,51
+3030,3072,1,straight fallback,False,47
+3031,3140,1,straight fallback,False,85
+3031,3070,1,straight fallback,False,80
+3032,3094,1,straight fallback,False,39
+3033,3022,1,straight fallback,False,141
+3035,3066,1,straight fallback,False,178
+3035,3025,1,straight fallback,False,119
+3036,3066,1,straight fallback,False,184
+3037,3088,1,corrected corridor,True,294
+3038,3080,1,corrected corridor,True,41
+3041,3058,1,straight fallback,False,81
+3041,3046,1,straight fallback,False,102
+3042,3064,1,straight fallback,False,88
+3046,3078,1,straight fallback,False,104
+3047,3064,1,straight fallback,False,29
+3048,5045,1,omitted,False,0
+3048,5045,2,straight fallback,False,681
+3048,5394,1,corrected corridor,True,358
+3048,5120,1,straight fallback,False,479
+3048,1079,2,corrected corridor,True,550
+3048,1079,1,omitted,True,0
+3049,3023,1,straight fallback,False,68
+3049,3021,1,straight fallback,False,74
+3051,1012,1,straight fallback,False,236
+3052,3107,1,straight fallback,False,87
+3052,3093,1,straight fallback,False,200
+3053,3088,1,omitted,True,0
+3053,3088,2,corrected corridor,True,156
+3054,3031,1,straight fallback,False,70
+3058,3053,1,corrected corridor,True,273
+3059,3111,1,corrected corridor,True,41
+3064,3141,1,corrected corridor,True,50
+3066,3142,1,straight fallback,False,163
+3067,3141,1,corrected corridor,True,48
+3067,3070,1,straight fallback,False,63
+3067,3094,1,straight fallback,False,65
+3069,3077,1,straight fallback,False,85
+3069,3140,1,straight fallback,False,29
+3070,3131,1,straight fallback,False,23
+3072,3040,1,corrected corridor,True,91
+3073,3076,1,straight fallback,False,89
+3073,4002,1,corrected corridor,True,176
+3075,3138,1,straight fallback,False,160
+3077,3131,1,corrected corridor,True,63
+3077,3099,1,straight fallback,False,31
+3078,3037,1,corrected corridor,True,41
+3078,3133,1,straight fallback,False,98
+3082,3053,1,straight fallback,False,50
+3082,3046,1,straight fallback,False,103
+3085,3022,1,corrected corridor,True,66
+3085,3038,1,corrected corridor,True,25
+3085,3128,1,straight fallback,False,14
+3089,5334,1,straight fallback,False,94
+3091,3125,1,straight fallback,False,25
+3093,3010,1,straight fallback,False,124
+3099,3100,1,corrected corridor,True,77
+3099,3032,1,straight fallback,False,29
+3100,3102,1,corrected corridor,True,51
+3102,3091,1,straight fallback,False,21
+3104,3101,1,straight fallback,False,74
+3108,3147,1,straight fallback,False,73
+3108,6065,1,straight fallback,False,109
+3109,3097,1,straight fallback,False,22
+3111,3042,1,straight fallback,False,44
+3114,3019,1,straight fallback,False,71
+3114,3030,1,straight fallback,False,109
+3114,3019,2,omitted,False,0
+3115,2074,1,straight fallback,False,27
+3116,3115,1,straight fallback,False,87
+3116,3136,1,straight fallback,False,62
+3121,3145,1,corrected corridor,True,121
+3121,3129,1,corrected corridor,True,39
+3123,3073,1,corrected corridor,True,65
+3125,3100,1,straight fallback,False,67
+3126,6059,1,corrected corridor,True,91
+3126,3005,1,straight fallback,False,118
+3126,3123,1,corrected corridor,True,127
+3129,3047,1,straight fallback,False,45
+3130,1044,1,straight fallback,False,186
+3132,3144,1,straight fallback,False,90
+3132,3075,1,straight fallback,False,162
+3133,3096,1,straight fallback,False,89
+3134,3079,1,straight fallback,False,98
+3136,3033,1,straight fallback,False,14
+3137,3094,1,straight fallback,False,38
+3137,3083,1,straight fallback,False,34
+3138,3146,1,straight fallback,False,152
+3138,3142,1,straight fallback,False,136
+3139,3016,1,corrected corridor,True,121
+3139,3040,1,corrected corridor,True,79
+3140,3008,1,straight fallback,False,115
+3141,3127,1,straight fallback,False,24
+3141,3003,1,straight fallback,False,10
+3142,3072,1,straight fallback,False,105
+3143,3008,1,corrected corridor,True,94
+3144,3143,1,corrected corridor,True,95
+3145,3006,1,straight fallback,False,71
+3146,3009,1,straight fallback,False,146
+3147,3029,1,straight fallback,False,63
+4002,3119,1,corrected corridor,True,118
+4003,4040,1,straight fallback,False,82
+4006,4011,1,straight fallback,False,111
+4006,4197,1,straight fallback,False,42
+4007,4027,1,corrected corridor,True,18
+4007,4034,1,corrected corridor,True,36
+4007,4122,1,straight fallback,False,19
+4008,6112,1,corrected corridor,True,73
+4008,6346,1,straight fallback,False,48
+4011,4185,1,straight fallback,False,128
+4012,4103,1,straight fallback,False,133
+4012,4121,1,straight fallback,False,69
+4012,4171,1,straight fallback,False,103
+4013,4089,1,corrected corridor,True,98
+4013,4122,1,corrected corridor,True,16
+4014,4131,1,straight fallback,False,391
+4014,3050,1,straight fallback,False,548
+4014,4004,1,straight fallback,False,285
+4016,4023,1,straight fallback,False,65
+4017,4123,1,straight fallback,False,33
+4017,4087,1,straight fallback,False,23
+4018,4037,1,straight fallback,False,56
+4019,4121,1,straight fallback,False,43
+4019,4067,2,straight fallback,False,62
+4019,4067,1,omitted,False,0
+4020,4123,1,straight fallback,False,33
+4021,4167,1,straight fallback,False,39
+4022,4005,1,straight fallback,False,113
+4025,4117,1,straight fallback,False,20
+4027,4088,1,omitted,False,0
+4027,4088,2,straight fallback,False,18
+4028,7274,1,omitted,False,0
+4028,7043,1,straight fallback,False,67
+4028,7274,2,straight fallback,False,13
+4029,6253,1,corrected corridor,True,81
+4031,4043,1,straight fallback,False,170
+4033,4190,1,straight fallback,False,16
+4033,4147,1,omitted,False,0
+4033,4101,1,corrected corridor,True,73
+4033,4147,2,straight fallback,False,67
+4034,4154,1,straight fallback,False,102
+4034,4012,1,corrected corridor,True,87
+4035,4150,1,corrected corridor,True,52
+4036,4189,1,straight fallback,False,126
+4037,4054,1,straight fallback,False,52
+4038,4125,1,straight fallback,False,87
+4038,4178,1,straight fallback,False,68
+4039,4151,1,omitted,True,0
+4039,4151,3,corrected corridor,True,358
+4039,4151,2,omitted,True,0
+4043,4119,1,corrected corridor,True,50
+4044,4119,1,straight fallback,False,18
+4048,4155,1,omitted,False,0
+4048,4154,1,straight fallback,False,27
+4048,4155,2,straight fallback,False,22
+4049,4194,1,omitted,False,0
+4049,4194,2,straight fallback,False,25
+4051,4020,2,straight fallback,False,109
+4051,4020,1,omitted,False,0
+4051,4032,1,straight fallback,False,45
+4053,4191,2,straight fallback,False,156
+4053,4152,1,corrected corridor,True,62
+4053,4191,1,omitted,False,0
+4053,4152,2,omitted,True,0
+4054,4038,1,corrected corridor,True,58
+4055,4109,1,straight fallback,False,47
+4055,4078,1,omitted,False,0
+4055,4078,2,straight fallback,False,31
+4055,4145,2,straight fallback,False,25
+4055,4145,1,omitted,False,0
+4056,4158,1,corrected corridor,True,58
+4056,4181,1,corrected corridor,True,38
+4057,4145,1,corrected corridor,True,38
+4057,4145,2,omitted,True,0
+4064,4104,2,corrected corridor,True,42
+4064,4104,1,omitted,True,0
+4064,4099,1,omitted,False,0
+4064,4035,1,corrected corridor,True,20
+4064,4099,2,straight fallback,False,64
+4066,4107,1,omitted,False,0
+4066,4068,1,straight fallback,False,53
+4066,4107,2,straight fallback,False,21
+4068,4103,1,straight fallback,False,52
+4068,4186,1,corrected corridor,True,76
+4069,4064,1,straight fallback,False,21
+4069,4072,1,corrected corridor,True,36
+4070,4183,1,straight fallback,False,216
+4070,4192,1,omitted,False,0
+4070,4192,2,straight fallback,False,64
+4072,4168,1,omitted,True,0
+4072,4168,2,corrected corridor,True,19
+4072,4156,1,straight fallback,False,27
+4073,4183,1,corrected corridor,True,237
+4073,4039,1,omitted,False,0
+4073,4041,2,omitted,True,0
+4073,4039,2,straight fallback,False,10
+4073,4041,1,corrected corridor,True,88
+4074,4040,3,omitted,False,0
+4074,4040,2,straight fallback,False,10
+4074,4040,1,omitted,False,0
+4078,4180,1,corrected corridor,True,84
+4079,4040,2,straight fallback,False,31
+4079,4157,1,corrected corridor,True,23
+4079,4040,1,omitted,False,0
+4079,4040,3,omitted,False,0
+4079,4157,2,omitted,True,0
+4080,4181,1,straight fallback,False,134
+4080,4151,1,straight fallback,False,226
+4081,4017,1,omitted,False,0
+4081,4017,2,straight fallback,False,14
+4086,4049,1,straight fallback,False,38
+4086,4106,1,straight fallback,False,90
+4088,4042,1,straight fallback,False,21
+4088,4042,2,omitted,False,0
+4089,4021,1,straight fallback,False,50
+4089,4194,1,corrected corridor,True,67
+4099,4037,1,straight fallback,False,66
+4100,4120,1,straight fallback,False,7
+4102,4171,1,straight fallback,False,43
+4102,4171,2,omitted,False,0
+4103,4003,1,omitted,False,0
+4103,4003,2,straight fallback,False,57
+4106,4071,1,straight fallback,False,37
+4107,4042,1,omitted,False,0
+4107,4042,2,straight fallback,False,20
+4107,4013,1,corrected corridor,True,56
+4108,4057,2,corrected corridor,True,18
+4108,4057,1,omitted,True,0
+4109,4156,1,straight fallback,False,19
+4110,4086,1,straight fallback,False,67
+4110,4171,1,straight fallback,False,119
+4111,4067,1,straight fallback,False,23
+4112,4141,2,omitted,False,0
+4112,4141,1,straight fallback,False,45
+4113,4004,1,straight fallback,False,106
+4114,4005,1,straight fallback,False,106
+4117,4172,1,straight fallback,False,61
+4117,4016,1,straight fallback,False,70
+4120,4078,1,straight fallback,False,17
+4122,4157,2,corrected corridor,True,21
+4122,4157,1,omitted,True,0
+4123,4180,1,corrected corridor,True,87
+4124,4112,2,omitted,False,0
+4124,4112,1,straight fallback,False,131
+4126,4102,2,straight fallback,False,28
+4126,4102,1,omitted,False,0
+4127,4051,1,straight fallback,False,83
+4128,4003,1,straight fallback,False,88
+4128,4124,2,straight fallback,False,139
+4128,4124,1,omitted,False,0
+4129,4130,1,straight fallback,False,80
+4129,4176,1,straight fallback,False,126
+4130,4179,1,straight fallback,False,74
+4131,6308,1,straight fallback,False,173
+4131,4024,1,corrected corridor,True,201
+4132,4143,1,corrected corridor,True,83
+4132,4036,1,corrected corridor,True,142
+4139,4169,1,straight fallback,False,47
+4139,4144,1,straight fallback,False,47
+4139,4118,1,straight fallback,False,78
+4140,4080,1,straight fallback,False,197
+4140,4151,1,corrected corridor,True,96
+4140,4196,1,corrected corridor,True,384
+4141,4165,1,corrected corridor,True,81
+4141,4032,1,straight fallback,False,79
+4144,4127,1,straight fallback,False,112
+4145,4104,1,corrected corridor,True,27
+4146,4196,1,omitted,False,0
+4146,4113,1,straight fallback,False,82
+4146,4073,1,straight fallback,False,498
+4146,4196,2,straight fallback,False,113
+4147,4031,1,straight fallback,False,84
+4148,4118,1,straight fallback,False,132
+4148,4179,1,straight fallback,False,169
+4149,4018,1,straight fallback,False,60
+4149,4182,1,straight fallback,False,52
+4150,4100,2,corrected corridor,True,14
+4150,4100,1,omitted,True,0
+4150,4020,1,straight fallback,False,28
+4150,4020,2,omitted,False,0
+4151,4158,1,corrected corridor,True,285
+4152,4009,1,omitted,False,0
+4152,4009,2,straight fallback,False,36
+4155,4074,1,straight fallback,False,54
+4156,4087,1,corrected corridor,True,23
+4159,4168,3,straight fallback,False,3
+4159,4168,1,omitted,False,0
+4159,4168,2,omitted,False,0
+4159,4168,4,omitted,False,0
+4164,4155,1,straight fallback,False,28
+4164,4119,1,corrected corridor,True,167
+4165,4009,2,straight fallback,False,21
+4165,4009,1,omitted,False,0
+4168,4100,2,omitted,False,0
+4168,4100,3,omitted,False,0
+4168,4100,1,straight fallback,False,12
+4169,4099,2,corrected corridor,True,62
+4169,4099,1,omitted,True,0
+4170,4108,1,straight fallback,False,33
+4172,6346,1,corrected corridor,True,49
+4173,4149,1,straight fallback,False,108
+4175,4101,1,straight fallback,False,79
+4176,4175,1,straight fallback,False,90
+4178,6253,1,straight fallback,False,109
+4180,4170,1,corrected corridor,True,33
+4183,4080,1,straight fallback,False,407
+4184,4194,1,omitted,True,0
+4184,4194,2,corrected corridor,True,44
+4185,4044,1,corrected corridor,True,129
+4186,4167,1,straight fallback,False,60
+4186,4111,1,straight fallback,False,35
+4187,4189,1,straight fallback,False,119
+4187,4022,1,straight fallback,False,103
+4188,3119,1,corrected corridor,True,144
+4188,4015,1,straight fallback,False,189
+4189,4143,1,straight fallback,False,114
+4190,4114,1,straight fallback,False,16
+4190,4114,2,omitted,False,0
+4191,4184,2,straight fallback,False,83
+4191,4184,1,omitted,False,0
+4192,4073,1,corrected corridor,True,290
+4193,4126,1,omitted,True,0
+4193,4126,2,corrected corridor,True,35
+4193,4126,3,omitted,True,0
+4194,4067,1,omitted,False,0
+4194,4067,2,omitted,False,0
+4194,4067,3,straight fallback,False,32
+4195,6239,1,corrected corridor,True,639
+4197,4101,1,corrected corridor,True,83
+5003,5181,1,corrected corridor,True,17
+5003,5436,1,corrected corridor,True,33
+5004,5426,1,straight fallback,False,76
+5005,5435,1,straight fallback,False,54
+5006,5072,1,omitted,False,0
+5006,5072,2,omitted,False,0
+5006,5294,1,corrected corridor,True,36
+5006,5072,3,straight fallback,False,9
+5007,5012,1,straight fallback,False,11
+5010,5096,1,omitted,False,0
+5010,5096,2,straight fallback,False,17
+5011,5054,1,straight fallback,False,75
+5012,5017,1,corrected corridor,True,48
+5013,5101,1,straight fallback,False,58
+5013,5226,1,straight fallback,False,54
+5014,5455,1,straight fallback,False,55
+5014,2015,1,straight fallback,False,70
+5015,5164,1,corrected corridor,True,106
+5015,5479,1,corrected corridor,True,136
+5017,5315,1,straight fallback,False,38
+5018,5236,1,omitted,True,0
+5018,5413,1,corrected corridor,True,141
+5018,5236,2,corrected corridor,True,153
+5019,5176,1,straight fallback,False,56
+5021,5413,1,corrected corridor,True,232
+5021,5401,1,corrected corridor,True,122
+5022,5441,2,omitted,False,0
+5022,5441,1,straight fallback,False,45
+5024,5182,1,straight fallback,False,21
+5025,5473,2,omitted,False,0
+5025,5473,1,straight fallback,False,43
+5026,5104,2,straight fallback,False,18
+5026,5104,1,omitted,False,0
+5026,5375,1,corrected corridor,True,13
+5027,5098,1,straight fallback,False,29
+5027,5469,1,omitted,False,0
+5027,5481,1,straight fallback,False,27
+5027,5469,2,straight fallback,False,21
+5028,5233,1,straight fallback,False,16
+5028,5478,1,straight fallback,False,28
+5029,5142,1,straight fallback,False,48
+5030,5430,1,corrected corridor,True,43
+5031,5296,1,straight fallback,False,34
+5032,5228,2,omitted,True,0
+5032,5228,1,corrected corridor,True,30
+5032,5090,1,corrected corridor,True,30
+5033,5350,1,straight fallback,False,74
+5033,5384,1,straight fallback,False,23
+5033,5047,1,corrected corridor,True,166
+5034,5313,2,omitted,True,0
+5034,5313,3,corrected corridor,True,15
+5034,5313,1,omitted,True,0
+5043,5152,1,corrected corridor,True,60
+5043,5284,1,corrected corridor,True,76
+5044,5153,1,straight fallback,False,41
+5044,5153,2,omitted,False,0
+5045,5120,1,straight fallback,False,306
+5047,5444,1,straight fallback,False,46
+5047,5260,1,corrected corridor,True,188
+5047,5179,1,corrected corridor,True,223
+5049,5304,1,corrected corridor,True,142
+5049,8074,1,corrected corridor,True,592
+5049,5350,1,corrected corridor,True,169
+5049,2113,1,corrected corridor,True,221
+5052,8124,1,corrected corridor,True,96
+5052,8038,1,corrected corridor,True,149
+5053,5357,1,omitted,False,0
+5053,5357,2,straight fallback,False,15
+5054,5223,1,straight fallback,False,54
+5055,5196,1,corrected corridor,True,75
+5055,5018,1,corrected corridor,True,82
+5059,5426,1,straight fallback,False,51
+5060,8065,1,straight fallback,False,38
+5063,5401,1,corrected corridor,True,207
+5063,5304,1,corrected corridor,True,189
+5063,5015,1,corrected corridor,True,66
+5064,5125,3,straight fallback,False,12
+5064,5125,2,omitted,False,0
+5064,5125,1,omitted,False,0
+5064,5125,4,omitted,False,0
+5070,5128,1,straight fallback,False,14
+5071,5359,1,corrected corridor,True,61
+5074,5147,1,corrected corridor,True,57
+5074,5331,1,straight fallback,False,37
+5075,5267,1,straight fallback,False,160
+5075,5377,1,straight fallback,False,179
+5079,5138,1,omitted,False,0
+5079,5138,2,straight fallback,False,24
+5080,5328,1,straight fallback,False,63
+5081,5377,1,straight fallback,False,14
+5081,5163,1,straight fallback,False,51
+5082,5440,1,straight fallback,False,10
+5082,5330,1,corrected corridor,True,21
+5082,5086,1,corrected corridor,True,22
+5083,5295,1,straight fallback,False,27
+5083,5464,1,straight fallback,False,47
+5083,5322,1,corrected corridor,True,169
+5085,5468,1,corrected corridor,True,13
+5086,5210,1,corrected corridor,True,38
+5086,5177,1,corrected corridor,True,28
+5086,5447,1,corrected corridor,True,32
+5087,5345,1,corrected corridor,True,57
+5087,5348,1,corrected corridor,True,48
+5088,5393,1,straight fallback,False,61
+5088,5290,1,straight fallback,False,32
+5090,5122,1,straight fallback,False,20
+5090,5230,1,straight fallback,False,13
+5090,5311,1,straight fallback,False,16
+5091,5257,1,straight fallback,False,49
+5092,5186,1,corrected corridor,True,54
+5093,5434,1,omitted,False,0
+5093,5291,1,straight fallback,False,30
+5093,5434,2,straight fallback,False,20
+5094,5381,1,straight fallback,False,43
+5096,5412,1,straight fallback,False,23
+5097,5028,2,straight fallback,False,12
+5097,5028,1,omitted,False,0
+5097,5125,2,straight fallback,False,10
+5097,5125,1,omitted,False,0
+5098,5475,1,corrected corridor,True,87
+5098,5453,1,corrected corridor,True,70
+5099,5339,1,straight fallback,False,26
+5099,5195,1,straight fallback,False,30
+5100,5352,2,omitted,False,0
+5100,5352,1,straight fallback,False,7
+5102,5304,1,straight fallback,False,55
+5103,5072,4,omitted,False,0
+5103,5072,2,omitted,False,0
+5103,5072,1,omitted,False,0
+5103,5072,5,omitted,False,0
+5103,5130,1,omitted,False,0
+5103,5130,2,straight fallback,False,15
+5103,5072,3,straight fallback,False,15
+5104,5480,2,omitted,True,0
+5104,5199,1,corrected corridor,True,50
+5104,5480,4,corrected corridor,True,31
+5104,5480,3,omitted,True,0
+5104,5480,1,omitted,True,0
+5105,5422,1,corrected corridor,True,35
+5105,5253,1,corrected corridor,True,44
+5105,5148,1,corrected corridor,True,15
+5108,5266,1,omitted,False,0
+5108,5266,2,straight fallback,False,19
+5108,5353,2,straight fallback,False,14
+5108,5353,1,omitted,False,0
+5109,5333,1,corrected corridor,True,21
+5110,5200,1,corrected corridor,True,45
+5111,5289,1,omitted,False,0
+5111,5289,2,straight fallback,False,11
+5111,5372,1,straight fallback,False,12
+5112,5246,1,straight fallback,False,75
+5112,5133,1,straight fallback,False,125
+5113,5218,1,straight fallback,False,62
+5113,5195,1,straight fallback,False,67
+5114,5222,1,straight fallback,False,68
+5115,5421,1,straight fallback,False,25
+5116,5224,2,straight fallback,False,26
+5116,5224,1,omitted,False,0
+5116,5072,2,straight fallback,False,14
+5116,5072,1,omitted,False,0
+5117,5216,1,straight fallback,False,11
+5117,5409,1,straight fallback,False,21
+5118,5456,1,straight fallback,False,99
+5119,5205,1,straight fallback,False,44
+5120,5239,1,straight fallback,False,208
+5121,5073,1,straight fallback,False,37
+5122,5252,1,straight fallback,False,33
+5122,5308,1,corrected corridor,True,47
+5125,5330,2,straight fallback,False,11
+5125,5330,1,omitted,False,0
+5126,5386,1,corrected corridor,True,34
+5126,5309,1,corrected corridor,True,29
+5126,5252,1,corrected corridor,True,16
+5127,5231,1,straight fallback,False,115
+5128,5467,1,straight fallback,False,16
+5128,5214,1,straight fallback,False,14
+5129,5240,1,straight fallback,False,87
+5131,5279,1,straight fallback,False,54
+5131,6107,1,corrected corridor,True,211
+5131,5410,1,corrected corridor,True,74
+5133,5005,1,straight fallback,False,61
+5134,5008,1,straight fallback,False,101
+5135,5264,1,corrected corridor,True,75
+5136,2060,1,straight fallback,False,42
+5136,5288,1,straight fallback,False,56
+5137,5388,1,corrected corridor,True,50
+5137,5451,1,straight fallback,False,275
+5138,5071,1,straight fallback,False,37
+5139,5233,1,corrected corridor,True,60
+5139,5183,1,straight fallback,False,13
+5140,5024,1,straight fallback,False,27
+5140,5466,1,straight fallback,False,10
+5141,5408,1,straight fallback,False,51
+5142,5080,1,corrected corridor,True,55
+5142,5466,1,corrected corridor,True,119
+5143,5064,3,omitted,False,0
+5143,5064,1,omitted,False,0
+5143,5216,1,straight fallback,False,31
+5143,5064,2,straight fallback,False,11
+5144,5314,1,straight fallback,False,86
+5145,5323,3,corrected corridor,True,17
+5145,5323,1,omitted,True,0
+5145,5251,2,omitted,False,0
+5145,5323,2,omitted,True,0
+5145,5251,1,straight fallback,False,16
+5146,5412,1,straight fallback,False,26
+5146,5149,1,corrected corridor,True,48
+5146,5152,1,omitted,True,0
+5146,5152,2,corrected corridor,True,12
+5147,5224,1,straight fallback,False,36
+5147,5188,1,straight fallback,False,22
+5148,5457,1,corrected corridor,True,44
+5148,5335,1,corrected corridor,True,16
+5149,5309,1,corrected corridor,True,20
+5150,5432,1,straight fallback,False,202
+5154,5247,1,straight fallback,False,52
+5154,5151,1,straight fallback,False,56
+5155,5135,1,corrected corridor,True,91
+5155,5134,1,straight fallback,False,67
+5156,5013,1,straight fallback,False,47
+5157,5194,1,corrected corridor,True,25
+5157,5085,1,straight fallback,False,23
+5159,5123,1,straight fallback,False,58
+5160,5078,1,straight fallback,False,29
+5161,5272,1,corrected corridor,True,29
+5161,5356,1,corrected corridor,True,49
+5161,5181,1,corrected corridor,True,39
+5162,5437,1,straight fallback,False,36
+5162,5211,1,straight fallback,False,77
+5163,5235,1,straight fallback,False,51
+5163,5132,1,straight fallback,False,32
+5164,5464,1,corrected corridor,True,74
+5164,5204,1,corrected corridor,True,237
+5165,5007,1,corrected corridor,True,11
+5165,5160,1,straight fallback,False,15
+5168,5311,1,straight fallback,False,16
+5168,5203,1,corrected corridor,True,46
+5168,5245,1,corrected corridor,True,60
+5169,5135,1,straight fallback,False,77
+5171,5174,1,straight fallback,False,41
+5171,5091,1,straight fallback,False,31
+5173,5053,1,omitted,False,0
+5173,5053,2,straight fallback,False,11
+5173,5130,2,straight fallback,False,12
+5173,5130,1,omitted,False,0
+5173,5203,1,corrected corridor,True,37
+5175,5370,1,corrected corridor,True,25
+5175,5165,1,corrected corridor,True,16
+5175,5370,2,omitted,True,0
+5175,5165,3,omitted,True,0
+5175,5165,2,omitted,True,0
+5176,5110,1,straight fallback,False,50
+5177,5287,1,corrected corridor,True,35
+5177,5186,2,omitted,True,0
+5177,5186,1,corrected corridor,True,74
+5178,5354,1,corrected corridor,True,56
+5179,8043,1,corrected corridor,True,162
+5179,5380,1,straight fallback,False,91
+5179,8057,1,corrected corridor,True,188
+5180,5485,1,corrected corridor,True,34
+5181,5152,1,omitted,True,0
+5181,5152,2,corrected corridor,True,17
+5182,5314,1,straight fallback,False,91
+5183,5224,1,straight fallback,False,14
+5184,5373,1,corrected corridor,True,49
+5185,5044,1,corrected corridor,True,42
+5185,5044,2,omitted,True,0
+5185,5218,1,straight fallback,False,35
+5186,5355,2,corrected corridor,True,45
+5186,5355,1,omitted,True,0
+5187,5056,1,straight fallback,False,99
+5188,5253,1,corrected corridor,True,54
+5188,5203,1,straight fallback,False,19
+5188,5234,1,corrected corridor,True,46
+5189,5352,2,omitted,True,0
+5189,5272,1,straight fallback,False,5
+5189,5230,1,straight fallback,False,7
+5189,5352,1,corrected corridor,True,13
+5190,5430,1,corrected corridor,True,168
+5190,5264,1,straight fallback,False,118
+5190,5255,1,straight fallback,False,106
+5191,5407,1,straight fallback,False,58
+5191,5151,1,corrected corridor,True,58
+5191,5127,1,straight fallback,False,57
+5191,5112,1,straight fallback,False,58
+5192,5279,1,straight fallback,False,187
+5194,5462,1,corrected corridor,True,20
+5194,5376,1,straight fallback,False,8
+5194,5330,1,corrected corridor,True,59
+5195,5175,1,straight fallback,False,25
+5196,5204,1,corrected corridor,True,141
+5197,5056,1,corrected corridor,True,75
+5197,5150,1,straight fallback,False,24
+5199,5375,1,corrected corridor,True,27
+5199,5438,1,straight fallback,False,10
+5202,5381,1,straight fallback,False,66
+5203,5111,1,straight fallback,False,13
+5204,5413,1,corrected corridor,True,180
+5205,5153,1,corrected corridor,True,55
+5205,5153,2,omitted,True,0
+5209,5246,1,straight fallback,False,46
+5210,5233,1,straight fallback,False,19
+5210,5428,1,straight fallback,False,11
+5211,5275,1,straight fallback,False,44
+5211,5327,1,straight fallback,False,41
+5212,5256,1,corrected corridor,True,84
+5213,5003,1,corrected corridor,True,12
+5213,5250,1,corrected corridor,True,40
+5214,5032,1,corrected corridor,True,16
+5214,5229,1,corrected corridor,True,27
+5215,5277,1,straight fallback,False,67
+5216,5443,1,straight fallback,False,14
+5216,5442,1,straight fallback,False,8
+5217,5310,1,straight fallback,False,12
+5217,5310,2,omitted,False,0
+5217,5433,1,corrected corridor,True,32
+5218,5017,1,straight fallback,False,35
+5219,5371,1,corrected corridor,True,57
+5219,5114,1,corrected corridor,True,64
+5220,5113,1,straight fallback,False,41
+5221,5081,1,straight fallback,False,37
+5221,5411,1,straight fallback,False,58
+5222,5426,1,omitted,False,0
+5222,5426,2,straight fallback,False,53
+5223,5275,1,straight fallback,False,91
+5225,5259,1,straight fallback,False,24
+5226,5129,1,straight fallback,False,70
+5227,5354,1,corrected corridor,True,75
+5227,5114,1,corrected corridor,True,66
+5227,5076,1,straight fallback,False,39
+5229,5100,2,corrected corridor,True,7
+5229,5309,1,corrected corridor,True,27
+5229,5100,1,omitted,True,0
+5230,5478,1,corrected corridor,True,41
+5231,5101,1,straight fallback,False,144
+5232,5251,1,corrected corridor,True,46
+5232,5442,1,corrected corridor,True,45
+5233,5339,1,straight fallback,False,38
+5234,5296,1,corrected corridor,True,54
+5234,5296,2,omitted,True,0
+5235,5271,1,straight fallback,False,102
+5236,5394,1,corrected corridor,True,295
+5239,6210,1,straight fallback,False,288
+5244,5442,1,corrected corridor,True,37
+5244,5306,1,corrected corridor,True,71
+5245,5254,1,corrected corridor,True,53
+5245,5339,1,straight fallback,False,25
+5247,5209,1,straight fallback,False,48
+5248,5483,1,corrected corridor,True,25
+5248,5457,1,corrected corridor,True,14
+5248,5428,1,straight fallback,False,19
+5249,5022,2,omitted,False,0
+5249,5022,1,straight fallback,False,23
+5250,5100,1,corrected corridor,True,16
+5250,5385,4,omitted,True,0
+5250,5385,2,omitted,True,0
+5250,5385,3,corrected corridor,True,19
+5250,5385,1,omitted,True,0
+5250,5100,3,omitted,True,0
+5250,5100,2,omitted,True,0
+5251,5478,1,omitted,False,0
+5251,5478,2,straight fallback,False,17
+5252,5340,1,corrected corridor,True,40
+5252,5436,1,straight fallback,False,9
+5254,5420,2,omitted,False,0
+5254,5457,1,corrected corridor,True,46
+5254,5332,1,corrected corridor,True,55
+5254,5420,1,straight fallback,False,26
+5255,5200,1,straight fallback,False,50
+5256,5427,1,straight fallback,False,47
+5257,5256,1,straight fallback,False,20
+5257,5087,1,straight fallback,False,43
+5258,5178,1,straight fallback,False,37
+5259,5412,1,straight fallback,False,23
+5260,5045,1,straight fallback,False,120
+5261,5246,1,straight fallback,False,31
+5264,5471,1,straight fallback,False,66
+5265,5016,3,straight fallback,False,17
+5265,5016,2,omitted,False,0
+5265,5016,1,omitted,False,0
+5267,5466,1,straight fallback,False,63
+5268,5288,1,straight fallback,False,57
+5270,5437,1,corrected corridor,True,64
+5270,5474,1,corrected corridor,True,51
+5270,5389,1,corrected corridor,True,79
+5271,5390,1,straight fallback,False,55
+5271,5159,1,straight fallback,False,142
+5273,5422,1,corrected corridor,True,20
+5273,5339,1,corrected corridor,True,47
+5274,5374,1,corrected corridor,True,41
+5274,5329,1,corrected corridor,True,48
+5274,5109,1,corrected corridor,True,26
+5275,5476,1,corrected corridor,True,108
+5276,5201,1,straight fallback,False,36
+5277,5315,1,straight fallback,False,69
+5277,5095,1,straight fallback,False,27
+5279,5358,1,corrected corridor,True,179
+5280,5461,1,corrected corridor,True,32
+5280,5278,1,corrected corridor,True,20
+5284,5454,1,straight fallback,False,50
+5285,2039,1,straight fallback,False,57
+5285,2053,1,straight fallback,False,76
+5286,5046,1,straight fallback,False,84
+5286,5231,1,straight fallback,False,142
+5286,5112,1,straight fallback,False,138
+5287,5266,1,straight fallback,False,22
+5289,5006,2,straight fallback,False,8
+5289,5006,1,omitted,False,0
+5289,5436,2,straight fallback,False,6
+5289,5436,1,omitted,False,0
+5290,5345,1,corrected corridor,True,61
+5290,5154,1,straight fallback,False,54
+5291,5292,1,corrected corridor,True,26
+5291,5438,1,corrected corridor,True,51
+5292,5312,1,straight fallback,False,29
+5292,5249,2,omitted,False,0
+5292,5249,1,straight fallback,False,24
+5293,5338,1,corrected corridor,True,54
+5293,5402,2,corrected corridor,True,47
+5293,5338,2,omitted,True,0
+5293,5402,1,omitted,True,0
+5294,5009,1,straight fallback,False,12
+5294,5149,1,straight fallback,False,11
+5295,5444,1,corrected corridor,True,286
+5296,5400,1,straight fallback,False,28
+5304,5295,1,straight fallback,False,26
+5305,5096,1,straight fallback,False,23
+5305,5096,3,omitted,False,0
+5305,5096,2,omitted,False,0
+5306,5022,2,straight fallback,False,35
+5306,5022,1,omitted,False,0
+5306,5172,1,corrected corridor,True,44
+5307,5341,1,straight fallback,False,14
+5307,5341,2,omitted,False,0
+5307,5224,1,straight fallback,False,22
+5308,5258,1,straight fallback,False,33
+5308,5178,1,corrected corridor,True,36
+5310,5438,1,straight fallback,False,42
+5310,5339,1,corrected corridor,True,43
+5310,5379,1,straight fallback,False,11
+5311,5009,1,straight fallback,False,11
+5312,5030,1,corrected corridor,True,42
+5313,5228,3,omitted,False,0
+5313,5228,2,straight fallback,False,20
+5313,5228,1,omitted,False,0
+5314,5127,1,straight fallback,False,95
+5316,5354,1,corrected corridor,True,37
+5316,5161,1,straight fallback,False,14
+5316,5158,2,corrected corridor,True,16
+5316,5158,1,omitted,True,0
+5317,5260,1,corrected corridor,True,20
+5322,5063,1,corrected corridor,True,62
+5322,5384,1,corrected corridor,True,74
+5323,5425,2,corrected corridor,True,35
+5323,5425,1,omitted,True,0
+5327,5201,1,straight fallback,False,49
+5329,5032,1,corrected corridor,True,13
+5330,5433,1,corrected corridor,True,39
+5332,5093,1,straight fallback,False,37
+5333,5212,1,corrected corridor,True,47
+5333,5157,1,omitted,False,0
+5333,5157,2,straight fallback,False,31
+5334,5484,1,straight fallback,False,111
+5334,5118,1,straight fallback,False,97
+5335,5425,1,corrected corridor,True,30
+5335,5372,1,straight fallback,False,33
+5336,5146,2,omitted,False,0
+5336,5146,3,omitted,False,0
+5336,5146,1,straight fallback,False,14
+5337,5197,1,corrected corridor,True,51
+5337,5119,1,straight fallback,False,80
+5340,5467,1,straight fallback,False,5
+5340,5462,1,corrected corridor,True,43
+5341,5465,4,corrected corridor,True,41
+5341,5465,2,omitted,True,0
+5341,5465,3,omitted,True,0
+5341,5465,1,omitted,True,0
+5341,5095,1,straight fallback,False,18
+5344,5482,1,corrected corridor,True,28
+5344,5139,1,straight fallback,False,13
+5346,5441,2,omitted,False,0
+5346,5441,1,straight fallback,False,22
+5347,5008,1,straight fallback,False,83
+5347,5118,1,straight fallback,False,74
+5348,5355,1,straight fallback,False,59
+5349,5462,1,straight fallback,False,23
+5349,5228,1,straight fallback,False,17
+5350,5464,1,corrected corridor,True,128
+5350,5448,1,corrected corridor,True,146
+5351,5431,1,corrected corridor,True,46
+5351,5336,2,omitted,False,0
+5351,5336,1,straight fallback,False,15
+5351,5308,1,straight fallback,False,21
+5351,5308,2,omitted,False,0
+5351,5336,3,omitted,False,0
+5353,5468,1,corrected corridor,True,24
+5355,5445,1,omitted,True,0
+5355,5445,2,corrected corridor,True,44
+5356,5431,1,corrected corridor,True,57
+5357,5084,3,straight fallback,False,19
+5357,5084,1,omitted,False,0
+5357,5386,1,corrected corridor,True,43
+5357,5084,2,omitted,False,0
+5358,5179,1,corrected corridor,True,223
+5359,5276,1,straight fallback,False,54
+5361,5015,1,straight fallback,False,206
+5361,5204,1,straight fallback,False,47
+5370,5253,1,omitted,False,0
+5370,5253,2,straight fallback,False,16
+5371,5034,1,corrected corridor,True,33
+5372,5344,1,straight fallback,False,13
+5373,5433,1,corrected corridor,True,24
+5374,5158,2,straight fallback,False,19
+5374,5158,1,omitted,False,0
+5375,5346,1,straight fallback,False,10
+5376,5353,2,straight fallback,False,12
+5376,5353,1,omitted,False,0
+5376,5323,1,omitted,True,0
+5376,5323,2,corrected corridor,True,16
+5377,5477,1,straight fallback,False,33
+5378,5079,1,corrected corridor,True,15
+5379,5442,1,straight fallback,False,38
+5380,5384,1,corrected corridor,True,134
+5381,5439,2,straight fallback,False,36
+5381,5439,1,omitted,False,0
+5384,5102,1,corrected corridor,True,93
+5385,5374,1,omitted,False,0
+5385,5374,2,omitted,False,0
+5385,5374,3,straight fallback,False,17
+5386,5010,1,omitted,False,0
+5386,5010,2,straight fallback,False,14
+5386,5356,1,straight fallback,False,10
+5387,5429,1,straight fallback,False,26
+5387,5184,1,straight fallback,False,19
+5388,8067,1,corrected corridor,True,258
+5388,5317,1,corrected corridor,True,308
+5389,5393,1,corrected corridor,True,71
+5389,5144,1,straight fallback,False,34
+5390,5458,1,corrected corridor,True,48
+5390,5278,1,corrected corridor,True,47
+5395,3088,1,corrected corridor,True,110
+5395,3088,2,omitted,True,0
+5396,5008,1,corrected corridor,True,53
+5397,3021,1,straight fallback,False,86
+5400,5331,1,straight fallback,False,47
+5401,5317,1,omitted,True,0
+5401,5317,2,corrected corridor,True,25
+5407,5470,1,corrected corridor,True,130
+5407,5151,1,corrected corridor,True,59
+5408,5031,1,straight fallback,False,37
+5408,5421,1,straight fallback,False,39
+5409,5447,1,corrected corridor,True,19
+5410,5451,1,straight fallback,False,97
+5411,5477,1,corrected corridor,True,33
+5411,5235,1,straight fallback,False,52
+5413,5045,1,straight fallback,False,134
+5414,5471,1,straight fallback,False,76
+5420,5016,1,straight fallback,False,18
+5420,5016,2,omitted,False,0
+5421,5225,1,straight fallback,False,24
+5422,5341,1,straight fallback,False,16
+5422,5341,2,omitted,False,0
+5425,5070,1,corrected corridor,True,11
+5426,5202,1,straight fallback,False,82
+5427,5333,1,omitted,False,0
+5427,5269,1,straight fallback,False,43
+5427,5333,2,straight fallback,False,63
+5428,5143,2,straight fallback,False,14
+5428,5143,1,omitted,False,0
+5429,5332,1,straight fallback,False,22
+5429,5291,1,corrected corridor,True,39
+5430,5172,1,straight fallback,False,25
+5432,5430,1,straight fallback,False,45
+5434,5185,2,straight fallback,False,32
+5434,5185,1,omitted,False,0
+5435,5471,1,straight fallback,False,87
+5439,5256,1,straight fallback,False,49
+5440,5232,1,straight fallback,False,18
+5443,5469,1,straight fallback,False,14
+5443,5346,2,omitted,False,0
+5443,5346,1,straight fallback,False,9
+5445,5269,1,omitted,True,0
+5445,5269,2,corrected corridor,True,22
+5446,5328,1,corrected corridor,True,63
+5447,5104,2,omitted,False,0
+5447,5104,1,straight fallback,False,18
+5448,5479,1,corrected corridor,True,93
+5448,5322,1,corrected corridor,True,32
+5449,5108,2,corrected corridor,True,20
+5449,5108,3,omitted,True,0
+5449,5108,1,omitted,True,0
+5450,5331,1,corrected corridor,True,57
+5450,2124,1,corrected corridor,True,52
+5451,5239,1,straight fallback,False,157
+5452,5024,1,straight fallback,False,92
+5453,5025,2,straight fallback,False,66
+5453,5025,1,omitted,False,0
+5453,5092,1,corrected corridor,True,62
+5454,5050,2,corrected corridor,True,37
+5454,5050,1,omitted,True,0
+5454,5115,1,corrected corridor,True,39
+5456,5156,1,straight fallback,False,66
+5459,6325,1,corrected corridor,True,69
+5459,5391,1,corrected corridor,True,48
+5461,5029,1,straight fallback,False,37
+5463,5478,1,straight fallback,False,10
+5463,5148,1,corrected corridor,True,18
+5464,5102,1,corrected corridor,True,67
+5467,5482,1,straight fallback,False,16
+5467,5272,1,straight fallback,False,7
+5468,5214,1,straight fallback,False,10
+5469,5387,1,straight fallback,False,12
+5470,5446,1,straight fallback,False,32
+5470,5378,1,straight fallback,False,19
+5470,5267,1,straight fallback,False,89
+5471,5169,1,straight fallback,False,43
+5472,2108,1,corrected corridor,True,118
+5473,5318,2,corrected corridor,True,32
+5473,5318,1,omitted,True,0
+5474,5174,1,corrected corridor,True,55
+5475,5092,1,corrected corridor,True,47
+5476,5004,1,straight fallback,False,40
+5479,5021,1,corrected corridor,True,88
+5480,5048,3,omitted,True,0
+5480,5048,4,corrected corridor,True,35
+5480,5048,2,omitted,True,0
+5480,5048,1,omitted,True,0
+5481,5338,2,omitted,False,0
+5481,5338,1,straight fallback,False,45
+5482,5009,1,straight fallback,False,10
+5483,5265,2,straight fallback,False,13
+5483,5265,3,omitted,False,0
+5483,5217,1,omitted,True,0
+5483,5217,2,corrected corridor,True,16
+5483,5265,1,omitted,False,0
+5484,5073,1,straight fallback,False,111
+5485,5094,1,straight fallback,False,31
+6001,6312,1,straight fallback,False,32
+6001,6283,1,straight fallback,False,31
+6001,6281,1,straight fallback,False,13
+6002,6291,1,omitted,False,0
+6002,6291,2,straight fallback,False,13
+6002,6332,1,straight fallback,False,30
+6002,6060,1,straight fallback,False,53
+6003,6107,1,corrected corridor,True,157
+6005,6117,2,corrected corridor,True,52
+6005,6117,1,omitted,True,0
+6011,6068,1,corrected corridor,True,29
+6012,6005,2,omitted,True,0
+6012,6005,1,corrected corridor,True,56
+6013,6225,1,corrected corridor,True,44
+6013,6168,1,straight fallback,False,16
+6013,6128,1,straight fallback,False,29
+6014,6139,1,straight fallback,False,52
+6014,6096,1,straight fallback,False,50
+6015,6112,1,straight fallback,False,42
+6015,4174,1,straight fallback,False,29
+6016,6356,1,straight fallback,False,13
+6016,6168,2,corrected corridor,True,25
+6016,6168,1,omitted,True,0
+6017,6159,3,straight fallback,False,15
+6017,6159,2,omitted,False,0
+6017,6159,1,omitted,False,0
+6018,6256,3,straight fallback,False,17
+6018,6256,2,omitted,False,0
+6018,6256,1,omitted,False,0
+6019,6313,2,straight fallback,False,36
+6019,6306,1,corrected corridor,True,22
+6019,6113,2,straight fallback,False,10
+6019,6113,1,omitted,False,0
+6019,6313,1,omitted,False,0
+6020,6252,1,corrected corridor,True,44
+6020,6212,1,corrected corridor,True,14
+6021,6210,1,corrected corridor,True,128
+6022,6350,1,corrected corridor,True,60
+6023,6262,2,straight fallback,False,45
+6023,6262,1,omitted,False,0
+6024,6330,1,corrected corridor,True,41
+6024,6219,1,corrected corridor,True,21
+6024,6181,1,corrected corridor,True,49
+6025,6337,2,corrected corridor,True,25
+6025,6337,1,omitted,True,0
+6025,6060,1,corrected corridor,True,38
+6026,6182,1,corrected corridor,True,40
+6026,6013,1,corrected corridor,True,35
+6027,6181,1,straight fallback,False,48
+6027,6012,2,omitted,True,0
+6027,6012,1,corrected corridor,True,44
+6028,6289,1,corrected corridor,True,52
+6028,6223,2,straight fallback,False,17
+6028,6223,1,omitted,False,0
+6029,6221,1,straight fallback,False,110
+6030,6188,1,straight fallback,False,259
+6030,7274,1,straight fallback,False,185
+6030,6172,1,straight fallback,False,72
+6032,6207,1,corrected corridor,True,45
+6033,6342,1,straight fallback,False,26
+6034,6343,1,straight fallback,False,26
+6034,6255,1,corrected corridor,True,79
+6034,6119,1,corrected corridor,True,72
+6035,6306,1,straight fallback,False,49
+6036,6334,1,corrected corridor,True,82
+6036,6142,1,omitted,True,0
+6036,6067,1,corrected corridor,True,80
+6036,6142,2,corrected corridor,True,57
+6038,6066,1,corrected corridor,True,254
+6040,6224,1,corrected corridor,True,38
+6040,6019,3,straight fallback,False,5
+6040,6019,2,omitted,False,0
+6040,6019,1,omitted,False,0
+6043,6236,2,corrected corridor,True,26
+6043,6236,1,omitted,True,0
+6044,6323,2,straight fallback,False,14
+6044,6323,1,omitted,False,0
+6044,6284,1,straight fallback,False,24
+6044,6203,1,straight fallback,False,25
+6045,6234,1,corrected corridor,True,73
+6046,6285,1,straight fallback,False,97
+6047,6150,2,omitted,True,0
+6047,6150,1,corrected corridor,True,22
+6055,6286,1,straight fallback,False,47
+6056,6066,1,corrected corridor,True,32
+6057,6177,1,corrected corridor,True,206
+6058,6124,3,corrected corridor,True,41
+6058,6124,2,omitted,True,0
+6058,6124,1,omitted,True,0
+6060,6157,1,straight fallback,False,52
+6061,6224,1,corrected corridor,True,27
+6061,6219,1,straight fallback,False,20
+6061,6035,2,straight fallback,False,30
+6061,6035,1,omitted,False,0
+6063,6192,1,straight fallback,False,137
+6064,6341,1,straight fallback,False,55
+6065,6262,1,straight fallback,False,41
+6066,6045,1,corrected corridor,True,142
+6067,6057,1,corrected corridor,True,32
+6068,6017,3,corrected corridor,True,29
+6068,6017,2,omitted,True,0
+6068,6017,1,omitted,True,0
+6075,6101,1,corrected corridor,True,82
+6075,6062,1,corrected corridor,True,144
+6077,6311,1,straight fallback,False,42
+6077,6135,1,corrected corridor,True,46
+6081,6156,1,straight fallback,False,17
+6084,6355,1,straight fallback,False,13
+6084,6136,1,straight fallback,False,36
+6091,6176,1,straight fallback,False,42
+6092,6340,1,corrected corridor,True,87
+6093,6191,1,corrected corridor,True,22
+6094,6352,2,straight fallback,False,21
+6094,6352,1,omitted,False,0
+6094,6093,1,straight fallback,False,23
+6094,6037,2,straight fallback,False,15
+6094,6037,1,omitted,False,0
+6095,6358,1,corrected corridor,True,40
+6095,6353,2,corrected corridor,True,30
+6095,6353,1,omitted,True,0
+6096,6340,1,straight fallback,False,121
+6096,6202,1,straight fallback,False,95
+6097,6225,1,straight fallback,False,43
+6097,6220,2,corrected corridor,True,24
+6097,6220,1,omitted,True,0
+6098,6289,1,corrected corridor,True,22
+6098,6208,1,straight fallback,False,14
+6098,6123,2,corrected corridor,True,21
+6098,6123,1,omitted,True,0
+6099,6310,1,corrected corridor,True,27
+6099,6225,1,straight fallback,False,16
+6099,6204,1,corrected corridor,True,14
+6100,6128,1,straight fallback,False,89
+6102,6076,1,corrected corridor,True,82
+6102,6004,1,corrected corridor,True,92
+6103,6117,2,corrected corridor,True,58
+6103,6183,1,corrected corridor,True,48
+6103,6117,1,omitted,True,0
+6107,8082,1,corrected corridor,True,272
+6107,6033,1,corrected corridor,True,163
+6108,6192,1,straight fallback,False,115
+6108,6034,1,corrected corridor,True,163
+6112,4023,1,corrected corridor,True,89
+6113,6175,2,straight fallback,False,5
+6113,6345,1,straight fallback,False,10
+6113,6175,1,omitted,False,0
+6114,6261,1,corrected corridor,True,27
+6114,6204,1,straight fallback,False,42
+6115,6250,1,straight fallback,False,12
+6115,6225,1,corrected corridor,True,51
+6115,6191,1,corrected corridor,True,35
+6116,6095,1,corrected corridor,True,58
+6118,6349,1,corrected corridor,True,37
+6118,6021,1,corrected corridor,True,32
+6119,6354,1,straight fallback,False,31
+6120,6023,1,corrected corridor,True,32
+6121,6179,1,straight fallback,False,51
+6121,6174,1,straight fallback,False,31
+6121,6025,1,straight fallback,False,21
+6122,6327,1,straight fallback,False,66
+6123,6035,2,corrected corridor,True,32
+6123,6035,1,omitted,True,0
+6124,6314,1,corrected corridor,True,78
+6124,6131,1,corrected corridor,True,76
+6125,6322,1,corrected corridor,True,76
+6126,6313,1,corrected corridor,True,49
+6126,6176,2,straight fallback,False,49
+6126,6176,1,omitted,False,0
+6126,6130,1,straight fallback,False,16
+6126,6028,2,straight fallback,False,16
+6126,6028,1,omitted,False,0
+6127,6237,1,straight fallback,False,77
+6127,8102,1,straight fallback,False,75
+6128,6276,1,straight fallback,False,34
+6129,6336,1,corrected corridor,True,67
+6129,6309,1,straight fallback,False,101
+6130,6231,1,straight fallback,False,21
+6130,6230,1,corrected corridor,True,91
+6131,6251,1,corrected corridor,True,55
+6132,6137,1,corrected corridor,True,50
+6133,6014,1,straight fallback,False,43
+6134,6358,1,straight fallback,False,63
+6134,6140,1,straight fallback,False,45
+6137,6217,1,corrected corridor,True,16
+6137,6184,1,straight fallback,False,38
+6138,6286,1,corrected corridor,True,84
+6139,6339,1,straight fallback,False,95
+6140,5459,1,straight fallback,False,43
+6141,6197,1,corrected corridor,True,72
+6141,6161,1,corrected corridor,True,124
+6142,6162,1,corrected corridor,True,124
+6143,6284,2,corrected corridor,True,41
+6143,6284,1,omitted,True,0
+6150,6356,2,corrected corridor,True,27
+6150,6356,1,omitted,True,0
+6151,6311,1,straight fallback,False,84
+6152,6198,1,corrected corridor,True,81
+6152,6177,1,corrected corridor,True,118
+6153,6324,2,corrected corridor,True,41
+6153,6324,1,omitted,True,0
+6155,4008,1,straight fallback,False,61
+6155,6284,1,corrected corridor,True,52
+6156,6282,1,straight fallback,False,59
+6156,3104,1,corrected corridor,True,73
+6157,6138,1,straight fallback,False,80
+6158,6341,1,straight fallback,False,60
+6159,6115,2,straight fallback,False,29
+6159,6115,1,omitted,False,0
+6160,6233,1,corrected corridor,True,21
+6160,6330,1,corrected corridor,True,29
+6160,6175,2,corrected corridor,True,14
+6160,6175,1,omitted,True,0
+6160,6018,3,omitted,False,0
+6160,6018,2,straight fallback,False,11
+6160,6018,1,omitted,False,0
+6161,7018,1,corrected corridor,True,349
+6161,6056,1,corrected corridor,True,46
+6162,6277,1,corrected corridor,True,118
+6163,6011,1,corrected corridor,True,22
+6168,6261,1,straight fallback,False,6
+6168,6209,1,corrected corridor,True,74
+6169,6239,1,corrected corridor,True,155
+6170,6334,1,corrected corridor,True,83
+6170,6235,1,corrected corridor,True,49
+6173,6265,1,straight fallback,False,14
+6173,6031,1,straight fallback,False,72
+6174,6320,2,corrected corridor,True,25
+6174,6320,1,omitted,True,0
+6174,6250,1,straight fallback,False,13
+6174,6203,1,corrected corridor,True,17
+6175,6289,1,corrected corridor,True,25
+6175,6194,1,corrected corridor,True,53
+6175,6132,1,straight fallback,False,14
+6176,6154,1,straight fallback,False,49
+6177,6299,1,corrected corridor,True,224
+6177,6287,1,corrected corridor,True,74
+6177,6308,1,straight fallback,False,128
+6178,6209,1,straight fallback,False,37
+6180,6125,1,straight fallback,False,24
+6180,6100,1,straight fallback,False,39
+6181,6116,1,corrected corridor,True,60
+6182,6201,1,corrected corridor,True,20
+6183,6206,1,straight fallback,False,69
+6184,6219,1,corrected corridor,True,49
+6184,6205,1,straight fallback,False,37
+6184,6185,1,straight fallback,False,27
+6185,6313,1,corrected corridor,True,30
+6186,6351,1,omitted,False,0
+6186,6187,2,straight fallback,False,11
+6186,6187,1,omitted,False,0
+6186,6351,2,straight fallback,False,11
+6187,6219,1,corrected corridor,True,31
+6187,6289,1,corrected corridor,True,26
+6188,7305,1,corrected corridor,True,177
+6188,6076,1,corrected corridor,True,123
+6190,6151,1,corrected corridor,True,61
+6190,6133,1,straight fallback,False,60
+6191,6124,1,straight fallback,False,56
+6193,6206,1,straight fallback,False,80
+6193,6326,1,straight fallback,False,74
+6194,6231,1,straight fallback,False,33
+6195,7314,1,corrected corridor,True,60
+6195,6135,1,straight fallback,False,74
+6196,6194,1,straight fallback,False,82
+6196,6096,1,corrected corridor,True,89
+6197,6333,1,corrected corridor,True,28
+6197,6234,1,corrected corridor,True,59
+6198,6046,1,straight fallback,False,32
+6199,6016,3,corrected corridor,True,14
+6199,6016,2,omitted,True,0
+6199,6016,1,omitted,True,0
+6200,6275,1,corrected corridor,True,15
+6200,6225,1,straight fallback,False,13
+6200,6284,1,corrected corridor,True,33
+6201,6356,1,straight fallback,False,27
+6201,6203,1,straight fallback,False,40
+6204,6044,1,straight fallback,False,11
+6204,6337,1,straight fallback,False,28
+6205,6223,2,straight fallback,False,15
+6205,6223,1,omitted,False,0
+6207,6313,1,corrected corridor,True,51
+6207,6282,1,corrected corridor,True,42
+6208,6353,1,corrected corridor,True,44
+6210,6292,1,corrected corridor,True,274
+6210,6045,1,corrected corridor,True,344
+6211,6359,1,straight fallback,False,86
+6212,6081,1,corrected corridor,True,24
+6212,3014,1,corrected corridor,True,50
+6217,6032,1,straight fallback,False,20
+6218,6231,1,corrected corridor,True,86
+6219,6345,1,corrected corridor,True,21
+6220,6121,2,omitted,False,0
+6220,6121,1,straight fallback,False,21
+6220,6037,3,omitted,True,0
+6220,6037,2,corrected corridor,True,16
+6220,6037,1,omitted,True,0
+6221,4172,1,corrected corridor,True,61
+6221,6322,1,straight fallback,False,86
+6222,6039,1,straight fallback,False,30
+6222,6354,1,corrected corridor,True,115
+6222,6293,1,corrected corridor,True,76
+6222,6229,1,corrected corridor,True,123
+6224,6331,1,corrected corridor,True,19
+6225,6307,1,corrected corridor,True,27
+6226,6055,1,straight fallback,False,96
+6227,6238,2,corrected corridor,True,15
+6227,6330,1,corrected corridor,True,31
+6227,6238,1,omitted,True,0
+6227,6223,2,omitted,False,0
+6227,6223,1,straight fallback,False,15
+6230,6176,1,corrected corridor,True,82
+6230,6278,1,straight fallback,False,48
+6232,6194,1,straight fallback,False,40
+6232,6294,2,corrected corridor,True,17
+6232,6294,1,omitted,True,0
+6233,6123,1,corrected corridor,True,21
+6235,6177,1,corrected corridor,True,47
+6236,6171,1,corrected corridor,True,49
+6236,6026,2,omitted,True,0
+6236,6026,1,corrected corridor,True,21
+6236,6015,1,straight fallback,False,40
+6237,8102,1,straight fallback,False,127
+6238,6345,1,corrected corridor,True,20
+6239,6141,1,corrected corridor,True,60
+6239,7414,1,corrected corridor,True,475
+6240,6321,1,corrected corridor,True,110
+6240,6287,1,corrected corridor,True,71
+6241,6153,2,omitted,True,0
+6241,6153,1,corrected corridor,True,30
+6251,6091,1,straight fallback,False,33
+6252,6154,1,corrected corridor,True,90
+6253,6329,1,straight fallback,False,64
+6254,6038,1,corrected corridor,True,58
+6255,6222,1,corrected corridor,True,55
+6262,6319,1,straight fallback,False,65
+6263,4024,1,corrected corridor,True,176
+6263,7274,1,corrected corridor,True,211
+6264,4125,1,corrected corridor,True,69
+6265,6092,1,corrected corridor,True,126
+6275,6324,2,straight fallback,False,31
+6275,6324,1,omitted,False,0
+6276,4174,1,straight fallback,False,48
+6277,6229,1,straight fallback,False,48
+6278,6218,1,straight fallback,False,40
+6279,6162,1,straight fallback,False,20
+6279,6067,1,corrected corridor,True,67
+6279,6299,1,corrected corridor,True,71
+6280,6202,1,straight fallback,False,60
+6280,6163,1,straight fallback,False,20
+6281,6159,1,straight fallback,False,8
+6283,6100,1,straight fallback,False,30
+6285,3001,1,corrected corridor,True,149
+6286,3124,1,corrected corridor,True,154
+6287,6198,1,corrected corridor,True,30
+6287,6036,1,corrected corridor,True,66
+6288,6323,2,straight fallback,False,8
+6288,6323,1,omitted,False,0
+6288,6307,2,straight fallback,False,13
+6288,6307,1,omitted,False,0
+6290,6120,2,omitted,True,0
+6290,6120,1,corrected corridor,True,22
+6290,6331,2,straight fallback,False,11
+6290,6331,1,omitted,False,0
+6291,6179,1,straight fallback,False,17
+6291,6047,2,straight fallback,False,12
+6291,6047,1,omitted,False,0
+6292,6003,1,corrected corridor,True,83
+6292,6254,1,straight fallback,False,29
+6294,6339,1,straight fallback,False,24
+6298,6056,1,straight fallback,False,20
+6298,6228,1,straight fallback,False,52
+6300,6058,1,straight fallback,False,20
+6308,6170,1,straight fallback,False,80
+6309,6209,1,straight fallback,False,90
+6310,6312,2,straight fallback,False,15
+6310,6312,1,omitted,False,0
+6312,6143,4,omitted,False,0
+6312,6143,3,omitted,False,0
+6312,6143,2,straight fallback,False,14
+6312,6143,1,omitted,False,0
+6314,6060,1,straight fallback,False,26
+6315,6022,1,straight fallback,False,100
+6316,5411,1,straight fallback,False,60
+6316,5193,1,straight fallback,False,49
+6320,6312,2,omitted,False,0
+6320,6312,1,straight fallback,False,10
+6321,6263,1,straight fallback,False,130
+6324,6320,1,straight fallback,False,22
+6325,6237,1,straight fallback,False,58
+6327,6189,1,straight fallback,False,98
+6327,6151,1,straight fallback,False,108
+6328,6286,1,corrected corridor,True,71
+6329,6029,1,straight fallback,False,78
+6331,6208,2,straight fallback,False,14
+6331,6208,1,omitted,False,0
+6332,6178,1,straight fallback,False,25
+6334,6177,1,straight fallback,False,24
+6335,6043,2,corrected corridor,True,14
+6335,6043,1,omitted,True,0
+6336,6328,1,corrected corridor,True,107
+6337,6199,2,omitted,False,0
+6337,6199,1,straight fallback,False,14
+6338,6127,1,straight fallback,False,69
+6338,6109,1,straight fallback,False,83
+6340,6202,1,corrected corridor,True,81
+6341,7202,1,corrected corridor,True,58
+6343,6354,1,straight fallback,False,25
+6343,6350,1,corrected corridor,True,68
+6343,6315,1,straight fallback,False,127
+6344,6353,2,straight fallback,False,14
+6344,6353,1,omitted,False,0
+6349,6038,1,corrected corridor,True,39
+6350,6359,1,straight fallback,False,191
+6352,6025,1,straight fallback,False,17
+6357,6059,1,straight fallback,False,70
+6357,4132,1,corrected corridor,True,75
+6358,6136,1,straight fallback,False,40
+6360,3101,1,straight fallback,False,72
+7001,7337,1,straight fallback,False,92
+7002,7227,1,corrected corridor,True,149
+7003,7264,1,corrected corridor,True,52
+7004,7345,1,omitted,True,0
+7004,7345,3,corrected corridor,True,40
+7004,7345,2,omitted,True,0
+7004,7106,4,corrected corridor,True,14
+7004,7106,3,omitted,True,0
+7004,7106,2,omitted,True,0
+7004,7106,1,omitted,True,0
+7010,7202,1,straight fallback,False,22
+7010,7182,1,corrected corridor,True,101
+7011,7300,1,straight fallback,False,23
+7012,7116,1,straight fallback,False,36
+7013,7425,1,straight fallback,False,20
+7013,7201,2,straight fallback,False,29
+7013,7201,1,omitted,False,0
+7014,7124,1,corrected corridor,True,34
+7014,7217,1,straight fallback,False,22
+7014,7100,2,corrected corridor,True,32
+7014,7100,1,omitted,True,0
+7016,7402,2,corrected corridor,True,21
+7016,7402,1,omitted,True,0
+7016,7365,4,corrected corridor,True,46
+7016,7365,3,omitted,True,0
+7016,7365,2,omitted,True,0
+7016,7365,1,omitted,True,0
+7017,7385,2,straight fallback,False,20
+7017,7241,1,straight fallback,False,15
+7017,7385,1,omitted,False,0
+7017,7229,3,omitted,True,0
+7017,7229,2,corrected corridor,True,41
+7017,7229,1,omitted,True,0
+7017,7183,1,corrected corridor,True,39
+7018,6075,1,straight fallback,False,371
+7018,7414,1,corrected corridor,True,93
+7019,7274,1,corrected corridor,True,77
+7020,6173,1,corrected corridor,True,82
+7026,7259,1,corrected corridor,True,76
+7026,7072,2,straight fallback,False,21
+7026,7072,1,omitted,False,0
+7027,7431,1,straight fallback,False,62
+7027,7245,1,corrected corridor,True,40
+7027,7234,1,straight fallback,False,17
+7027,7157,2,straight fallback,False,15
+7027,7157,1,omitted,False,0
+7028,7330,1,straight fallback,False,25
+7028,7240,1,straight fallback,False,13
+7028,7220,1,straight fallback,False,20
+7029,7407,1,corrected corridor,True,87
+7030,4173,1,straight fallback,False,98
+7035,8031,1,corrected corridor,True,173
+7035,7390,1,corrected corridor,True,50
+7036,7128,1,corrected corridor,True,20
+7037,7428,1,corrected corridor,True,251
+7038,7184,1,corrected corridor,True,81
+7039,7397,1,corrected corridor,True,62
+7039,7101,3,straight fallback,False,19
+7039,7101,2,omitted,False,0
+7039,7101,1,omitted,False,0
+7040,7077,2,corrected corridor,True,97
+7040,7077,1,omitted,True,0
+7040,7035,1,corrected corridor,True,177
+7041,7238,1,straight fallback,False,56
+7042,7018,1,corrected corridor,True,52
+7043,7019,1,corrected corridor,True,52
+7044,7416,1,corrected corridor,True,42
+7044,7001,1,corrected corridor,True,40
+7047,7037,1,corrected corridor,True,58
+7049,7089,1,straight fallback,False,45
+7050,7251,1,straight fallback,False,45
+7050,7090,2,straight fallback,False,23
+7050,7090,1,omitted,False,0
+7051,7365,2,straight fallback,False,12
+7051,7365,1,omitted,False,0
+7051,7181,1,corrected corridor,True,33
+7051,7086,1,corrected corridor,True,43
+7052,7221,1,corrected corridor,True,40
+7052,7183,1,corrected corridor,True,35
+7052,7053,3,straight fallback,False,64
+7052,7053,2,omitted,False,0
+7052,7053,1,omitted,False,0
+7053,7348,3,omitted,False,0
+7053,7348,2,omitted,False,0
+7053,7348,1,straight fallback,False,14
+7054,7387,1,corrected corridor,True,30
+7054,7086,1,corrected corridor,True,55
+7055,7124,2,corrected corridor,True,24
+7055,7124,1,omitted,True,0
+7056,7420,1,straight fallback,False,30
+7056,7160,1,straight fallback,False,87
+7056,7156,1,straight fallback,False,67
+7056,7035,1,straight fallback,False,50
+7058,7095,1,corrected corridor,True,153
+7058,7042,1,corrected corridor,True,145
+7059,7407,1,straight fallback,False,14
+7067,7344,1,corrected corridor,True,21
+7067,7291,1,corrected corridor,True,40
+7067,7245,1,corrected corridor,True,44
+7069,7413,1,straight fallback,False,54
+7070,7398,1,straight fallback,False,9
+7070,7317,1,straight fallback,False,36
+7070,7257,1,straight fallback,False,33
+7070,7100,1,corrected corridor,True,42
+7072,7084,2,corrected corridor,True,23
+7072,7084,1,omitted,True,0
+7075,7398,2,corrected corridor,True,40
+7075,7398,1,omitted,True,0
+7075,7387,2,corrected corridor,True,79
+7075,7387,1,omitted,True,0
+7075,7004,3,omitted,False,0
+7075,7004,2,omitted,False,0
+7075,7004,1,straight fallback,False,13
+7076,7422,1,corrected corridor,True,147
+7077,7282,1,corrected corridor,True,29
+7078,7279,2,corrected corridor,True,18
+7078,7279,1,omitted,True,0
+7083,7264,1,corrected corridor,True,42
+7083,7184,1,corrected corridor,True,141
+7083,7171,1,corrected corridor,True,63
+7083,7105,1,corrected corridor,True,76
+7085,7244,2,corrected corridor,True,72
+7085,7244,1,omitted,True,0
+7086,7419,2,corrected corridor,True,68
+7086,7419,1,omitted,True,0
+7086,7222,1,corrected corridor,True,22
+7087,7336,4,omitted,False,0
+7087,7221,3,omitted,True,0
+7087,7127,8,omitted,False,0
+7087,7336,5,omitted,False,0
+7087,7336,3,straight fallback,False,11
+7087,7336,2,omitted,False,0
+7087,7336,1,omitted,False,0
+7087,7221,2,omitted,True,0
+7087,7221,1,corrected corridor,True,28
+7087,7127,9,omitted,False,0
+7087,7127,7,omitted,False,0
+7087,7127,6,omitted,False,0
+7087,7127,5,omitted,False,0
+7087,7127,4,omitted,False,0
+7087,7127,3,omitted,False,0
+7087,7127,2,omitted,False,0
+7087,7127,1,straight fallback,False,20
+7088,7147,1,corrected corridor,True,74
+7088,7116,1,corrected corridor,True,78
+7089,7427,1,corrected corridor,True,23
+7089,7388,1,corrected corridor,True,28
+7089,7017,1,straight fallback,False,18
+7090,7421,2,straight fallback,False,20
+7090,7421,1,omitted,False,0
+7091,7418,1,corrected corridor,True,48
+7091,7259,2,omitted,False,0
+7091,7259,1,straight fallback,False,40
+7091,7226,1,corrected corridor,True,39
+7092,7384,1,corrected corridor,True,19
+7092,7258,1,corrected corridor,True,9
+7092,7250,1,corrected corridor,True,18
+7092,7216,1,corrected corridor,True,12
+7092,7330,1,straight fallback,False,17
+7093,7258,1,corrected corridor,True,34
+7093,7225,1,corrected corridor,True,40
+7094,7388,1,corrected corridor,True,22
+7094,7276,1,straight fallback,False,14
+7097,7153,1,straight fallback,False,73
+7100,7144,3,straight fallback,False,11
+7100,7222,2,corrected corridor,True,13
+7100,7222,1,omitted,True,0
+7100,7144,4,omitted,False,0
+7100,7144,2,omitted,False,0
+7100,7144,1,omitted,False,0
+7100,7103,2,corrected corridor,True,13
+7100,7103,1,omitted,True,0
+7101,7386,1,straight fallback,False,40
+7101,7183,1,corrected corridor,True,34
+7102,7177,2,straight fallback,False,25
+7102,7177,1,omitted,False,0
+7103,7381,1,corrected corridor,True,41
+7103,7255,1,corrected corridor,True,24
+7104,7002,1,corrected corridor,True,14
+7105,7332,1,corrected corridor,True,24
+7105,7187,1,corrected corridor,True,79
+7105,7205,1,corrected corridor,True,66
+7116,7364,1,straight fallback,False,62
+7116,7340,1,corrected corridor,True,58
+7117,7395,2,corrected corridor,True,27
+7117,7395,1,omitted,True,0
+7117,7292,2,omitted,True,0
+7117,7292,1,corrected corridor,True,14
+7118,7404,1,corrected corridor,True,37
+7119,7318,1,straight fallback,False,18
+7119,7259,1,corrected corridor,True,25
+7120,7396,2,omitted,False,0
+7120,7396,1,straight fallback,False,19
+7120,7248,1,corrected corridor,True,34
+7123,7153,1,straight fallback,False,134
+7123,7071,1,straight fallback,False,25
+7124,7180,1,straight fallback,False,14
+7125,7331,1,corrected corridor,True,138
+7126,7332,1,corrected corridor,True,138
+7126,7423,1,corrected corridor,True,143
+7126,7305,1,corrected corridor,True,161
+7126,7038,2,corrected corridor,True,41
+7126,7038,1,omitted,True,0
+7129,7060,1,straight fallback,False,49
+7130,7104,1,corrected corridor,True,20
+7131,7401,1,corrected corridor,True,58
+7131,7160,1,corrected corridor,True,159
+7131,7278,1,corrected corridor,True,53
+7132,7283,1,corrected corridor,True,20
+7143,7238,1,corrected corridor,True,139
+7143,7173,1,straight fallback,False,40
+7144,7272,2,corrected corridor,True,32
+7144,7272,1,omitted,True,0
+7144,7119,2,straight fallback,False,12
+7144,7119,1,omitted,False,0
+7145,7404,1,corrected corridor,True,61
+7145,7243,1,straight fallback,False,55
+7145,7234,1,straight fallback,False,55
+7147,7028,2,omitted,False,0
+7147,7028,1,straight fallback,False,7
+7148,7365,1,corrected corridor,True,29
+7148,7298,1,corrected corridor,True,32
+7148,7245,1,corrected corridor,True,43
+7148,7365,2,omitted,True,0
+7149,7408,1,corrected corridor,True,72
+7149,7001,1,straight fallback,False,57
+7150,7420,1,straight fallback,False,121
+7150,7390,2,straight fallback,False,48
+7150,7390,1,omitted,False,0
+7151,7254,1,straight fallback,False,32
+7152,7399,2,omitted,True,0
+7152,7399,1,corrected corridor,True,10
+7154,7411,1,straight fallback,False,23
+7154,7157,2,straight fallback,False,44
+7154,7157,1,omitted,False,0
+7155,7316,1,corrected corridor,True,29
+7155,7258,1,corrected corridor,True,19
+7156,7367,2,corrected corridor,True,118
+7156,7367,1,omitted,True,0
+7157,7295,2,straight fallback,False,22
+7157,7295,1,omitted,False,0
+7158,7394,2,straight fallback,False,18
+7158,7291,1,corrected corridor,True,40
+7158,7394,1,omitted,False,0
+7159,7227,1,corrected corridor,True,55
+7159,7175,1,straight fallback,False,34
+7161,7292,4,omitted,True,0
+7161,7292,3,omitted,True,0
+7161,7292,2,omitted,True,0
+7171,7252,1,corrected corridor,True,176
+7171,7073,1,straight fallback,False,51
+7173,7387,1,straight fallback,False,22
+7173,7158,1,straight fallback,False,18
+7174,7257,1,corrected corridor,True,45
+7174,7231,2,omitted,False,0
+7174,7231,1,straight fallback,False,14
+7175,7389,1,straight fallback,False,136
+7176,7409,1,corrected corridor,True,120
+7176,7200,1,straight fallback,False,44
+7176,7156,1,straight fallback,False,43
+7177,7118,2,straight fallback,False,18
+7177,7118,1,omitted,False,0
+7178,7404,1,corrected corridor,True,16
+7178,7148,2,straight fallback,False,15
+7178,7148,1,omitted,False,0
+7179,7336,1,straight fallback,False,41
+7179,7257,1,straight fallback,False,59
+7179,7244,1,straight fallback,False,39
+7180,7399,2,omitted,True,0
+7180,7399,1,corrected corridor,True,15
+7180,7298,2,corrected corridor,True,20
+7180,7298,1,omitted,True,0
+7182,7237,1,straight fallback,False,71
+7183,7417,1,corrected corridor,True,18
+7186,7341,1,corrected corridor,True,130
+7187,7401,1,corrected corridor,True,63
+7187,7160,1,corrected corridor,True,86
+7188,7255,7,omitted,False,0
+7188,7255,3,omitted,False,0
+7188,7255,8,omitted,False,0
+7188,7255,6,omitted,False,0
+7188,7255,5,omitted,False,0
+7188,7255,4,omitted,False,0
+7188,7255,2,straight fallback,False,6
+7188,7255,1,omitted,False,0
+7188,7055,4,omitted,False,0
+7188,7055,3,omitted,False,0
+7188,7055,2,straight fallback,False,9
+7188,7055,1,omitted,False,0
+7198,7225,1,straight fallback,False,76
+7198,7201,2,omitted,False,0
+7198,7201,1,straight fallback,False,22
+7199,6062,1,corrected corridor,True,233
+7199,7331,1,corrected corridor,True,167
+7199,7159,1,corrected corridor,True,45
+7199,7047,1,straight fallback,False,58
+7203,7313,1,corrected corridor,True,72
+7203,7247,1,corrected corridor,True,36
+7204,7428,1,corrected corridor,True,278
+7204,7076,1,corrected corridor,True,34
+7205,7073,1,corrected corridor,True,132
+7206,7294,1,straight fallback,False,131
+7206,7078,1,corrected corridor,True,34
+7213,7363,1,straight fallback,False,36
+7213,7273,1,straight fallback,False,34
+7214,7297,1,corrected corridor,True,31
+7214,7257,1,straight fallback,False,40
+7215,7431,1,straight fallback,False,19
+7215,7057,2,straight fallback,False,15
+7215,7057,1,omitted,False,0
+7216,7386,1,corrected corridor,True,42
+7216,7382,1,corrected corridor,True,30
+7216,7180,1,corrected corridor,True,9
+7217,7276,1,straight fallback,False,28
+7218,8009,1,straight fallback,False,48
+7219,7237,1,straight fallback,False,72
+7220,7396,1,corrected corridor,True,44
+7221,7296,1,straight fallback,False,26
+7221,7220,2,corrected corridor,True,9
+7221,7220,1,omitted,True,0
+7221,7093,2,straight fallback,False,16
+7221,7093,1,omitted,False,0
+7222,7362,1,corrected corridor,True,46
+7222,7338,1,corrected corridor,True,13
+7223,7425,1,corrected corridor,True,30
+7223,7404,1,corrected corridor,True,28
+7224,7417,1,corrected corridor,True,25
+7224,7248,1,corrected corridor,True,37
+7225,7395,1,corrected corridor,True,43
+7226,7338,1,corrected corridor,True,24
+7226,7272,1,corrected corridor,True,20
+7226,7250,1,corrected corridor,True,34
+7226,7240,1,corrected corridor,True,29
+7227,7422,1,corrected corridor,True,198
+7228,7048,1,straight fallback,False,22
+7230,7219,1,straight fallback,False,39
+7231,7403,1,omitted,False,0
+7231,7403,2,straight fallback,False,12
+7232,7172,2,corrected corridor,True,20
+7232,7172,1,omitted,True,0
+7233,7251,1,straight fallback,False,31
+7233,7010,1,straight fallback,False,17
+7234,7143,1,straight fallback,False,37
+7235,7315,2,corrected corridor,True,37
+7235,7315,1,omitted,True,0
+7236,7411,1,corrected corridor,True,61
+7236,7292,1,corrected corridor,True,46
+7236,7245,1,straight fallback,False,26
+7237,7247,1,straight fallback,False,143
+7237,7088,1,straight fallback,False,51
+7238,7392,1,corrected corridor,True,80
+7239,7392,1,straight fallback,False,78
+7241,7362,1,straight fallback,False,15
+7241,7093,1,corrected corridor,True,17
+7242,7319,2,corrected corridor,True,33
+7242,7319,1,omitted,True,0
+7242,7295,1,corrected corridor,True,30
+7242,7181,1,straight fallback,False,13
+7242,7117,2,omitted,False,0
+7242,7117,1,straight fallback,False,14
+7243,7054,1,straight fallback,False,38
+7244,7272,1,corrected corridor,True,48
+7246,7410,2,corrected corridor,True,62
+7246,7410,1,omitted,True,0
+7246,7251,1,corrected corridor,True,72
+7246,7225,1,corrected corridor,True,27
+7248,7386,2,straight fallback,False,16
+7248,7386,1,omitted,False,0
+7249,7344,2,omitted,False,0
+7249,7382,1,straight fallback,False,36
+7249,7344,1,straight fallback,False,26
+7249,7255,2,omitted,False,0
+7249,7255,1,straight fallback,False,27
+7249,7217,1,straight fallback,False,10
+7250,7276,2,corrected corridor,True,27
+7250,7276,1,omitted,True,0
+7250,7055,2,corrected corridor,True,9
+7250,7055,1,omitted,True,0
+7251,7235,1,straight fallback,False,46
+7253,7412,2,straight fallback,False,45
+7253,7412,1,omitted,False,0
+7254,7011,1,straight fallback,False,37
+7255,7399,4,straight fallback,False,7
+7255,7399,3,omitted,False,0
+7255,7399,2,omitted,False,0
+7255,7399,1,omitted,False,0
+7255,7258,2,omitted,True,0
+7255,7258,1,corrected corridor,True,16
+7256,7297,1,corrected corridor,True,19
+7256,7052,2,straight fallback,False,17
+7256,7052,1,omitted,False,0
+7257,7317,2,straight fallback,False,30
+7257,7317,1,omitted,False,0
+7259,7403,2,straight fallback,False,32
+7259,7403,1,omitted,False,0
+7260,7243,2,omitted,True,0
+7260,7243,1,corrected corridor,True,34
+7261,7429,1,corrected corridor,True,148
+7261,7096,1,corrected corridor,True,63
+7262,7302,1,straight fallback,False,59
+7263,7204,1,corrected corridor,True,43
+7263,7130,1,corrected corridor,True,36
+7264,7332,1,corrected corridor,True,60
+7265,7231,4,corrected corridor,True,22
+7265,7231,3,omitted,True,0
+7265,7231,2,omitted,True,0
+7265,7231,1,omitted,True,0
+7271,7340,1,straight fallback,False,43
+7273,7232,1,corrected corridor,True,13
+7273,7405,1,corrected corridor,True,64
+7273,7026,2,corrected corridor,True,37
+7273,7026,1,omitted,True,0
+7274,4181,1,corrected corridor,True,237
+7274,7029,1,corrected corridor,True,116
+7275,4029,1,straight fallback,False,13
+7276,7395,1,corrected corridor,True,18
+7276,7051,1,straight fallback,False,15
+7277,7337,1,straight fallback,False,60
+7277,7129,1,straight fallback,False,65
+7282,7332,1,corrected corridor,True,64
+7282,7367,1,corrected corridor,True,39
+7282,7205,1,corrected corridor,True,37
+7290,7102,1,straight fallback,False,22
+7291,7295,1,corrected corridor,True,34
+7292,7223,2,omitted,False,0
+7292,7223,1,straight fallback,False,13
+7293,7213,1,straight fallback,False,36
+7294,7405,1,straight fallback,False,122
+7294,7239,1,straight fallback,False,127
+7295,7178,1,corrected corridor,True,22
+7296,7427,1,straight fallback,False,9
+7297,7384,1,straight fallback,False,17
+7298,7395,1,corrected corridor,True,14
+7298,7362,1,straight fallback,False,28
+7300,7154,1,straight fallback,False,25
+7300,7143,1,straight fallback,False,49
+7301,7318,1,corrected corridor,True,48
+7301,7174,1,straight fallback,False,12
+7302,7426,1,straight fallback,False,54
+7303,7393,1,corrected corridor,True,156
+7303,7129,1,corrected corridor,True,51
+7304,7095,1,corrected corridor,True,170
+7305,7327,1,corrected corridor,True,51
+7305,7068,1,straight fallback,False,69
+7306,7413,2,straight fallback,False,42
+7306,7413,1,omitted,False,0
+7312,7429,1,straight fallback,False,29
+7312,7321,1,straight fallback,False,47
+7312,7252,1,straight fallback,False,43
+7313,7430,1,straight fallback,False,29
+7313,7253,1,straight fallback,False,43
+7315,7271,1,straight fallback,False,43
+7315,7049,3,omitted,False,0
+7315,7049,2,straight fallback,False,29
+7315,7049,1,omitted,False,0
+7316,7383,2,corrected corridor,True,83
+7316,7383,1,omitted,True,0
+7316,7297,1,straight fallback,False,16
+7316,7272,1,straight fallback,False,19
+7317,7424,4,corrected corridor,True,31
+7317,7424,3,omitted,True,0
+7317,7424,2,omitted,True,0
+7317,7424,1,omitted,True,0
+7318,7382,1,corrected corridor,True,37
+7319,7177,2,straight fallback,False,16
+7319,7177,1,omitted,False,0
+7320,7422,1,corrected corridor,True,160
+7322,7380,1,straight fallback,False,23
+7327,7252,1,corrected corridor,True,139
+7328,7339,1,straight fallback,False,49
+7330,7152,2,omitted,False,0
+7330,7152,1,straight fallback,False,13
+7333,7144,6,straight fallback,False,17
+7333,7144,5,omitted,False,0
+7333,7144,4,omitted,False,0
+7333,7144,3,omitted,False,0
+7333,7144,2,omitted,False,0
+7333,7144,1,omitted,False,0
+7336,7418,2,corrected corridor,True,24
+7336,7418,1,omitted,True,0
+7336,7147,4,omitted,False,0
+7336,7147,3,straight fallback,False,11
+7336,7147,2,omitted,False,0
+7336,7147,1,omitted,False,0
+7337,6122,1,straight fallback,False,124
+7339,7247,1,corrected corridor,True,59
+7340,7314,1,corrected corridor,True,79
+7341,7304,1,corrected corridor,True,172
+7342,7409,1,omitted,True,0
+7342,7048,1,corrected corridor,True,44
+7342,7409,2,corrected corridor,True,26
+7343,7012,1,straight fallback,False,41
+7344,7404,1,corrected corridor,True,37
+7345,7382,2,straight fallback,False,29
+7345,7382,1,omitted,False,0
+7345,7338,2,straight fallback,False,15
+7345,7338,1,omitted,False,0
+7345,7214,2,straight fallback,False,18
+7345,7214,1,omitted,False,0
+7346,7186,1,corrected corridor,True,108
+7346,7125,1,straight fallback,False,29
+7347,7252,1,corrected corridor,True,119
+7347,7184,3,corrected corridor,True,22
+7347,7184,2,omitted,True,0
+7347,7184,1,omitted,True,0
+7362,7330,1,straight fallback,False,15
+7362,7248,1,straight fallback,False,16
+7364,7299,1,straight fallback,False,65
+7365,7381,1,straight fallback,False,14
+7366,7400,1,corrected corridor,True,33
+7366,7002,1,corrected corridor,True,37
+7367,7278,1,corrected corridor,True,56
+7368,7260,3,omitted,True,0
+7368,7260,2,corrected corridor,True,17
+7368,7260,1,omitted,True,0
+7368,7016,3,omitted,False,0
+7368,7016,2,straight fallback,False,13
+7368,7016,1,omitted,False,0
+7380,7363,1,straight fallback,False,133
+7381,7145,1,corrected corridor,True,34
+7383,7185,2,corrected corridor,True,41
+7383,7185,1,omitted,True,0
+7384,7224,1,straight fallback,False,9
+7385,7404,1,straight fallback,False,36
+7385,7181,1,straight fallback,False,22
+7386,7147,2,omitted,False,0
+7386,7147,1,straight fallback,False,15
+7388,7180,2,corrected corridor,True,22
+7388,7180,1,omitted,True,0
+7391,7128,1,corrected corridor,True,38
+7392,7279,1,straight fallback,False,22
+7393,7203,1,corrected corridor,True,78
+7394,7041,2,omitted,False,0
+7394,7041,1,straight fallback,False,52
+7396,7410,3,omitted,False,0
+7396,7410,2,straight fallback,False,19
+7396,7410,1,omitted,False,0
+7397,7230,1,straight fallback,False,42
+7399,7417,2,corrected corridor,True,34
+7399,7417,1,omitted,True,0
+7400,7331,1,corrected corridor,True,34
+7401,7332,1,corrected corridor,True,34
+7401,7409,1,corrected corridor,True,158
+7403,7419,2,corrected corridor,True,34
+7403,7419,1,omitted,True,0
+7403,7398,2,straight fallback,False,14
+7403,7398,1,omitted,False,0
+7405,7074,1,straight fallback,False,20
+7406,7058,1,straight fallback,False,14
+7408,7071,1,straight fallback,False,74
+7409,7228,1,corrected corridor,True,37
+7409,7420,1,corrected corridor,True,165
+7409,7038,2,corrected corridor,True,28
+7409,7038,1,omitted,True,0
+7411,7290,1,straight fallback,False,15
+7411,7215,1,straight fallback,False,17
+7412,7085,2,straight fallback,False,20
+7412,7085,1,omitted,False,0
+7413,7299,1,straight fallback,False,60
+7413,7219,2,straight fallback,False,39
+7413,7219,1,omitted,False,0
+7414,7406,1,corrected corridor,True,120
+7415,7029,1,corrected corridor,True,51
+7417,7418,2,corrected corridor,True,18
+7417,7418,1,omitted,True,0
+7419,7132,3,omitted,True,0
+7419,7132,2,omitted,True,0
+7419,7132,1,corrected corridor,True,12
+7420,7200,1,corrected corridor,True,75
+7421,7218,1,straight fallback,False,32
+7423,7083,1,corrected corridor,True,40
+7424,7293,1,straight fallback,False,26
+7425,7246,1,corrected corridor,True,15
+7426,7203,1,corrected corridor,True,77
+7427,7120,2,straight fallback,False,10
+7427,7120,1,omitted,False,0
+7431,7036,2,corrected corridor,True,30
+7431,7036,1,omitted,True,0
+7432,8141,1,straight fallback,False,186
+7432,8037,1,straight fallback,False,56
+7432,8003,1,straight fallback,False,63
+8002,8100,1,straight fallback,False,31
+8003,8001,1,straight fallback,False,60
+8004,7150,1,straight fallback,False,340
+8005,8023,2,omitted,False,0
+8005,8023,1,straight fallback,False,25
+8006,8134,1,straight fallback,False,27
+8006,8007,1,straight fallback,False,41
+8007,8017,1,straight fallback,False,33
+8008,8053,1,corrected corridor,True,84
+8009,8104,1,straight fallback,False,63
+8010,8103,1,straight fallback,False,39
+8010,8001,1,straight fallback,False,44
+8012,8032,1,straight fallback,False,35
+8013,8136,1,corrected corridor,True,56
+8013,8039,1,corrected corridor,True,116
+8014,8037,1,straight fallback,False,78
+8015,8150,1,straight fallback,False,50
+8016,8152,1,straight fallback,False,15
+8016,8122,1,straight fallback,False,72
+8017,8040,1,straight fallback,False,78
+8018,8133,1,straight fallback,False,30
+8019,8135,1,straight fallback,False,14
+8019,8100,1,straight fallback,False,36
+8019,8052,1,straight fallback,False,26
+8019,8135,2,omitted,False,0
+8020,8154,1,straight fallback,False,104
+8020,8153,1,straight fallback,False,73
+8020,8040,1,straight fallback,False,93
+8020,8029,1,straight fallback,False,75
+8021,8119,1,straight fallback,False,65
+8021,8041,1,corrected corridor,True,45
+8022,8150,1,straight fallback,False,112
+8022,8021,1,straight fallback,False,130
+8023,8111,2,corrected corridor,True,37
+8023,8111,1,omitted,True,0
+8025,8151,1,straight fallback,False,154
+8025,8121,1,straight fallback,False,72
+8025,8055,1,straight fallback,False,90
+8026,8154,1,straight fallback,False,44
+8026,8013,1,straight fallback,False,96
+8027,8134,1,corrected corridor,True,29
+8028,8002,1,straight fallback,False,41
+8030,7389,1,corrected corridor,True,129
+8038,8124,1,straight fallback,False,61
+8038,8066,1,straight fallback,False,50
+8039,8081,1,straight fallback,False,72
+8040,8072,1,straight fallback,False,88
+8041,8063,1,corrected corridor,True,45
+8043,8067,1,corrected corridor,True,167
+8045,8144,1,straight fallback,False,76
+8045,8091,1,corrected corridor,True,94
+8045,8011,2,straight fallback,False,41
+8045,8011,1,omitted,False,0
+8053,8153,1,straight fallback,False,97
+8053,8065,1,straight fallback,False,94
+8054,8092,1,corrected corridor,True,51
+8055,8098,1,straight fallback,False,87
+8056,8138,1,straight fallback,False,41
+8056,8089,1,straight fallback,False,38
+8057,8112,1,corrected corridor,True,314
+8058,8147,1,corrected corridor,True,105
+8058,8068,1,corrected corridor,True,149
+8062,8098,1,straight fallback,False,18
+8063,8125,1,straight fallback,False,75
+8064,8059,1,corrected corridor,True,17
+8065,8149,2,corrected corridor,True,15
+8065,8149,1,omitted,True,0
+8066,8093,1,corrected corridor,True,177
+8068,8083,1,corrected corridor,True,108
+8072,8011,1,straight fallback,False,49
+8073,8108,1,straight fallback,False,94
+8073,8029,1,straight fallback,False,82
+8075,8097,1,corrected corridor,True,104
+8081,8052,1,straight fallback,False,40
+8081,8008,1,straight fallback,False,53
+8084,5011,1,straight fallback,False,54
+8086,8010,1,straight fallback,False,78
+8089,8135,2,corrected corridor,True,35
+8089,8135,1,omitted,True,0
+8090,8092,1,straight fallback,False,84
+8091,8109,1,corrected corridor,True,169
+8093,8128,1,corrected corridor,True,74
+8094,6063,1,straight fallback,False,126
+8094,8139,1,straight fallback,False,22
+8094,8159,1,corrected corridor,True,78
+8095,8140,1,straight fallback,False,22
+8096,8153,1,straight fallback,False,68
+8096,8110,1,straight fallback,False,96
+8097,8113,1,corrected corridor,True,45
+8097,8004,1,corrected corridor,True,171
+8100,8027,1,straight fallback,False,30
+8101,8137,1,straight fallback,False,79
+8101,8063,1,straight fallback,False,94
+8102,8157,1,straight fallback,False,30
+8103,8069,1,corrected corridor,True,43
+8104,6158,1,straight fallback,False,49
+8104,8012,1,straight fallback,False,56
+8105,8127,1,straight fallback,False,90
+8106,8093,1,straight fallback,False,93
+8108,5077,1,straight fallback,False,52
+8109,8123,1,corrected corridor,True,33
+8109,8040,1,straight fallback,False,79
+8111,8125,1,straight fallback,False,79
+8111,8042,1,straight fallback,False,52
+8111,8015,1,straight fallback,False,45
+8113,8133,2,corrected corridor,True,140
+8113,8133,1,omitted,True,0
+8118,8151,1,straight fallback,False,103
+8118,8042,1,straight fallback,False,146
+8118,8014,1,straight fallback,False,79
+8119,8076,2,corrected corridor,True,40
+8119,8076,1,omitted,True,0
+8119,8062,1,straight fallback,False,62
+8120,8140,1,corrected corridor,True,65
+8120,8122,1,straight fallback,False,72
+8120,8141,1,corrected corridor,True,68
+8121,8114,1,corrected corridor,True,78
+8121,8055,1,straight fallback,False,60
+8124,8110,1,corrected corridor,True,49
+8126,5049,1,corrected corridor,True,314
+8127,8018,1,corrected corridor,True,276
+8128,8107,1,straight fallback,False,50
+8132,8144,1,corrected corridor,True,103
+8132,8054,1,straight fallback,False,65
+8133,8147,1,corrected corridor,True,231
+8136,8145,1,straight fallback,False,43
+8136,8073,1,corrected corridor,True,54
+8137,8005,1,corrected corridor,True,90
+8138,8146,1,corrected corridor,True,112
+8138,8100,1,straight fallback,False,33
+8140,6326,1,straight fallback,False,58
+8142,8106,1,straight fallback,False,78
+8142,8066,1,straight fallback,False,44
+8143,8120,1,corrected corridor,True,68
+8143,8032,1,corrected corridor,True,70
+8144,8064,1,straight fallback,False,69
+8145,8107,1,straight fallback,False,76
+8146,8028,1,straight fallback,False,60
+8147,8044,1,corrected corridor,True,80
+8148,5059,1,straight fallback,False,52
+8149,8123,1,corrected corridor,True,25
+8151,8090,1,straight fallback,False,71
+8152,8160,2,omitted,True,0
+8152,8160,1,corrected corridor,True,36
+8153,8108,1,straight fallback,False,70
+8154,8135,1,straight fallback,False,37
+8155,8082,1,corrected corridor,True,68
+8155,5358,1,straight fallback,False,153
+8156,8159,1,corrected corridor,True,145
+8157,5124,1,straight fallback,False,51
+8158,8030,1,corrected corridor,True,167
