@@ -1,0 +1,4 @@
+-r requirements.txt
+# Match this runtime to the installed IBM CPLEX Optimization Studio version.
+cplex==22.2.0.0
+docplex==2.30.251
