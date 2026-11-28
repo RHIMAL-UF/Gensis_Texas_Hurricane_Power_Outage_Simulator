@@ -1,0 +1,11 @@
+{
+  "coefficients": [
+    0.1169671511718619,
+    1.5735777302454714
+  ],
+  "training_zip_days": 933,
+  "held_out_date": "2017-09-01",
+  "held_out_zips": 163,
+  "held_out_mae_percentage_points": 1.233633958087783,
+  "zero_prediction_mae_percentage_points": 1.0613116975205328
+}
