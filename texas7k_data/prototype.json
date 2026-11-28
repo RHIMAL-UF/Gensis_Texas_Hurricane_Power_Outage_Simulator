@@ -1,0 +1,23 @@
+{
+  "status": "Illustrative two-bay service prototype. All dimensions are metres above the same local grade unless noted. No Houston component outcomes were fitted.",
+  "room": {
+    "entry_m": 0.0, "internal_m": 0.30,
+    "basis": "Unsealed at-grade room for this exercise. The 0.30 m rack-base illustration in Ciapessoni et al., section 5.1, stands in for the first vulnerable internal circuit. Floor elevation is assumed zero."
+  },
+  "panel": {
+    "entry_m": 0.0, "internal_m": 0.75,
+    "basis": "Freely communicating enclosure for this exercise. The 0.75 m panel-height illustration in Ciapessoni et al., section 5.1, stands in for the first vulnerable internal part."
+  },
+  "transformer": {
+    "entry_m": 0.60, "internal_m": 0.0,
+    "basis": "Hypothetical first effective ingress opening. The separate downstream internal elevation is assumed nonlimiting. SSEN supports the mechanism only. 0.60 m is an analyst assumption."
+  },
+  "residual_head_m": {
+    "p10": 0.02, "p90": 0.18,
+    "basis": "Working quantiles for additional exterior head after floodwater reaches the governing feature, common in distribution to the three ingress classes with independent draws. Neither derived from enclosure tests nor interpreted as a pressure rating."
+  },
+  "clearance": {
+    "live_part_m": 3.96, "dielectric_gap_m": 1.27, "base_cv": 0.05,
+    "basis": "Single 138 kV / 650 kV BIL screening geometry, USDA RUS Table 4-7. The 5% CV comes from the CIGRE 2025 electrical model. This prototype is used at all exposures for a controlled comparison."
+  }
+}

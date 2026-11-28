@@ -1,0 +1,21 @@
+{
+  "case": "Texas7k_20210804",
+  "buses": 6717,
+  "stations": 4894,
+  "online_branches": 9140,
+  "generators": 731,
+  "load_records": 5095,
+  "distribution_load_records": 4511,
+  "distinct_distribution_substations": 4501,
+  "direct_transmission_loads": 584,
+  "base_mw": 74666.51689515579,
+  "distribution_interface_mw": 59754.41689745653,
+  "source_archive": "Texas7k_20210804_Plus2023.zip",
+  "archive_sha256": "2b1d31182628b0378a05fba4491c522e65fdd87a2e2cc5a70a1581e18a9c2531",
+  "transmission_source": "https://electricgrids.engr.tamu.edu/texas7k/",
+  "combined_source": "https://electricgrids.engr.tamu.edu/texas7k-td/",
+  "interface_workbook": "Texas7k_LoadGenMap.xlsx",
+  "in_service_generators": 637,
+  "electrical_lines": 7173,
+  "transformers": 1967
+}

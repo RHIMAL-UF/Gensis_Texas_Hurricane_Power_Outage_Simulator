@@ -1,0 +1,57 @@
+{
+  "reference": "raised_mid",
+  "units": "metres",
+  "notes": "Starting hardware dimensions for component-specific lifts. Every role and geometry uses the same design depth plus two feet at sites with an assignment. Geometry choices carry no inferred fleet weights.",
+  "profiles": {
+    "old_grade": {
+      "label": "Grade-level floor, flush housing",
+      "floor_above_grade": 0,
+      "plinth_above_floor": 0,
+      "block_above_reference": 0.1016,
+      "reference_surface": "housing"
+    },
+    "flush_mid": {
+      "label": "6-inch slab, flush housing",
+      "floor_above_grade": 0.1524,
+      "plinth_above_floor": 0,
+      "block_above_reference": 0.1016,
+      "reference_surface": "housing"
+    },
+    "raised_low": {
+      "label": "4-inch slab, 100 mm plinth",
+      "floor_above_grade": 0.1016,
+      "plinth_above_floor": 0.1,
+      "block_above_reference": 0.1016,
+      "reference_surface": "housing"
+    },
+    "raised_mid": {
+      "label": "6-inch slab, 100 mm plinth",
+      "floor_above_grade": 0.1524,
+      "plinth_above_floor": 0.1,
+      "block_above_reference": 0.1016,
+      "reference_surface": "housing"
+    },
+    "raised_high": {
+      "label": "8-inch slab, 100 mm plinth",
+      "floor_above_grade": 0.2032,
+      "plinth_above_floor": 0.1,
+      "block_above_reference": 0.1016,
+      "reference_surface": "housing"
+    },
+    "gland_mid": {
+      "label": "6-inch slab, higher terminal row",
+      "floor_above_grade": 0.1524,
+      "plinth_above_floor": null,
+      "block_above_reference": 0.4,
+      "reference_surface": "floor"
+    },
+    "raised_enclosure": {
+      "label": "7-foot raised enclosure",
+      "floor_above_grade": 2.1336,
+      "plinth_above_floor": 0.0,
+      "block_above_reference": 0.1016,
+      "reference_surface": "housing",
+      "basis": "Use the reported Texas postflood enclosure elevation as the room floor. Assume a flush indoor housing and independently transfer the PPL internal block minimum."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "case": "Texas7k_20210804",
+  "line_circuits": 7173,
+  "status_counts": {
+    "endpoint outside search radius": 1687,
+    "insufficient mapped length": 3425,
+    "mapped corridor proxy": 1591,
+    "excessive detour": 436,
+    "co-located terminals": 4,
+    "disconnected mapped corridors": 30
+  },
+  "direct_circuit_km": 82332.74908225752,
+  "selected_circuit_km": 100203.41091890856,
+  "routing_rules": {
+    "endpoint_search_m": 5000,
+    "nearby_features_per_endpoint": 20,
+    "source_endpoint_join_m": 300,
+    "source_endpoint_interior_join_m": 100,
+    "gap_cost_multiplier": 5,
+    "known_voltage_mismatch_multiplier": 1.5,
+    "minimum_mapped_fraction": 0.8,
+    "maximum_route_to_straight_ratio": 3,
+    "crossing_rule": "No connection added at ordinary geometric crossings."
+  },
+  "archived_search_controls": 25,
+  "corridor_source": "HIFLD snapshot from Harvey_Full_Network_Routes_20261118",
+  "source_sha256": "a9151f3164570c28daa235585026827d32da957bb6a1f5ee5f0237f7fe09c4e4",
+  "review": "Texas7k matches are provisional geographic proxies. Individual circuit identity and 2017 corridor continuity are unverified.",
+  "wind_sampling": "Fixed original Texas7k support count per circuit, with samples redistributed along accepted corridors."
+}

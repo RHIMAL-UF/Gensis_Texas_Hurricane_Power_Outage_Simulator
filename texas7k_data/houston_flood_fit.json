@@ -1,0 +1,16 @@
+{
+  "case": "Texas7k_20210804",
+  "model": "Houston whole-station 30m flood DC",
+  "coefficients": [
+    0.0,
+    5.791299785533546
+  ],
+  "training_dates": "2017-08-27 through 2017-08-31",
+  "held_out_date": "2017-09-01",
+  "training_zip_days": 933,
+  "matched_zip_days": 1096,
+  "unmatched_observed_zip_days": 0,
+  "held_out_zips": 163,
+  "held_out_mae_percentage_points": 1.1617137695834576,
+  "zero_prediction_mae_percentage_points": 1.0613116975205328
+}
