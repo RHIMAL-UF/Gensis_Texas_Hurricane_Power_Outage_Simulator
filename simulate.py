@@ -4,33 +4,30 @@ from datetime import datetime
 from time import perf_counter
 from pathlib import Path
 
-DEFAULT_CASE = Path(__file__).resolve().parent/'data'
+DEFAULT_CASE = Path(__file__).resolve().parent/'texas7k_data'
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Run the bundled Texas 2,000-bus hurricane power system simulator.')
-    parser.add_argument('--model',choices=['scuc','dc'],default='scuc',
-                        help='Base-case unit commitment is the default. DC gives faster approximate delivery estimates.')
-    parser.add_argument('--scuc-workers',type=int,default=1,
-                        help='Local processes for distinct draw schedules. Parallel workers each use one CPLEX thread.')
-    parser.add_argument('--scuc-checkpoint',type=Path,
-                        help='Save verified SCUC windows to this file for reuse if the run is interrupted.')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', choices=['dc'], default='dc', help='DC power flow dispatch.')
     parser.add_argument('--solver', type=str.lower, choices=['highs','cplex'],
-                        help='SCUC requires CPLEX. DC defaults to HiGHS and also supports CPLEX.')
-    parser.add_argument('--dispatch-minutes', type=int, choices=[15,60,180], default=180,
-                        help='Dispatch interval in minutes (default 180 for the bundled grid).')
+                        help='Linear optimization solver for DC dispatch (default HiGHS).')
+    parser.add_argument('--dispatch-minutes', type=int, choices=[15,60,180],
+                        help='Dispatch interval. Texas7k defaults to 60 minutes. The legacy grid defaults to 180.')
     parser.add_argument('--hours',type=int,default=192,help='Duration in whole hours (default 192)')
     parser.add_argument('--case',choices=['combined','flood','wind','intact'],help='Defaults to the scenario implied by the supplied hazard files')
     parser.add_argument('--whole-station-median',type=float,help='Depth in metres at 50 percent whole-station loss (default 1.2)')
     parser.add_argument('--whole-station-lower-beta',type=float,help='Log dispersion below the median depth (default 0.4)')
     parser.add_argument('--whole-station-upper-beta',type=float,help='Log dispersion above the median for whole-station fragility (default 0.4)')
     parser.add_argument('--fragility', choices=['linear','lognormal','two-bay','whole-station'],
-                        help='Station flood model (default linear). The historical whole-station name selects lognormal.')
+                        help='Station flood model. Texas7k defaults to linear. The historical whole-station name selects lognormal.')
     parser.add_argument('--wind-rule',choices=['sampled','threshold-0.5'],default='sampled',
                         help='Sample circuit thresholds or replay the historical deterministic 0.5 rule')
+    parser.add_argument('--design',choices=['prototype','design-0ft','design-2ft','design-6ft'],
+                        help='Texas7k two-bay equipment elevation scenario (default design-2ft)')
     parser.add_argument('--draw',type=int,help='Diagnostic only: select one hazard realization (default: all 200)')
-    parser.add_argument('--sampling', default='random', choices=['lhs','random','control-variate','importance'],
-                        help='Sampling method for the 200 damage histories (default random for the bundled grid).')
+    parser.add_argument('--sampling', choices=['lhs','random','control-variate','importance'],
+                        help='Sampling method for the 200 damage histories. Texas7k defaults to randomized Latin hypercube (lhs).')
     parser.add_argument('--seed', type=int, default=20261124,
                         help='Nonnegative sampling seed. Use the same seed and method to replay a draw.')
     parser.add_argument('--data',type=Path,default=DEFAULT_CASE)
@@ -48,15 +45,13 @@ def main():
     parser.add_argument('--start-utc', default='2017-08-25T00:00:00Z', help='UTC time for hour zero')
     parser.add_argument('--check',action='store_true',help='Check inputs and solver availability without running')
     parser.add_argument('--grid-only', action='store_true',
-                        help='Skip service maps. Save the draw and substation results.')
+                        help='Skip service maps and feeder breakdowns. Bundled Texas7k area tables and draw archives are still saved.')
     parser.add_argument('--estimate-houston-customers', action='store_true',
-                        help='Also run the historical Houston customer estimator for a mapped three-hour dispatch study.')
+                        help='Also run the historical Houston customer estimator for a 180-minute Texas7k flood study.')
     for hazard in ('flood','wind'):
         parser.add_argument(f'--{hazard}-grid',type=Path,help='Companion geographic field for the report map')
         parser.add_argument(f'--{hazard}-grid-variable',help='Variable name for a companion NetCDF field')
     args = parser.parse_args()
-    if args.scuc_workers<1 or (args.model!='scuc' and (args.scuc_workers!=1 or args.scuc_checkpoint is not None)):
-        parser.error('Worker and checkpoint options require SCUC and a positive worker count.')
     if args.seed < 0:
         parser.error('--seed must be a nonnegative integer.')
     if args.wind_intensity=='mean-10m' and (not args.wind or args.wind.suffix.lower() not in ('.nc','.nc4','.cdf')):
@@ -72,18 +67,24 @@ def main():
     if args.case is None:
         args.case = ('combined' if args.flood and args.wind else 'flood' if args.flood
                      else 'wind' if args.wind else 'intact')
-    if (args.data/'load_interfaces.csv').is_file():
-        parser.error('Select a 2,000-bus case directory for this edition.')
+    texas7k = (args.data/'load_interfaces.csv').is_file()
+    if args.sampling is None:
+        args.sampling = 'lhs' if texas7k else 'random'
     stochastic = args.case in ('flood','combined') or (args.case=='wind' and args.wind_rule=='sampled')
     sampling_method = args.sampling if stochastic else 'deterministic'
     if args.case in ('flood', 'combined') and args.fragility is None:
+        if not texas7k:
+            parser.error('Choose --fragility for a flood run on the legacy grid.')
         args.fragility = 'linear'
     if args.case in ('wind', 'intact') and args.fragility is not None:
         parser.error('--fragility applies only to flood and combined runs.')
     if args.draw is not None and args.case=='intact':
         parser.error('--draw applies to wind, flood or combined cases.')
-    if args.estimate_houston_customers and (args.grid_only or args.dispatch_minutes != 180):
-        parser.error('--estimate-houston-customers requires maps and 180-minute dispatch.')
+    if args.dispatch_minutes is None:
+        args.dispatch_minutes = 60 if (args.data/'load_interfaces.csv').is_file() else 180
+    if args.estimate_houston_customers and (not texas7k or args.grid_only or args.dispatch_minutes != 180
+                                             or args.case not in ('flood','combined')):
+        parser.error('--estimate-houston-customers requires a Texas7k flood or combined run with maps and 180-minute dispatch.')
     if args.hours<=0 or (args.hours*60) % args.dispatch_minutes:
         parser.error('Choose a positive whole-hour duration divisible by the dispatch interval.')
     if args.case in ('flood','combined') and args.flood is None:
@@ -108,20 +109,39 @@ def main():
         args.solver = resolve_solver(args.model,args.solver)
     except ValueError as error:
         parser.error(str(error))
+    if args.design is not None and (not texas7k or args.fragility!='two-bay'):
+        parser.error('--design applies to Texas7k flood cases with two-bay fragility.')
+    if texas7k and args.fragility=='two-bay' and args.design is None:
+        args.design = 'design-2ft'
     curve = {key:getattr(args,'whole_station_'+key) for key in ('median','lower_beta','upper_beta') if getattr(args,'whole_station_'+key) is not None}
     if curve and args.fragility not in ('lognormal','whole-station'):
         parser.error('Lognormal parameters require --fragility lognormal or its historical name whole-station.')
     wind_detail, sampling_info = {}, {}
-    assignment = dict(dispatch_minutes=args.dispatch_minutes,wind_rule=args.wind_rule,audit={}, wind_detail=wind_detail, radius=args.point_radius_km, allow_outside=args.outside_coverage=='zero',
+    assignment = dict(dispatch_minutes=args.dispatch_minutes,wind_rule=args.wind_rule,design=args.design,audit={}, wind_detail=wind_detail, radius=args.point_radius_km, allow_outside=args.outside_coverage=='zero',
                       wind_var=args.wind_variable, direction_var=args.direction_variable, wind_intensity=args.wind_intensity,
                       flood_var=args.flood_depth_variable, sampling=args.sampling, seed=args.seed,
                       sampling_info=sampling_info)
     assignment.update(curve)
+    if texas7k and args.wind and not args.check:
+        assignment['tower_detail'] = {}
     try:
         grid, blocks, starts, hourly = read_case(args.data,args.hours,args.case,args.draw,args.flood,args.wind,args.start_utc, fragility=args.fragility, include_depths=True, assignment=assignment)
     except (ValueError,KeyError,OSError,AttributeError) as error:
         parser.exit(2,f'Input check failed: {error}\n')
     buses,gen,lines,_,_ = grid
+    geographic_data = texas7k and (args.data.resolve() == DEFAULT_CASE or (args.data/'geography').exists())
+    if geographic_data:
+        from statewide_outages import GeographicOutages
+        try:
+            geography = GeographicOutages(args.data,None,buses)
+            if not args.grid_only:
+                for name in ('zctas.geojson','block_groups.geojson'):
+                    if not (args.data/'geography'/name).is_file():
+                        raise ValueError(f'Missing statewide map boundaries: {name}')
+        except (ValueError, OSError, KeyError) as error:
+            parser.exit(2,f'Geographic input check failed: {error}\n')
+    else:
+        geography = None
     try:
         check_solver(args.solver, len(buses))
     except RuntimeError as error:
@@ -129,10 +149,12 @@ def main():
     realizations = max(len(np.atleast_2d(mask)) for mask in blocks[0][1:])
     draw_label = f'  |  {args.fragility}  |  {realizations} realization(s)' if args.fragility else f'  |  {realizations} realization(s)'
     print(f'{args.model.upper()}  |  {args.solver}  |  {args.hours} hours  |  {args.dispatch_minutes}-minute dispatch  |  {args.case}{draw_label}  |  {sampling_method}',flush=True)
-    if args.model=='scuc':
-        print('Base-case unit commitment',flush=True)
     print(f'{len(buses)} buses, {len(gen)} generators, {len(lines)} lines. Input check passed.',flush=True)
     if args.check:
+        if geography is not None:
+            groups = sum(geography.ids['block_group'] != 'UNASSIGNED')
+            zips = sum(geography.ids['zip'] != 'UNASSIGNED')
+            print(f'Statewide allocation checked for {groups:,} block groups and {zips:,} ZCTAs.',flush=True)
         from tempfile import TemporaryDirectory
         from hazard_maps import build_hazard_map
         with TemporaryDirectory() as temporary:
@@ -150,11 +172,13 @@ def main():
     with TemporaryDirectory(dir=out.parent) as temporary:
         stage = Path(temporary)/'results'
         stage.mkdir()
+        if geography is not None:
+            geography.stage = stage
         dispatch_start = perf_counter()
-        table, shedding, generation, commitments, traces = solve_run(
+        table, shedding, generation, _, traces = solve_run(
             grid,blocks,starts,args.model,args.solver,args.draw, station_output=stage/STATION_DRAW_FILE,
-            likelihood_ratios=sampling_info['likelihood_weights'],
-            workers=args.scuc_workers,checkpoint=args.scuc_checkpoint,flood_attribution=args.case in ('flood','combined'))
+            likelihood_ratios=sampling_info['likelihood_weights'], geographic_output=geography,
+            flood_attribution=args.case in ('flood','combined'))
         dispatch_seconds = perf_counter()-dispatch_start
         draws = traces.groupby('draw').agg(unserved_mwh=('unserved_mwh','sum'),
             peak_unserved_mw=('unserved_mw','max'), final_failed_stations=('flood_failed_stations','last'),
@@ -170,11 +194,6 @@ def main():
         traces.to_csv(stage/'draw_intervals.csv',index=False)
         pd.DataFrame(table).to_csv(stage/'intervals.csv',index=False)
         arrays = dict(bus_ids=buses.bus.to_numpy(),unserved_mw=shedding,generator_mw=generation)
-        if commitments:
-            if realizations==1:
-                arrays['commitment'] = np.asarray(commitments,dtype=bool)
-            else:
-                arrays['commitment_fraction'] = np.asarray(commitments)
         np.savez_compressed(stage/'grid_results.npz',**arrays)
         energy = sum(r['unserved_mwh'] for r in table)
         summary = dict(dispatch_minutes=args.dispatch_minutes,dispatch_wall_seconds=dispatch_seconds,model=args.model,solver=args.solver,case=args.case,hours=args.hours,
@@ -189,13 +208,7 @@ def main():
                 reference='same wind damage without flooding' if args.case=='combined' else 'intact grid',
                 mean_flood_attributable_mwh=float(draws.normalized_weight @ draws.flood_attributable_mwh),
                 mean_flood_free_unserved_mwh=float(draws.normalized_weight @ draws.flood_free_unserved_mwh))
-        if args.model=='scuc':
-            summary['damage_lookahead'] = 'Use currently realized damage with forecast demand in the next interval.'
         summary['grid_only'] = args.grid_only
-        if args.model=='scuc':
-            summary['scuc_security'] = traces.attrs['scuc_security']
-            if 'scuc_execution' in traces.attrs:
-                summary['scuc_execution'] = traces.attrs['scuc_execution']
         summary['sampling_design'] = sampling_info['design']
         if sampling_method=='importance' and args.draw is None:
             summary['importance_effective_sample_size'] = float(1. / (draws.normalized_weight @ draws.normalized_weight))
@@ -207,14 +220,17 @@ def main():
             summary['independent_solver_retries'] = traces.attrs['independent_solver_retries']
         if args.wind:
             summary['wind_rule'] = args.wind_rule
+        if args.design:
+            summary['equipment_design'] = args.design
         if args.flood or args.wind:
             summary['hazard_inputs'] = dict(flood=args.flood.name if args.flood else None,
                                             wind=args.wind.name if args.wind else None,
                                             point_radius_km=args.point_radius_km,
                                             outside_coverage=args.outside_coverage,
                                             assignment=assignment['audit'])
-        if not args.grid_only:
+        if not args.grid_only and not texas7k:
             from service_map import publish
+            from distribution_power_outage_estimator import write_run_estimates
             label = f"Texas {args.case} · {args.model.upper()}"
             if args.case in ('flood', 'combined'):
                 label += f" · {args.fragility}"
@@ -223,15 +239,14 @@ def main():
             publish(stage / "Service map", arrays["bus_ids"], shedding,
                     [row["duration_h"] for row in table], label=label, start=summary["start_utc"], realizations=realizations)
             summary["service_map"] = "Service map/Outage map.html"
-            if args.estimate_houston_customers:
-                demand = [load for load, _, _ in blocks]
-                if args.case in ('flood', 'combined'):
-                    from houston_flood_estimator import write_flood_estimates
-                    summary["zip_estimator"] = "Houston station flood depth and grid shortfall, by local day"
-                    summary["zip_estimates"] = write_flood_estimates(stage, buses, shedding, demand, starts, hourly)
-                else:
-                    from distribution_power_outage_estimator import write_run_estimates
-                    summary["zip_estimates"] = write_run_estimates(stage, arrays["bus_ids"], shedding, demand, starts)
+            demand = [load for load, _, _ in blocks]
+            if args.case in ('flood', 'combined'):
+                from houston_flood_estimator import write_flood_estimates
+                summary["zip_estimator"] = "Houston station flood depth and grid shortfall, by local day"
+                summary["zip_estimates"] = write_flood_estimates(stage, buses, shedding, demand, starts, hourly)
+            else:
+                summary["zip_estimates"] = write_run_estimates(
+                    stage, arrays["bus_ids"], shedding, demand, starts)
         if wind_detail:
             circuits = lines[['from_bus','to_bus','circuit']].copy()
             for column, values in wind_detail.items():
@@ -257,6 +272,23 @@ def main():
                 summary['expected_one_bay_stations'] = hourly.attrs['expected_partial']
         summary['substation_draw_intervals'] = STATION_DRAW_FILE
         summary['report'] = 'Simulation report.pdf'
+        if texas7k:
+            from texas7k_service import geographic_outputs, write_results
+            write_results(stage,args.data,buses,blocks,shedding,pd.DataFrame(table),summary)
+            if geography is not None:
+                summary['statewide_geography'] = geography.summary
+                if args.grid_only:
+                    from statewide_outages import ensure_maximum_outage
+                    ensure_maximum_outage(stage,summary)
+            if not args.grid_only:
+                geographic_outputs(stage,args.data,buses,blocks,shedding,starts,hourly,summary,
+                                   estimate_customers=args.estimate_houston_customers)
+                if geography is not None:
+                    from statewide_outage_map import PNG_NAME, write_statewide_outage_map
+                    geography.summary['map'] = write_statewide_outage_map(stage,args.data,summary)
+                    geography.summary['zip_figure'] = PNG_NAME
+            if geography is None:
+                summary['statewide_geography'] = {'status': 'No statewide allocation supplied with this case.'}
         write_report(stage,summary,pd.DataFrame(table),draws,traces,args.data,map_sources)
         (stage/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
         stage.rename(out)

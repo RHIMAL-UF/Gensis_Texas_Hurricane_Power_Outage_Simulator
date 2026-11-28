@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas geographic outages</title>
+<style>
+* {box-sizing:border-box}
+:root {font:15px/1.45 system-ui,Arial,sans-serif;color:#173c42;background:#f5f6f2}
+body {margin:0}
+main {max-width:1540px;margin:auto;padding:28px clamp(14px,3vw,48px)}
+h1 {font:600 clamp(27px,3vw,42px)/1.13 Georgia,serif;letter-spacing:-.025em;margin:0 0 8px}
+h2 {font-size:1.1rem;margin:0}
+p {margin:.25rem 0}
+.meta,.note {color:#4b6364}
+.controls {margin:1.3rem 0 1rem;display:flex;gap:16px 24px;align-items:end;flex-wrap:wrap}
+label {font-size:.83rem;font-weight:650;display:block;margin-bottom:4px}
+select,input,button {font:inherit;color:inherit;background:white;border:1px solid #9eb1ac;border-radius:4px;padding:6px 9px}
+input {width:160px}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible {outline:3px solid #ca6932;outline-offset:2px}
+.panels {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article,.readout {border:1px solid #cbd4ce;background:white;border-radius:6px}
+article {overflow:hidden}
+article header {padding:13px 14px 4px;min-height:4.5rem}
+canvas {display:block;width:100%;aspect-ratio:1.14;background:#fff;touch-action:none;cursor:crosshair}
+article footer {padding:5px 14px 12px;color:#4b6364;font-size:.83rem}
+.legend {display:flex;gap:7px 14px;flex-wrap:wrap;margin:7px 0 15px}
+.legend span {display:inline-flex;gap:5px;align-items:center;white-space:nowrap;font-size:.88rem}
+.legend i {height:13px;width:18px;border:1px solid #243d3a26}
+.readout {padding:12px 15px;margin:15px 0;min-height:54px}
+.readout strong {padding-right:12px}
+#values {display:inline-flex;gap:6px 18px;flex-wrap:wrap}
+.note {font-size:.87rem;max-width:120ch}
+#status {margin:.3rem 0;min-height:1em;font-size:.88rem}
+@media(max-width:780px){.panels{grid-template-columns:repeat(3,minmax(190px,1fr));overflow-x:auto}.controls{gap:9px 15px}article header{min-height:5.8rem}}
+@media print{.controls,#status{display:none}main{padding:0}.panels{grid-template-columns:repeat(3,1fr)}.readout{break-inside:avoid}}
+</style></head>
+<body><main>
+<h1>Texas power outages</h1><p><strong id="peakInterval"></strong></p><p class="meta" id="context"></p><p class="meta" id="settings"></p>
+<div class="controls">
+<div><label for="layer">Map geography</label><select id="layer"><option value="zip">ZIP Code Tabulation Areas</option><option value="bg">Census block groups</option></select></div>
+<form id="lookup"><label id="lookupLabel" for="area">Find a five-digit ZIP area</label><input id="area" inputmode="numeric" autocomplete="off"><button>Find</button></form>
+<div><button type="button" id="zoomIn" aria-label="Zoom all maps in">Zoom in</button>
+<button type="button" id="zoomOut" aria-label="Zoom all maps out">Zoom out</button>
+<button type="button" id="reset">Statewide view</button></div></div>
+<p id="status" role="status"></p>
+<section class="panels" id="panels" aria-label="Fewest affected ZIP areas, mean across draws, and most affected ZIP areas in one dispatch interval"></section>
+<div class="readout" aria-live="polite"><strong id="chosen">Select an area</strong><span id="values"></span></div>
+<h2 id="metric">Unserved power per area (MW)</h2><div class="legend" id="legend"></div>
+<p class="note" id="definition">A ZIP area is affected when it has positive unserved MW. The left and right maps show individual draws. The center averages both the affected ZIP count and each area’s MW across draws, so its shaded areas can come from different outages. ZIP counts cover named Census ZCTAs. Statewide MW includes unassigned shortfall.</p>
+<p class="note" id="source"></p>
+<noscript>Enable JavaScript to use this map. The run also contains the figure Texas ZIP outage scenarios.png.</noscript>
+</main>
+<script id="results" type="application/json">/*STATEWIDE_RESULTS*/</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('results').textContent);
+const el = id => document.getElementById(id);
+const formatter = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const measure = value => (value>0 && value<0.01 ? '<0.01' : formatter.format(value))+' MW';
+el('context').textContent=data.context;
+el('settings').textContent=data.settings;
+el('peakInterval').textContent=data.peakDetail;
+let labels=[...data.legend,'No allocated demand'], colors=[...data.colors,data.noDemand];
+if(data.attributable){
+  document.title=document.querySelector('h1').textContent='Texas flood-attributable power outages';
+  el('metric').textContent='Change in unserved power per area (MW)';
+  el('definition').textContent='Each draw is compared with the same dispatch history without flooding. Green indicates less local shedding. ZIP counts use increases above 0.000001 MW. Statewide totals include unassigned areas.';
+  labels.unshift('Decrease');colors.unshift('#69af96');
+}
+for(const [i,label] of labels.entries()){
+  const item=document.createElement('span'),swatch=document.createElement('i');
+  swatch.style.background=colors[i];
+  item.append(swatch,document.createTextNode(label));
+  el('legend').appendChild(item);
+}
+const panels=data.labels.map((label,i)=>{
+  const article=document.createElement('article'),head=document.createElement('header');
+  const h=document.createElement('h2'),amount=document.createElement('p');
+  h.textContent=label; amount.textContent='Statewide '+measure(data.totals[i]);
+  const coverage=document.createElement('p');coverage.textContent=data.coverageLabels[i];
+  head.append(h,coverage,amount);
+  const canvas=document.createElement('canvas');
+  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',
+    label+', '+coverage.textContent+', '+amount.textContent+', '+data.peakDetail);
+  const foot=document.createElement('footer'); article.append(head,canvas,foot);el('panels').appendChild(article);
+  return {canvas,foot,ctx:canvas.getContext('2d'),i};
+});
+const picker=document.createElement('canvas').getContext('2d');
+const palette=(value,requested)=>{
+  if(requested===0) return data.noDemand;
+  if(data.attributable && value < -1e-6) return '#69af96';
+  if(data.attributable && Math.abs(value)<=1e-6) return data.colors[0];
+  if(value===0) return data.colors[0];
+  const j=data.cuts.findIndex(high=>value<=high);
+  return data.colors[j<0 ? data.colors.length-1 : j+1];
+};
+let areas=[], byId, view, fullView, selected=null, redrawId=0;
+function draw(){
+  redrawId=0;
+  for(const panel of panels){
+    const {canvas,ctx,i}=panel,box=canvas.getBoundingClientRect(),w=box.width,h=box.height;
+    if(!w || !h)continue;
+    const d=Math.min(window.devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(w*d) || canvas.height!==Math.round(h*d)){
+      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    }
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+    const scale=Math.min(w/view.width,h/view.height), x0=view.x-w/(2*scale), y0=view.y-h/(2*scale);
+    panel.transform={scale,x0,y0};
+    const x1=x0+w/scale,y1=y0+h/scale;
+    ctx.scale(scale,scale);ctx.translate(-x0,-y0);
+    const count=areas.length;
+    ctx.strokeStyle='#89979466';
+    ctx.lineWidth=(count>5000 ? .14 : .26)/scale;
+    for(const region of areas){
+      const [xmin,ymin,xmax,ymax]=region[2];
+      if(xmax<x0 || xmin>x1 || ymax<y0 || ymin>y1)continue;
+      const path=region[4] || (region[4]=new Path2D(region[3]));
+      ctx.fillStyle=palette(region[1][i+1],region[1][0]);
+      ctx.fill(path,'evenodd');ctx.stroke(path);
+    }
+    if(selected){
+      ctx.strokeStyle='#143f52';ctx.lineWidth=2/scale;
+      ctx.stroke(selected[4] || (selected[4]=new Path2D(selected[3])));
+    }
+    ctx.setTransform(d,0,0,d,0,0);
+    ctx.font='10px system-ui, sans-serif';ctx.textBaseline='bottom';
+    for(const [label,wx,wy] of data.cities){
+      const x=(wx-x0)*scale,y=(wy-y0)*scale;
+      if(x<0 || x>w || y<0 || y>h)continue;
+      ctx.fillStyle='#35575b';ctx.beginPath();ctx.arc(x,y,1.6,0,2*Math.PI);ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle='#fffffff0';ctx.strokeText(label,x+3,y-1);ctx.fillText(label,x+3,y-1);
+    }
+  }
+}
+function redraw(){if(!redrawId)redrawId=requestAnimationFrame(draw)}
+function setDetails(region){
+  selected=region;el('values').replaceChildren();
+  el('chosen').textContent=region ? (el('layer').value==='zip'?'ZCTA ':'Block group ')+region[0] : 'Select an area';
+  if(!region){
+    el('values').textContent='Click a polygon or find its Census identifier.';return;
+  }
+  el('area').value=region[0];
+  const [requested,...values]=region[1];
+  for(const [label,value] of [['Requested power',requested],...data.labels.map((label,i)=>[label,values[i]])]){
+    const span=document.createElement('span');span.textContent=label+' · '+measure(value);el('values').appendChild(span);
+  }
+  if(!requested){const note=document.createElement('span');note.textContent='No allocated demand';el('values').appendChild(note)}
+}
+function loadLayer(){
+  const key=el('layer').value,layer=data.layers[key];
+  areas=layer.areas;byId=new Map(areas.map(r=>[r[0],r]));
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const r of areas){const b=r[2];x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}
+  fullView={x:(x0+x1)/2,y:(y0+y1)/2,width:(x1-x0)*1.055,height:(y1-y0)*1.055};
+  view={...fullView};setDetails(null);el('area').value='';
+  el('lookupLabel').textContent=key==='zip'?'Find a five-digit ZIP area':'Find a 12-digit block-group GEOID';
+  el('status').textContent=formatter.format(areas.length)+(key==='zip'?' ZCTAs':' census block groups')+' · Zoom or drag any panel to move all three maps.';
+  el('source').textContent=key==='zip'?'U.S. Census ZIP Code Tabulation Areas (ZCTAs) approximate postal ZIP service areas. The map uses 2010 ZCTA definitions for the Harvey-era geography. White gaps lie outside the displayed polygons.':'U.S. Census block groups are identified by their 12-digit GEOIDs. The simulator allocates transmission bus shortfalls to their synthetic service areas.';
+  panels.forEach(p=>p.foot.textContent='Unassigned to '+(key==='zip'?'a ZCTA':'a block group')+' · '+measure(layer.unassigned[p.i]));
+  redraw();
+}
+function zoom(amount,anchor){
+  const oldWidth=view.width;
+  const next=Math.min(fullView.width,Math.max(fullView.width/550,view.width*amount));
+  const factor=next/oldWidth;
+  view={width:next,height:view.height*factor,
+        x:anchor.x+(view.x-anchor.x)*factor,y:anchor.y+(view.y-anchor.y)*factor};
+  if(next===fullView.width)view={...fullView};
+  redraw();
+}
+function world(panel,event){
+  const b=panel.canvas.getBoundingClientRect(),t=panel.transform;
+  return {x:t.x0+(event.clientX-b.left)/t.scale,y:t.y0+(event.clientY-b.top)/t.scale};
+}
+for(const panel of panels){
+  const canvas=panel.canvas;let drag=null;
+  canvas.addEventListener('wheel',e=>{
+    if(!panel.transform)return;e.preventDefault();zoom(Math.exp(Math.max(-1,Math.min(1,e.deltaY/350))),world(panel,e));
+  },{passive:false});
+  canvas.onpointerdown=e=>{
+    if(!panel.transform || !e.isPrimary || e.button!==0)return;
+    canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,view:{...view},scale:panel.transform.scale,moved:false};
+  };
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.hypot(dx,dy)>3)drag.moved=true;
+    if(drag.moved){view={...drag.view,x:drag.view.x-dx/drag.scale,y:drag.view.y-dy/drag.scale};redraw()}
+  };
+  canvas.onpointerup=e=>{
+    if(!drag)return;
+    if(!drag.moved){
+      const {x,y}=world(panel,e);
+      const region=areas.find(r=>{
+        const b=r[2];
+        return b[0]<=x && x<=b[2] && b[1]<=y && y<=b[3] && picker.isPointInPath(r[4] || (r[4]=new Path2D(r[3])),x,y,'evenodd');
+      });
+      setDetails(region || null);redraw();
+    }
+    drag=null;
+  };
+  canvas.onpointercancel=()=>{drag=null};
+}
+el('lookup').onsubmit=event=>{
+  event.preventDefault();
+  const id=el('area').value.trim(),r=byId.get(id);
+  if(!r){el('status').textContent='No matching area in this inventory. Enter its complete Census identifier.';return}
+  const [x0,y0,x1,y1]=r[2], width=Math.max(x1-x0,fullView.width/250),height=Math.max(y1-y0,fullView.height/250);
+  view={x:(x0+x1)/2,y:(y0+y1)/2,width:width*2,height:height*2};
+  el('status').textContent='Showing '+id+' in all three panels.';setDetails(r);redraw();
+};
+el('zoomIn').onclick=()=>zoom(.6,view);
+el('zoomOut').onclick=()=>zoom(1/.6,view);
+el('reset').onclick=()=>{view={...fullView};el('status').textContent='Showing the statewide extent.';redraw()};
+el('layer').onchange=loadLayer;
+window.addEventListener('resize',redraw);
+loadLayer();
+</script></body></html>

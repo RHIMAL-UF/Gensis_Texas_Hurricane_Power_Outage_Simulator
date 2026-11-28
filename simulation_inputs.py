@@ -242,13 +242,7 @@ def read_case(folder, hours, case, draw, flood_path=None, wind_path=None, start_
     numeric(lines.limit_mw,'limit_mw')
     if not np.isfinite(lines.x_pu).all() or (lines.x_pu == 0).any():
         raise ValueError('Lines require finite, nonzero reactance and a valid MW limit.')
-    values = gen[['min_mw','max_mw','ramp_mw_h','min_up_h','min_down_h','start_cost',
-                  'stop_cost','fixed_cost_h','price1','price2','price3','price4','initial_mw']]
-    numeric(values,'Generator parameters')
-    if ((gen.min_mw > gen.max_mw).any() or (gen.initial_mw > gen.max_mw).any()
-            or not gen.status.isin(['Closed','Open']).all()
-            or (gen.loc[gen.status.eq('Open'),'initial_mw'] > 0).any()):
-        raise ValueError('Check generator capacities, initial output and Open/Closed status.')
+    numeric(gen.max_mw, 'Generator capacity')
     if buses.bus.isna().any() or buses.bus.duplicated().any() or buses.station.isna().any():
         raise ValueError('Each grid connection needs one unique bus ID and one station.')
     index = pd.Index(buses.bus)

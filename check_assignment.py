@@ -172,12 +172,77 @@ def check_geometry(root):
           f'{len(points)} modeled wind samples and an off-chord gust assignment.')
 
 
+def check_texas7k(root):
+    data = root/'texas7k_data'
+    buses = pd.read_csv(data/'buses.csv')
+    stations = pd.read_csv(data/'station_locations.csv').set_index('station_id',verify_integrity=True)
+    interfaces = pd.read_csv(data/'load_interfaces.csv')
+    native = json.loads((data/'case_summary.json').read_text())
+    lines = pd.read_csv(data/'lines.csv')
+    assert len(stations)==native['stations'] and len(buses)==native['buses']
+    assert buses.station.isin(stations.index).all() and len(interfaces)==native['load_records']
+    assert not interfaces.duplicated(['BusNum','LoadID']).any()
+    load = interfaces.groupby('BusNum').LoadSMW.sum().reindex(buses.bus,fill_value=0)
+    np.testing.assert_allclose(load,buses.base_mw,atol=.00001)
+    key = ['from_bus','to_bus','circuit']
+    inventory = pd.read_csv(data/'wind_route_inventory.csv')
+    with np.load(data/'wind_sampling.npz') as geometry:
+        np.testing.assert_array_equal(lines[key],geometry['branch_keys'])
+        counts = np.bincount(geometry['branch_index'],minlength=len(lines))
+        np.testing.assert_array_equal(counts,inventory.sample_count)
+        assert not np.any(counts[lines.device.eq('Transformer')])
+        samples = geometry['lon_lat']
+        assert np.isfinite(samples).all()
+        bearings = geometry['bearing_deg']
+        assert np.all((bearings >= 0) & (bearings < 180))
+    features = json.loads((data/'transmission_routes.geojson').read_text())['features']
+    lookup = {tuple(k): i for i, k in enumerate(lines[key].to_numpy())}
+    site_by_bus = stations.loc[buses.station, ['longitude','latitude']].set_axis(buses.bus)
+    span = np.r_[0, np.cumsum(counts)]
+    seen = set()
+    probe = None
+    for feature in features:
+        props = feature['properties']
+        identity = tuple(props[k] for k in key)
+        assert identity not in seen
+        seen.add(identity)
+        i = lookup[identity]
+        coords = np.atleast_2d(feature['geometry']['coordinates'])
+        ends = coords[[0,-1]]
+        np.testing.assert_array_equal(ends, site_by_bus.loc[list(identity[:2])])
+        if props['mapped']:
+            assert props['candidate_mapped_fraction'] >= .8 and props['candidate_detour_ratio'] <= 3.
+            if probe is None and counts[i] > 0:
+                pts = samples[span[i]:span[i+1]]
+                scale = np.array([111*np.cos(np.deg2rad(ends[0,1])), 111.])
+                vector = (ends[1]-ends[0])*scale
+                delta = (pts-ends[0])*scale
+                t = np.clip(delta@vector/(vector@vector),0,1)
+                off_chord_km = np.linalg.norm(delta-t[:,None]*vector,axis=1)
+                if off_chord_km.max() > 2:
+                    probe = i, pts[off_chord_km.argmax()]
+        elif feature['geometry']['type']=='Point':
+            assert counts[i] == 0 and props['selected_km'] == 0.
+        else:
+            np.testing.assert_array_equal(coords, ends)
+    assert seen == set(map(tuple, lines.loc[lines.device.eq('Line'),key].values))
+    assert probe is not None, 'Expected wind samples on a bent Texas7k corridor'
+    circuit, xy = probe
+    with TemporaryDirectory() as temporary:
+        path = Path(temporary)/'gust.csv'
+        pd.DataFrame([dict(start_hour=0,longitude=xy[0],latitude=xy[1],gust_mps=75)]).to_csv(path,index=False)
+        probability = assigned_wind(path,data,lines,3,dict(start='2017-08-25',radius=.015,allow_outside=True))
+        assert probability[0,circuit]==1 and not probability.all()
+    print(f"Verified Texas7k station coordinates, {len(interfaces):,} load connections and {sum(counts):,} synthetic wind supports.")
+
+
 if __name__=='__main__':
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--netcdf', action='store_true', help='Also exercise NetCDF fields (requires requirements-maps.txt).')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
+    check_texas7k(root)
     check_geometry(root)
     if args.netcdf:
         check_netcdf()

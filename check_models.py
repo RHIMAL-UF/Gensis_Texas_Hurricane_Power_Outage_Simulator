@@ -1,4 +1,4 @@
-"""Exercise both power models on small examples with known solutions."""
+"""Check DC dispatch against known two-bus network solutions."""
 import argparse
 import numpy as np
 import pandas as pd
@@ -7,52 +7,28 @@ from power_models import dispatch
 from solver_backends import resolve_solver
 
 
-def model_checks(dc_solver=None):
+def model_checks(solver=None):
     assert resolve_solver('dc') == 'highs'
-    assert resolve_solver('dc','cplex') == 'cplex'
-    assert resolve_solver('scuc') == 'cplex'
-    # One generator can supply a second bus over a single circuit.
+    assert resolve_solver('dc', 'cplex') == 'cplex'
     buses = pd.DataFrame({'bus': [1, 2]})
-    generators = pd.DataFrame([dict(bus=1, min_mw=0., max_mw=100., ramp_mw_h=1.,
-                                    min_up_h=24, min_down_h=3, start_cost=5., stop_cost=5.,
-                                    fixed_cost_h=0., price1=1., price2=2., price3=3., price4=4.)])
-    lines = pd.DataFrame({'x_pu':[.1], 'limit_mw':[100.]})
-    grid = buses, generators, lines, np.array([0]), np.array([[0, 1]])
-    for label, rating, line_failed, ramp, initial_mw, minimum, tenure, expected in [
-        ('Deliverable demand', 100., False, 100., 0., 0., 100, (0., 0.)),
-        ('Line limited to 12 MW', 12., False, 100., 0., 0., 100, (18., 18.)),
-        ('Start from zero at 1 MW/hour', 100., False, 1., 0., 0., 100, (0., 27.)),
-        ('Disconnected load and early generator trip', 100., True, 1., 10., 5., 1, (30., 30.)),
+    generator = pd.DataFrame({'bus': [1], 'max_mw': [100.]})
+    lines = pd.DataFrame({'x_pu': [.1], 'limit_mw': [100.]})
+    grid = buses, generator, lines, np.array([0]), np.array([[0, 1]])
+    load = np.array([0., 30.])
+    for rating, line_failed, station_failed, expected_shed in [
+        (100., False, False, 0.), (12., False, False, 18.),
+        (100., True, False, 30.), (100., False, True, 30.)
     ]:
-        generators.loc[0,['ramp_mw_h','min_mw']] = [ramp, minimum]
-        lines.loc[0,'limit_mw'] = rating
-        previous = np.array([initial_mw > 0]), np.array([initial_mw]), np.array([tenure])
-        load = np.array([0.,30.])
-        block = load, np.zeros(2, dtype=bool), np.array([line_failed])
-        lost = []
-        for mode, target in zip(('dc','scuc'), expected):
-            blocks = [block,block] if mode == 'scuc' else [block]
-            solver = dc_solver if mode == 'dc' else None
-            shed, mw, _, trips = dispatch(grid,blocks,mode,previous,solver=solver)
-            np.testing.assert_allclose([shed.sum(), mw.sum()+shed.sum()], [target,load.sum()], atol=1e-6)
-            assert trips == int(mode == 'scuc' and line_failed)
-            lost.append(shed.sum())
-        print(f'{label}: DC {lost[0]:g} MW unserved, SCUC {lost[1]:g} MW unserved')
-
-    # One quarter at 1 MW/hour permits exactly 0.25 MW from a zero start.
-    generators.loc[0,['ramp_mw_h','min_mw']] = [1.,0.]
-    lines.loc[0,'limit_mw'] = 100.
-    # A 1 MW demand makes the 0.25 MW start material at the configured 5% cost gap.
-    block = np.array([0.,1.]), np.zeros(2,dtype=bool), np.zeros(1,dtype=bool)
-    previous = np.array([False]), np.array([0.]), np.array([1000])
-    with np.testing.assert_raises_regex(ValueError, 'SCUC requires CPLEX'):
-        dispatch(grid,[block],'scuc',previous,solver='highs')
-    shed, power, _, _ = dispatch(grid,[block,block],'scuc',previous,duration_h=.25)
-    np.testing.assert_allclose([shed.sum(),power.sum()],[.75,.25],atol=1e-6)
-    print('All checks passed.')
+        lines.loc[0, 'limit_mw'] = rating
+        failed = np.array([station_failed, False])
+        block = load, failed, np.array([line_failed])
+        shed, mw, _, _ = dispatch(grid, [block], solver=solver)
+        np.testing.assert_allclose([shed.sum(), mw.sum() + shed.sum()],
+                                   [expected_shed, load.sum()], atol=1e-6)
+    print('Passed DC capacity, branch limits, line loss and generating-station loss.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--solver', choices=['highs','cplex'], type=str.lower, help='Solver for the DC checks (default HiGHS). SCUC uses CPLEX.')
+    parser.add_argument('--solver', choices=['highs','cplex'], help='Default HiGHS.')
     model_checks(parser.parse_args().solver)

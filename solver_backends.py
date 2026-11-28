@@ -1,18 +1,11 @@
-"""Select and run the solver for each dispatch model."""
+"""Solve continuous DC dispatch problems with HiGHS or CPLEX."""
 from contextlib import contextmanager
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 
-MIP_REL_GAP = 0.05
-
-
 def resolve_solver(model, solver=None):
-    if model == 'scuc':
-        if solver not in (None, 'cplex'):
-            raise ValueError('SCUC requires CPLEX. For fast approximate DC dispatch, use --model dc.')
-        return 'cplex'
     if model == 'dc' and solver in (None, 'highs', 'cplex'):
         return solver or 'highs'
     raise ValueError(f'Unsupported power model and solver combination: {model!r}, {solver!r}.')
@@ -23,10 +16,9 @@ class InfeasibleSchedule(RuntimeError):
 
 
 def solve_highs(problem, matrix):
-    result = milp(problem.cost, integrality=problem.integer,
+    result = milp(problem.cost,
                   bounds=Bounds(problem.lo, problem.hi),
-                  constraints=LinearConstraint(matrix, problem.lower, problem.upper),
-                  options={'mip_rel_gap': MIP_REL_GAP})
+                  constraints=LinearConstraint(matrix, problem.lower, problem.upper))
     if result.status == 2:
         raise InfeasibleSchedule(result.message)
     if not result.success:
@@ -40,7 +32,7 @@ def cplex_session():
         import cplex
     except (ImportError, OSError) as error:
         raise RuntimeError('CPLEX could not load in this Python environment. '
-                           'See the CPLEX setup instructions in README.md. DC dispatch is available with --model dc.') from error
+                           'See the CPLEX setup instructions in README.md. HiGHS is available with --solver highs.') from error
     try:
         with cplex.Cplex() as model:
             model.set_log_stream(None)
@@ -66,15 +58,11 @@ def check_solver(solver, grid_size):
 
 def solve_cplex(problem, matrix, *, threads=None):
     with cplex_session() as (cplex, model):
-        model.parameters.mip.tolerances.mipgap.set(MIP_REL_GAP)
         if threads is not None:
             model.parameters.threads.set(threads)
-        types = {}
-        if any(problem.integer):
-            types['types'] = ''.join('B' if binary else 'C' for binary in problem.integer)
         model.variables.add(obj=np.asarray(problem.cost, dtype=float).tolist(),
                             lb=np.maximum(problem.lo, -cplex.infinity).tolist(),
-                            ub=np.minimum(problem.hi, cplex.infinity).tolist(), **types)
+                            ub=np.minimum(problem.hi, cplex.infinity).tolist())
         rows = matrix.tocsr()
         expressions, senses, rhs, ranges = [], [], [], []
         for i, (lower, upper) in enumerate(zip(problem.lower, problem.upper)):
@@ -101,14 +89,14 @@ def solve_cplex(problem, matrix, *, threads=None):
         solution = model.solution
         status = solution.status
         code = solution.get_status()
-        if code in (status.infeasible_or_unbounded, status.MIP_infeasible_or_unbounded):
-            # Distinguish genuine infeasibility before attempting emergency trips.
+        if code == status.infeasible_or_unbounded:
+            # Distinguish genuine infeasibility when presolve reduces the model.
             model.parameters.preprocessing.reduce.set(1)
             model.solve()
             code = solution.get_status()
-        if code in (status.infeasible, status.MIP_infeasible):
+        if code == status.infeasible:
             raise InfeasibleSchedule(solution.get_status_string())
-        if code not in (status.optimal, status.MIP_optimal, status.optimal_tolerance):
+        if code != status.optimal:
             raise RuntimeError(f'CPLEX could not finish the schedule. {solution.get_status_string()}')
         return np.asarray(solution.get_values())
 

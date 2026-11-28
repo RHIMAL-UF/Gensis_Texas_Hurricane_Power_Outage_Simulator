@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texas feeder connections</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:28px;background:#faf9f5;color:#193e44;font:16px system-ui}h1{font:2.2rem Georgia,serif;margin:.2em 0}main{display:grid;grid-template-columns:3fr 1fr;gap:24px}canvas{width:100%;height:auto;background:#f2f4f0;border:1px solid #bacfc9}input{width:100%}output{display:block;font-weight:600;margin:.6em 0}dt{margin-top:1em;color:#42646a}dd{margin:.2em 0;font-variant-numeric:tabular-nums}small{line-height:1.5}label{display:block;margin:1em 0 .4em}@media(max-width:720px){main{display:block}}
+</style><h1>Texas feeder connections</h1><p>Transmission delivery at synthetic SMART-DS substation connections.</p>
+<main><section><canvas id="map" width="850" height="660" aria-label="Texas map of synthetic feeder connections"></canvas><small>Teal indicates full delivery. Orange indicates a shortfall. Select a point to see its connection.</small></section>
+<section><label for="hour">Dispatch interval</label><input id="hour" type="range" min="0" value="0"><output id="time"></output><label for="station">Substation</label><input id="station" list="names"><datalist id="names"></datalist><dl><dt>Requested</dt><dd id="load"></dd><dt>Delivered</dt><dd id="served"></dd><dt>Unserved</dt><dd id="lost"></dd></dl></section></main>
+<script>
+const data=/*CASE_DATA*/;
+const el=id=>document.getElementById(id),canvas=el('map'),ctx=canvas.getContext('2d');
+const xy=data.xy.map(([lon,lat])=>[(lon+105)*77,(36.2-lat)*61]);
+let chosen=0;
+const fmt=x=>x.toLocaleString(undefined,{maximumFractionDigits:2})+' MW';
+el('hour').max=data.loss.length-1;
+el('names').replaceChildren(...data.names.map(name=>Object.assign(document.createElement('option'),{value:name})));
+function draw(){const t=Number(el('hour').value),d=data.demand[t],l=data.loss[t];
+ctx.clearRect(0,0,canvas.width,canvas.height);
+for(const short of [false,true]){ctx.fillStyle=short?'#b84412':'#48857e';xy.forEach(([x,y],i)=>{if((l[i]>.0001)===short){ctx.beginPath();ctx.arc(x,y,short?2.8:1.45,0,2*Math.PI);ctx.fill()}})}
+const [x,y]=xy[chosen];ctx.strokeStyle='#172f35';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.stroke();
+el('time').textContent='Hours '+data.duration_h*t+'–'+data.duration_h*(t+1);el('station').value=data.names[chosen];el('load').textContent=fmt(d[chosen]);el('served').textContent=fmt(d[chosen]-l[chosen]);el('lost').textContent=fmt(l[chosen])}
+canvas.addEventListener('click',ev=>{const rect=canvas.getBoundingClientRect(),x=(ev.clientX-rect.left)*canvas.width/rect.width,y=(ev.clientY-rect.top)*canvas.height/rect.height;let best=Infinity;xy.forEach(([a,b],i)=>{const s=(a-x)**2+(b-y)**2;if(s<best){best=s;chosen=i}});draw()});
+el('hour').oninput=draw;el('station').onchange=()=>{const i=data.names.indexOf(el('station').value);if(i>=0)chosen=i;draw()};draw();
+</script></html>

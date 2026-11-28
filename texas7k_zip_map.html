@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Houston ZIP delivery</title>
+<style>body{max-width:1070px;margin:32px auto;padding:0 20px;background:#faf9f5;color:#173d43;font:16px/1.5 system-ui}h1{font:2.2rem Georgia,serif}main{display:grid;grid-template-columns:3fr 1fr;gap:18px}svg{width:100%;height:auto;background:#fff;border:1px solid #c1d0c8}path{stroke:white;stroke-width:.7;cursor:pointer}path:hover,path.active{stroke:#173d43;stroke-width:2}label,output,select{display:block;margin:.3rem 0 1rem}select{font:inherit}dt{margin-top:.7em}dd{margin-left:0;font-weight:600}small{display:block}@media(max-width:680px){main{grid-template-columns:1fr}}</style>
+<h1>Houston ZIP delivery</h1><p>Modeled electrical shortfall as a share of requested distribution energy. ZIP shares use the synthetic OpenDSS load locations and nominal kW.</p><main><section><svg id="map" role="img" aria-label="Electrical delivery shortfall by Houston ZIP" viewBox="0 0 850 650"></svg><small id="legend"></small></section><section><label for="date">Houston local date</label><select id="date"></select><label for="zip">ZIP code</label><select id="zip"></select><output id="status"></output><dl><dt>Requested</dt><dd id="requested"></dd><dt>Delivered</dt><dd id="delivered"></dd><dt>Unserved</dt><dd id="lost"></dd></dl></section></main>
+<script>
+const data=/*CASE_DATA*/;
+const el=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+const colors=['#cee6de','#93c7b8','#f2cd88','#db854f','#a63f35','#67273e'],cuts=[0,.1,1,5,20];
+const color=v=>colors[cuts.filter(c=>v>c).length];
+const options=(id,values)=>values.forEach(s=>el(id).add(new Option(s,s)));
+options('date',Object.keys(data.days));options('zip',Object.keys(data.paths).sort());
+for(const [z,d] of Object.entries(data.paths)){const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill-rule','evenodd');path.id='zip'+z;path.onclick=()=>{el('zip').value=z;show()};el('map').append(path)}
+el('legend').innerHTML=['0%','0–0.1%','0.1–1%','1–5%','5–20%','above 20%','No modeled demand'].map((name,i)=>'<span style="display:inline-block;margin-right:10px;"><b style="color:'+(colors[i]||'#ddd')+'">■</b> '+name+'</span>').join('');
+function show(){const day=data.days[el('date').value],chosen=el('zip').value;for(const z of Object.keys(data.paths)){const row=day[z],p=el('zip'+z);p.setAttribute('fill',row&&row[0]>0?color(100*row[1]/row[0]):'#ddd');p.classList.toggle('active',z===chosen)}const r=day[chosen],fmt=x=>x.toLocaleString(undefined,{maximumFractionDigits:2})+' MWh';el('status').textContent=r?(100*r[1]/r[0]).toFixed(2)+'% unserved over '+r[2]+' local hours':'No modeled distribution demand';el('requested').textContent=r?fmt(r[0]):'—';el('delivered').textContent=r?fmt(r[0]-r[1]):'—';el('lost').textContent=r?fmt(r[1]):'—'}
+el('zip').value=Object.keys(data.days[el('date').value])[0];el('date').onchange=show;el('zip').onchange=show;show();
+</script></html>

@@ -22,7 +22,7 @@ def check(folder):
     xy = [-95.,30.]
     np.savez(folder/'wind_sampling.npz',branch_keys=lines[keys],lon_lat=[xy],branch_index=[0],bearing_deg=[0.])
     curve_path = folder/'wind_fragility.csv'
-    copyfile(Path(__file__).with_name('data')/'wind_fragility.csv',curve_path)
+    copyfile(Path(__file__).with_name('texas7k_data')/'wind_fragility.csv',curve_path)
     speed,curve = wind_fragility_curves(curve_path)
     low,high = (float(curve[speed==v,0][0]) for v in (45.,50.))
     assert 0<low<high<1

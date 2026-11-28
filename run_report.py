@@ -199,7 +199,7 @@ def workflow_page(pages, s, hazard):
     else:
         heading(fig,.69,'From demand to delivered electricity')
         paragraph(fig,.63,'Grid inputs describe demand at each bus, generator capacity and transmission limits. '
-                  'DC dispatch solves each interval separately. SCUC also schedules generator starts, stops and output across intervals.')
+                  'DC dispatch uses the surviving network to estimate deliverable power at each interval.')
         heading(fig,.45,'What the results measure')
         paragraph(fig,.39,'Electrical shortfall is the power the grid cannot deliver. The simulator integrates '
                   'shortfall over time to calculate unserved energy and allocates it to supported service areas.')
@@ -310,17 +310,13 @@ def hazard_page(pages,s,rows,stations,circuits,data_dir,folder,maps):
     end = start + pd.Timedelta(hours=s['hours'])
     fig = pages.page('Storm inputs and study window',
         f'{start:%d %b %Y, %H:%M} to {end:%d %b %Y, %H:%M} UTC. ' +
-        ('SCUC uses DC flows and schedules generator commitment, output and ramping across intervals.'
-         if s['model']=='scuc' else 'DC dispatch gives a fast approximation of deliverable power by solving each interval independently.'))
+        'DC dispatch estimates deliverable power by solving each interval independently.')
     def filename(key):
         return '\n'.join(textwrap.wrap(inputs.get(key) or 'None applied', 54))
     with np.load(folder/'grid_results.npz') as grid:
         buses, generators = len(grid['bus_ids']), grid['generator_mw'].shape[1]
     branches = len(pd.read_csv(data_dir/'lines.csv',usecols=['circuit']))
     model_label = f"{s['model'].upper()} / {s['solver']}"
-    if s['model']=='scuc':
-        mode = s.get('scuc_security', {}).get('mode', 'base-case')
-        model_label += f" / {mode} limits"
     settings = [['Scenario',s['case'].capitalize()],['Power model and solver',model_label],
                 ['Electrical network',f'{buses:,} buses / {generators:,} generators / {branches:,} branches'],
                 ['Time steps',f"{len(rows)} intervals of {rows.duration_h.iloc[0]*60:g} minutes"],['Damage histories',str(s['realizations'])],
@@ -558,7 +554,7 @@ def damage_page(pages,groups,draws,s,stage,weights=None):
     fig = pages.page('Facilities by failure probability',' '.join(description))
     start = pd.Timestamp(s['start_utc'])
     end = start+pd.Timedelta(hours=s['hours'])
-    case = ''
+    case = 'Texas7k  ·  ' if s.get('transmission_case')=='Texas7k_20210804' else ''
     fig.text(.08,.789,f"{case}{s['case'].capitalize()}  ·  {start:%d %b %Y, %H:%M} – {end:%d %b %Y, %H:%M} UTC",
              fontsize=9,color=GRAY)
     draw_probability_bars(fig,counts)
@@ -793,6 +789,8 @@ def wind_assets(folder,data_dir):
 
 def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, refresh_geography=False):
     """Render from saved results. Publish the finished PDF after all pages render."""
+    if s.get('model') != 'dc':
+        raise ValueError('This edition generates reports for DC dispatch results.')
     flood = s['case'] in ('flood','combined')
     wind = s['case'] in ('wind','combined')
     stations = (pd.read_csv(folder/'station_exposure.csv',float_precision='round_trip')
@@ -812,8 +810,23 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
     with TemporaryDirectory(dir=folder) as temporary:
         from hazard_maps import build_hazard_map, map_name
         stage = Path(temporary)
+        geography = s.get('statewide_geography', {})
+        figure_folder = folder
         report_outputs = []
+        if refresh_geography and 'files' in geography:
+            if 'zip_figure' in geography:
+                from statewide_outage_map import PNG_NAME, write_statewide_outage_map
+                geography['map'] = write_statewide_outage_map(folder,data_dir,s,output_dir=stage)
+                geography['zip_figure'] = PNG_NAME
+                report_outputs.extend([stage/geography['map'],stage/PNG_NAME])
+                figure_folder = stage
+            else:
+                from statewide_outages import ensure_maximum_outage
+                ensure_maximum_outage(folder,s)
         maps = {}
+        texas_overlay = (s.get('transmission_case')=='Texas7k_20210804' and
+                         not s.get('grid_only', 'connection_map' not in s and 'zip_figure' not in geography)
+                         and (data_dir/'transmission_routes.geojson').is_file())
         for hazard,active in [('flood',flood),('wind',wind)]:
             source=(map_sources or {}).get(hazard)
             if source and not active:
@@ -822,7 +835,7 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
                 continue
             if source:
                 path,variable,companion=source
-                build_hazard_map(path,hazard,s,stage,variable,companion=companion)
+                build_hazard_map(path,hazard,s,stage,variable,companion=companion,texas_overlay=texas_overlay)
             name=map_name(hazard)
             if (stage/name).is_file():
                 maps[hazard]=stage/name
@@ -834,11 +847,49 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
             label=f"{s['case'].capitalize()}   /   {s['model'].upper()}   /   {s['solver']}   /   {s['hours']} hours   /   {s['realizations']} damage histories"
             if s.get('draw') is not None:
                 label+=f"   /   diagnostic draw {s['draw']}"
+            if s.get('transmission_case')=='Texas7k_20210804':
+                label = 'Texas7k   /   '+label
             pages=Pages(pdf,label)
             pages.section=SECTIONS[0]
             for hazard in (['flood','wind'] if flood and wind else [s['case']]):
-                workflow_page(pages,s,hazard)
+                if s.get('transmission_case')=='Texas7k_20210804' and hazard!='intact':
+                    from texas7k_service import workflow_page as texas_workflow
+                    texas_workflow(pages,folder,data_dir,s,hazard)
+                else:
+                    workflow_page(pages,s,hazard)
             pages.section=SECTIONS[1]
+            if texas_overlay and (flood or wind):
+                from statewide_hazard_overlay import display_routes, overlay_pages
+                overlays = {}
+                route_features = json.loads((data_dir/'transmission_routes.geojson').read_text())['features']
+                routes = display_routes(route_features)
+                for hazard,active in [('flood',flood),('wind',wind)]:
+                    if not active:
+                        continue
+                    if hazard not in maps:
+                        overlays[hazard] = dict(status='No geographic field supplied. Supply --'+hazard+'-grid to plot the overlay.')
+                        continue
+                    try:
+                        figures = overlay_pages(pages,maps[hazard],hazard,s,routes,stage)
+                    except ModuleNotFoundError as error:
+                        if error.name!='rasterio':
+                            raise
+                        # Pre-overlay raster archives contain native coordinates only.
+                        # Reuse the last rendered figures during a base-installation rebuild.
+                        figures = s.get('statewide_hazard_overlays',{}).get(hazard,{}).get('figures',[])
+                        if not figures or not all((folder/name).is_file() for name in figures):
+                            overlays[hazard] = dict(status='Install requirements-maps.txt to plot this older raster archive.')
+                            continue
+                        for name in figures:
+                            fig = Figure(figsize=(11,8.5),facecolor='white')
+                            ax = fig.add_axes([0,0,1,1])
+                            ax.imshow(imread(folder/name))
+                            ax.set_axis_off()
+                            pages.index += 1
+                            pages.save(fig)
+                    report_outputs.extend(stage/name for name in figures if (stage/name).is_file())
+                    overlays[hazard] = dict(figures=figures, source_archive=maps[hazard].name)
+                s['statewide_hazard_overlays'] = overlays
             hazard_page(pages,s,rows,stations,circuits,data_dir,folder,maps)
             pages.section=SECTIONS[2]
             groups=[]
@@ -852,16 +903,34 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
                 fig=pages.page('Fragility in the intact baseline','No flood or wind fragility is applied to the intact network.')
                 pages.save(fig)
             pages.section=SECTIONS[3]
-            damage_page(pages,groups,draws,s,stage,weights)
+            counts = damage_page(pages,groups,draws,s,stage,weights)
             if groups:
                 s['facility_probability_counts'] = dict(figure=PROBABILITY_FIGURE,table=PROBABILITY_TABLE)
                 report_outputs.append(stage/PROBABILITY_FIGURE)
+                if texas_overlay:
+                    from statewide_damage_map import damage_map_pages
+                    damage_maps = damage_map_pages(pages,stage,folder,data_dir,s,routes,route_features,
+                                                   stations,circuits,counts,FLOOD_MODEL_NAMES.get(s.get('fragility')))
+                    s['statewide_facility_damage_maps'] = damage_maps
+                    report_outputs.extend(stage/item['figure'] for item in damage_maps.values() if 'figure' in item)
             pages.section=SECTIONS[4]
             performance_page(pages,s,rows,draws,traces,weights)
             daily=timing_page(pages,s,rows)
             daily.index.name='elapsed_day_zero_based'
             daily.to_csv(stage/'daily_energy.csv')
-            if s.get('service_map'):
+            if s.get('transmission_case')=='Texas7k_20210804':
+                from texas7k_service import report_page
+                report_page(pages,folder,s)
+                if 'zip_figure' in geography:
+                    fig = Figure(figsize=(11, 8.5), facecolor='white')
+                    ax = fig.add_axes([.025,.10,.95,.80])
+                    ax.imshow(imread(figure_folder/geography['zip_figure']))
+                    ax.set_axis_off()
+                    pages.index += 1
+                    fig.text(.06,.045,pages.settings,size=8,color=GRAY)
+                    fig.text(.94,.045,str(pages.index),ha='right',size=8,color=GRAY)
+                    pages.save(fig)
+            elif s.get('service_map'):
                 service_page(pages,s,folder)
                 zips,stats=houston_results(folder,s,rows,data_dir)
                 zips.to_csv(stage/'Houston ZIP electrical outages.csv')
@@ -870,7 +939,7 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
                 fig=pages.page('Geographic outage reporting','Grid-only mode reports systemwide electrical performance. '
                                'Run without --grid-only on the bundled grid to include the Texas map and Houston ZIP estimates.')
                 pages.save(fig)
-        if refresh_geography and groups:
+        if refresh_geography and ('files' in geography or 'statewide_hazard_overlays' in s or groups):
             (stage/'summary.json').write_text(json.dumps(s,indent=2)+'\n')
             report_outputs.append(stage/'summary.json')
         for output in [*stage.glob('*.csv'),*stage.glob('* hazard map.npz'),*report_outputs]:
@@ -879,7 +948,7 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
 
 
 def main():
-    parser=argparse.ArgumentParser(description='Refresh the simulation PDF from saved draw results.')
+    parser=argparse.ArgumentParser(description='Refresh the simulation PDF and any statewide outage maps from saved draw results.')
     parser.add_argument('results',type=Path,help='Completed run folder containing summary.json and draw-level results')
     parser.add_argument('--data',type=Path,help='Grid and fragility inventory used for this run')
     for hazard in ('flood','wind'):
@@ -894,7 +963,7 @@ def main():
         traces=pd.read_csv(folder/'draw_intervals.csv')
         sources={h:(path,getattr(args,h+'_grid_variable'),True) for h in ('flood','wind')
                  if (path:=getattr(args,h+'_grid')) is not None}
-        data = args.data or ROOT/'data'
+        data = args.data or ROOT/('texas7k_data' if s.get('transmission_case')=='Texas7k_20210804' else 'data')
         write_report(folder,s,rows,draws,traces,data,sources,refresh_geography=True)
     except (OSError,KeyError,ValueError) as error:
         parser.exit(2,f'Report rebuild failed: {error}\n')

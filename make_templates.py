@@ -8,7 +8,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path, help='New directory for the two CSV files')
     parser.add_argument('--hours', type=int, default=192)
-    parser.add_argument('--data',type=Path,default=Path(__file__).resolve().parent/'data')
+    parser.add_argument('--data',type=Path,default=Path(__file__).resolve().parent/'texas7k_data')
     args = parser.parse_args()
     if args.hours <= 0:
         parser.error('Choose a positive duration in whole hours.')
