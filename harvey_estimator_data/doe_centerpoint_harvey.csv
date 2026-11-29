@@ -1,0 +1,15 @@
+report_number,snapshot_utc,reported_customers_out,source_url
+1,2017-08-26T11:44:00Z,49356,https://www.energy.gov/sites/prod/files/2017/08/f36/Hurricane%20Harvey%20Event%20Summary%20%231.pdf
+2,2017-08-26T19:00:00Z,23589,https://www.energy.gov/documents/hurricane-harvey-event-summary-august-26-2017-morningpdf-0
+3,2017-08-27T11:30:00Z,58852,https://www.energy.gov/documents/hurricane-harvey-event-summary-august-27-2017-morningpdf-0
+4,2017-08-27T18:30:00Z,69944,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%234.pdf
+5,2017-08-28T11:30:00Z,82060,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%235.pdf
+6,2017-08-28T18:30:00Z,92976,https://www.energy.gov/documents/hurricane-harvey-event-summary-august-28-2017-afternoonpdf-0
+7,2017-08-29T11:30:00Z,108984,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%237.pdf
+8,2017-08-29T18:30:00Z,103859,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%238_0.pdf
+9,2017-08-30T11:30:00Z,98674,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%239_0.pdf
+10,2017-08-30T18:30:00Z,80578,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%2310.pdf
+11,2017-08-31T11:30:00Z,51352,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%2311.pdf
+12,2017-08-31T18:30:00Z,38853,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%2312_0.pdf
+13,2017-09-01T11:30:00Z,25838,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%2313.pdf
+14,2017-09-01T18:30:00Z,21736,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricane%20Harvey%20Event%20Summary%20%2314.pdf

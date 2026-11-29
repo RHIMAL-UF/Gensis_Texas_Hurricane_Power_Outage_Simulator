@@ -135,6 +135,8 @@ python simulate.py --model dc --hours 24 --start-utc 2017-08-25T00:00:00Z --wind
 
 ## Read a run
 
+**Houston customer outages.** The PDF plots estimated accounts without power in the 198 Houston-area ZIP codes. Each ZIP’s share of electrical demand unserved is multiplied by its 2017 customer count. The table pairs each in-window DOE CenterPoint count with the estimate for the dispatch interval containing that snapshot, including the report number, Houston local time and signed difference. The bundled series covers August 26 through September 1, 2017. DOE counts all causes of interruption across CenterPoint’s service territory. The same figures are available in `Houston customer outages by interval.csv` and `DOE CenterPoint customer outage comparison.csv`. [DOE Harvey reports](https://www.energy.gov/ceser/articles/hurricanes-maria-irma-and-harvey-situation-reports-archived-august-26-2017-september) · [HARC / CenterPoint ZIP account data](https://harcresearch.org/research/hurricane-harvey-datasets/)
+
 Start with `Simulation report.pdf` for the hazard, asset damage and power-system results. The outage curves show the variation across draws. Use the saved tables and arrays for numerical comparisons.
 
 | Output | What it contains |

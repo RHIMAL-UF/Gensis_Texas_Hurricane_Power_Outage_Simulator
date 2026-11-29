@@ -87,6 +87,7 @@ def table(fig, rect, columns, rows, widths=None):
         cell.set_edgecolor('white')
         cell.set_facecolor('#dceae8' if r==0 else ('#f3f6f5' if r%2 else 'white'))
         cell.set_text_props(color=INK,weight='bold' if r==0 else 'normal')
+    return t
 
 
 def axis(fig,rect,ylabel):
@@ -595,6 +596,59 @@ def damage_page(pages,groups,draws,s,stage,weights=None):
     return counts
 
 
+
+def houston_customer_page(pages, folder, data_dir, rows, stage):
+    from houston_customer_report import customer_intervals, matched_doe_reports, DOE_ARCHIVE, HARC_SOURCE
+    from matplotlib.dates import AutoDateLocator, DateFormatter
+
+    intervals = customer_intervals(folder, data_dir, rows)
+    if intervals is None:
+        return
+    matches = matched_doe_reports(intervals)
+    intervals.to_csv(stage/'Houston customer outages by interval.csv', index=False)
+    matches.to_csv(stage/'DOE CenterPoint customer outage comparison.csv', index=False)
+
+    fig = pages.page('Houston customer outages',
+                     'Estimated customer accounts without power across 198 Houston-area ZIP codes, compared with '
+                     'CenterPoint outages reported by the U.S. Department of Energy during the run window.')
+    ax = axis(fig, [.15,.60,.75,.19], 'Customer accounts out')
+    start, end = intervals.start_houston.iloc[0], intervals.end_houston.iloc[-1]
+    times = [*intervals.start_houston, end]
+    values = intervals.estimated_customers_out.to_numpy()
+    ax.step(times, np.r_[values, values[-1]], where='post', color=TEAL, lw=1.9, label='Simulation estimate')
+    if not matches.empty:
+        ax.scatter(matches.snapshot_houston, matches.reported_customers_out, color=ORANGE, s=23, marker='D',
+                   zorder=4, label='CenterPoint reported by DOE')
+    ax.set_xlim(start, end)
+    ax.set_ylim(bottom=0, top=max(1, ax.get_ylim()[1]))
+    ax.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+    ax.xaxis.set_major_locator(AutoDateLocator(tz=start.tz, minticks=3, maxticks=6))
+    ax.xaxis.set_major_formatter(DateFormatter('%b %d\n%H:%M', tz=start.tz))
+    ax.set_xlabel('Houston local time', fontsize=9)
+    ax.legend(frameon=False, fontsize=8)
+    heading(fig,.505,'CenterPoint reports within the simulated period')
+    if len(matches):
+        def count(value):
+            return f'{value:,.0f}' if pd.notna(value) else 'Unavailable'
+        cells = [[f'#{r.report_number}', r.snapshot_houston.strftime('%b %d, %H:%M %Z'),
+                  f'{r.reported_customers_out:,}', count(r.estimated_customers_out), count(r.estimated_minus_reported)]
+                 for r in matches.itertuples()]
+        height = .019 * (len(cells) + 1)
+        t = table(fig, [.08,.479-height,.84,height], ['DOE report','Houston time','Reported','Estimated','Est. − reported'],
+                  cells, [.15,.29,.17,.18,.21])
+        for i, url in enumerate(matches.source_url, start=1):
+            t[i, 0].get_text().set_url(url)
+    else:
+        paragraph(fig,.46,'No bundled DOE CenterPoint snapshot falls inside this run. The reference series spans '
+                  'August 26 through September 1, 2017.')
+    paragraph(fig,.16,'Each ZIP’s modeled share of demand unserved is multiplied by its 2017 customer count. '
+              'The estimates use total electrical shortfall in each dispatch interval. DOE reports count customers '
+              'interrupted across CenterPoint’s territory from all storm causes, including distribution outages.')
+    fig.text(.08,.085,'DOE Harvey situation reports', url=DOE_ARCHIVE, color=TEAL, size=8.5)
+    fig.text(.48,.085,'HARC / CenterPoint ZIP account data', url=HARC_SOURCE, color=TEAL, size=8.5)
+    pages.save(fig)
+
+
 def performance_page(pages,s,rows,draws,traces,weights=None):
     if 'flood_attribution' in s:
         reference = s['flood_attribution']['reference']
@@ -731,8 +785,7 @@ def zip_map(pages,results,stats):
                   f'The unweighted mean was {row.mean_rate:.2f}% across {int(row.zips)} ZIPs. '
                   f'{int(row.above_five)} ZIPs reached 5%. The following tables list individual ZIP results.')
     else:
-        paragraph(fig,.244,'This window has no event-specific customer estimate. The map and following tables '
-                  'show each ZIP’s electrical shortfall from the current simulation.')
+        paragraph(fig,.244,'The map and following tables show each ZIP’s electrical shortfall from the current simulation.')
     paragraph(fig,.135,'Boundaries: Houston Advanced Research Center and CenterPoint Energy. The map colors use '
               'the current simulation. Detailed results appear in Houston ZIP electrical outages.csv.')
     pages.save(fig)
@@ -858,6 +911,7 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
                 report_outputs.append(stage/PROBABILITY_FIGURE)
             pages.section=SECTIONS[4]
             performance_page(pages,s,rows,draws,traces,weights)
+            houston_customer_page(pages,folder,data_dir,rows,stage)
             daily=timing_page(pages,s,rows)
             daily.index.name='elapsed_day_zero_based'
             daily.to_csv(stage/'daily_energy.csv')
