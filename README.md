@@ -1,4 +1,4 @@
-# Texas7k Hurricane Power Outage Simulator — DC Power Flow
+# Texas7k Hurricane Power Outage Simulator
 
 The default grid is the August 2021 Texas7k case. It contains 6,717 transmission buses, 9,140 active AC branches, 731 generating units and 4,894 synthetic substations. Of the 5,095 load records, 4,511 connect to 4,501 SMART-DS distribution substations and 584 represent direct transmission loads. The source snapshot requests 74,666.52 MW, including 59,754.42 MW at distribution connections. The included Harvey demand curve scales that snapshot every three hours.
 
