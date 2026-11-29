@@ -1,11 +1,16 @@
 """Check route selection, hazard classes, and geographic alignment on the Texas overlay."""
+import hashlib
+import json
+import warnings
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from matplotlib.colors import ListedColormap
 from matplotlib.figure import Figure
 import numpy as np
 
-from hazard_maps import TEXAS_EXTENT, hazard_classes, texas_raster_peak
+from hazard_maps import TEXAS_EXTENT, build_hazard_map, hazard_classes, map_name, texas_raster_peak
 from statewide_hazard_overlay import display_routes, hazard_artist
 
 
@@ -50,6 +55,34 @@ def check_geographic_fields():
     assert longitude.max() < TEXAS_EXTENT[0] or longitude.min() > TEXAS_EXTENT[1]
 
 
+def check_prepared_flood_map():
+    with TemporaryDirectory() as directory:
+        folder = Path(directory)
+        source = folder/'stations.csv'
+        source.write_text('start_hour,station_id,depth_m\n0,A,0.25\n')
+        paired = folder/'stations.maps'
+        paired.mkdir()
+        start = '2017-08-26T00:00:00Z'
+        window = dict(start_utc=start,hours=72)
+        grid = dict(window,field='depth_m')
+        archive = paired/'20170826T000000Z_72h.npz'
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        np.savez_compressed(archive,metadata=json.dumps([grid]),peak0=[0.25],
+                            station_input_sha256=digest)
+        target = folder/map_name('flood')
+        build_hazard_map(source,'flood',dict(window,hours=24),folder)
+        build_hazard_map(source,'flood',dict(window,start_utc='2017-08-25T00:00:00Z'),folder)
+        assert not target.exists()
+        build_hazard_map(source,'flood',window,folder)
+        assert target.read_bytes()==archive.read_bytes()
+        target.unlink()
+        source.write_text('start_hour,station_id,depth_m\n0,A,0.5\n')
+        with warnings.catch_warnings(record=True) as recorded:
+            warnings.simplefilter('always')
+            build_hazard_map(source,'flood',window,folder)
+        assert not target.exists() and any('different station input' in str(w.message) for w in recorded)
+
+
 def check_raster():
     from rasterio.transform import from_bounds, rowcol
     from rasterio.warp import transform_bounds
@@ -76,5 +109,6 @@ def check_raster():
 if __name__=='__main__':
     check_routes()
     check_geographic_fields()
+    check_prepared_flood_map()
     check_raster()
     print('Verified corrected routes, point and grid colors, projected cell placement, and cached display.')

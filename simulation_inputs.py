@@ -47,9 +47,13 @@ def default_sampling(folder):
 
 
 def flood_outages(folder, path, buses, hours, draw, *, fragility, options, include_depths=False, compact=False):
-    if fragility is None and (folder/'load_interfaces.csv').is_file():
+    texas7k = (folder/'load_interfaces.csv').is_file()
+    if fragility is None and texas7k:
         fragility = 'linear'
-    stations = station_inventory(folder,options.get('design'))
+    design = options.get('design')
+    if texas7k and fragility == 'two-bay' and design is None:
+        design = 'design-2ft'
+    stations = station_inventory(folder, design)
     if not stations.index.isin(buses.station).all():
         raise ValueError('stations.csv contains a station missing from buses.csv.')
     minutes = options.get('dispatch_minutes',180)

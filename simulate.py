@@ -20,7 +20,7 @@ def main():
     parser.add_argument('--whole-station-lower-beta',type=float,help='Log dispersion below the median depth (default 0.4)')
     parser.add_argument('--whole-station-upper-beta',type=float,help='Log dispersion above the median for whole-station fragility (default 0.4)')
     parser.add_argument('--fragility', choices=['linear','lognormal','two-bay','whole-station'],
-                        help='Station flood model. Texas7k defaults to linear. The historical whole-station name selects lognormal.')
+                        help='Station flood model. Texas7k defaults to linear whole-station fragility. The historical whole-station name selects lognormal.')
     parser.add_argument('--wind-rule',choices=['sampled','threshold-0.5'],default='sampled',
                         help='Sample circuit thresholds or replay the historical deterministic 0.5 rule')
     parser.add_argument('--design',choices=['prototype','design-0ft','design-2ft','design-6ft'],

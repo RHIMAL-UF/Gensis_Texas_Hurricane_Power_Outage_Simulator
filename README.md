@@ -14,6 +14,8 @@ Raw geographic wind inputs sample these routes with the existing support count p
 
 ## Run the simulator
 
+Texas7k defaults to DC power flow with HiGHS. Flood and combined wind–flood runs use linear whole-station fragility by default.
+
 Use 64-bit Python 3.10. For fast DC screening, run the following commands from the extracted simulator folder.
 
 ```sh
@@ -34,7 +36,7 @@ python simulate.py --solver cplex --check
 
 Texas7k uses **hourly dispatch over 192 hours** by default. Use `--dispatch-minutes 15` for 768 quarter-hour intervals, or `--hours` for a different window covered by your hazard inputs and demand series. The archived hourly demand shape preserves the energy of each original three-hour demand block. The summary records elapsed dispatch time in `dispatch_wall_seconds`.
 
-The statewide 1 km Harvey flood inputs include an archived 72-hour series and a 192-hour series from the same producer. The first 72 source frames match byte for byte. The 192-hour folder contains the hourly station depths, a peak flood map for the same window and the source checksums. Install the map dependencies with `python -m pip install -r requirements-maps.txt` to use the GeoTIFF overlay. The following command runs the full statewide case with 200 randomized Latin hypercube draws, hourly DC dispatch, and linear whole-station fragility.
+The statewide 1 km Harvey flood inputs include an archived 72-hour series and a 192-hour series from the same producer. The first 72 source frames match byte for byte. The 192-hour folder contains the hourly station depths, a peak flood map for the same window and the source checksums. Install the map dependencies with `python -m pip install -r requirements-maps.txt` to use the GeoTIFF overlay. The following command runs the full statewide case with 200 randomized Latin hypercube draws, hourly DC dispatch with HiGHS, and linear whole-station fragility.
 
 ```sh
 python simulate.py --flood "Harvey inputs/Statewide 1km 192h/texas_native_1000m_192h.csv" --flood-grid "Harvey inputs/Statewide 1km 192h/Texas 1km 192h peak flood depth.tif" --output "Results/statewide DC flood"
@@ -137,7 +139,11 @@ Flood damage uses the observations effective by the start of each dispatch, incl
 
 ## Read a run
 
-Open **Simulation report.pdf** for storm inputs, damage and power-system performance. **load_interface_service.csv** reconciles requested, delivered and unserved MWh at every published connection. **Texas feeder connections.html** maps delivery by dispatch interval. **Texas feeder service.csv** gives downstream feeder totals. **Houston ZIP delivery.html** and **Houston ZIP feeder service.csv** show daily shortfalls for the local distribution connections, allocated by OpenDSS load-bus coordinates and nominal kW. The statewide ZIP results below cover both distribution-connected and direct transmission demand. These are alternative views with overlapping load. Texas7k runs produce electrical results by default. To reproduce a historical three-hour Houston flood customer estimate, explicitly select `--estimate-houston-customers`. The run also saves ensemble-mean bus and generator arrays, every draw's interval totals, and a JSON summary.
+**Simulation report.pdf** follows the same five sections as the 2K edition. They cover the software workflow, hazard inputs, fragility functions, simulated asset damage and power-grid performance. For mapped runs, the performance section shows statewide unserved energy by census block group and Houston feeder shortfall by ZIP. The Houston ZIP map and detail tables use the same values saved in **Houston ZIP electrical outages.csv**. Grid loss is the share of requested feeder energy unserved over the full run. The Texas7k appendix covers the feeder connections, available hazard and damage maps, and statewide ZIP outage scenarios.
+
+**Houston customer outages.** The PDF plots estimated accounts without power in the 198 Houston-area ZIP codes. Each ZIP’s share of electrical demand unserved is multiplied by its 2017 customer count. The table pairs each in-window DOE CenterPoint count with the estimate for the dispatch interval containing that snapshot, including the report number, Houston local time and signed difference. The bundled series covers August 26 through September 1, 2017. DOE counts all causes of interruption across CenterPoint’s service territory. The same figures are available in `Houston customer outages by interval.csv` and `DOE CenterPoint customer outage comparison.csv`. [DOE Harvey reports](https://www.energy.gov/ceser/articles/hurricanes-maria-irma-and-harvey-situation-reports-archived-august-26-2017-september) · [HARC / CenterPoint ZIP account data](https://harcresearch.org/research/hurricane-harvey-datasets/)
+
+**load_interface_service.csv** reconciles requested, delivered and unserved MWh at every published connection. **Texas feeder connections.html** maps delivery by dispatch interval. **Texas feeder service.csv** gives downstream feeder totals. **Houston ZIP delivery.html** and **Houston ZIP feeder service.csv** show daily shortfalls for the local distribution connections, allocated by OpenDSS load-bus coordinates and nominal kW. The statewide ZIP results below cover both distribution-connected and direct transmission demand. These are alternative views with overlapping load. To reproduce the separate historical three-hour Houston flood ZIP-rate estimator, select `--estimate-houston-customers`. The run also saves ensemble-mean bus and generator arrays, every draw's interval totals, and a JSON summary.
 
 `station_exposure.csv` gives each assessed station’s ID, WGS84 coordinates, peak depth and end-of-window failure probability. It reports the raw fraction of failed draws (`observed_draw_fraction`) and the estimate using the run’s weights (`estimated_draw_fraction`). The corresponding last-dispatch columns show damage at the final dispatch start. An observation later in the final interval can raise the end-of-window risk before the next dispatch is due. The circuit exposure table also reports the raw and weighted fractions.
 
@@ -147,7 +153,9 @@ Open **Simulation report.pdf** for storm inputs, damage and power-system perform
 
 Geographic storm inputs supply the map directly. Geographic point CSVs are drawn at their reported locations, NetCDF grids use their cell geometry, and projected rasters use the maximum of contributing native cells in each statewide display pixel. The saved hazard archive retains the native values and the run window. A change of raster geometry during the run produces a separate figure for each source grid.
 
-For prepared station-depth or circuit-probability inputs, supply the matching geographic storm field with `--flood-grid` or `--wind-grid`. The release includes map companions for the **72-hour statewide 1 km Harvey flood** and the **archived 2 km Harvey wind**. For example, to update a completed statewide flood report from its saved dispatch results, install `requirements-maps.txt` and run the following from the simulator folder.
+The bundled **houston_30m.csv** station input automatically includes the native Houston flood map for the 72-hour and 192-hour windows starting August 25, 2017 at 00:00 UTC. Section 2 uses the same map, depth bands and cell statistics as the 2K report. Prepared inputs can carry a sibling **<station input stem>.maps** directory with a peak grid per UTC start and duration. The report verifies the station file’s checksum before using a paired grid. The result folder keeps the grid for later report rebuilds.
+
+For other prepared station-depth or circuit-probability inputs, supply the matching geographic storm field with `--flood-grid` or `--wind-grid`. The release includes map companions for the **72-hour statewide 1 km Harvey flood** and the **archived 2 km Harvey wind**. For example, to update a completed statewide flood report from its saved dispatch results, install `requirements-maps.txt` and run the following from the simulator folder.
 
 ```sh
 python run_report.py "Results/statewide flood" --flood-grid "Harvey inputs/Texas 1km 72h peak flood depth.tif"

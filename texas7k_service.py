@@ -34,6 +34,26 @@ def write_results(stage, folder, buses, blocks, shedding, table, summary):
     summary['service_mwh'] = totals.to_dict('index')
 
 
+def feeder_zip_weights(folder, buses, connections, totals):
+    # ZIP shares come from actual synthetic distribution load buses, weighted by native kW.
+    # Direct transmission loads have no downstream feeder connection.
+    within = pd.read_csv(folder/'feeder_houston_zips.csv',dtype={'zip':str})
+    fractions = within.groupby(['substation','zip'],as_index=False).native_kw.sum()
+    fractions['fraction'] = fractions.native_kw/fractions.substation.map(totals)
+    allocation = connections.loc[connections['Connected To'].eq('Distribution'),
+                                 ['BusNum','NREL_Load_ID','LoadSMW']].merge(
+        fractions,left_on='NREL_Load_ID',right_on='substation',validate='many_to_many')
+    idx = pd.Index(buses.bus).get_indexer(allocation.BusNum)
+    if (idx < 0).any():
+        raise ValueError('Unknown bus in Houston feeder ZIP allocation')
+    base = buses.base_mw.to_numpy()[idx]
+    zip_weights = np.divide(allocation.LoadSMW,base,out=np.zeros(len(base)),where=base>0)*allocation.fraction
+    zips,zi = np.unique(allocation.zip,return_inverse=True)
+    if np.any(np.bincount(idx,weights=zip_weights,minlength=len(buses))>1.00001):
+        raise ValueError('ZIP demand weights exceed bus demand')
+    return zips, zi, idx, zip_weights
+
+
 def geographic_outputs(stage, folder, buses, blocks, shedding, starts, hourly, summary, *, estimate_customers=False):
     """Allocate transmission delivery to feeders and their published load-bus locations."""
     locations = pd.read_csv(folder/'station_locations.csv').set_index('station_id').loc[buses.station]
@@ -66,20 +86,7 @@ def geographic_outputs(stage, folder, buses, blocks, shedding, starts, hourly, s
         feeder_loads[col] = fraction*feeder_loads.substation.map(grouped[col])
         np.testing.assert_allclose(feeder_loads[col].sum(),dist[col].sum(),atol=.0001)
     feeder_loads.to_csv(stage/'Texas feeder service.csv',index=False)
-    # ZIP shares come from actual synthetic distribution load buses, weighted by native kW.
-    # Direct transmission loads have no downstream feeder connection.
-    within = pd.read_csv(folder/'feeder_houston_zips.csv',dtype={'zip':str})
-    fractions = within.groupby(['substation','zip'],as_index=False).native_kw.sum()
-    fractions['fraction'] = fractions.native_kw/fractions.substation.map(totals)
-    allocation = connections.loc[connections['Connected To'].eq('Distribution'),
-                                 ['BusNum','NREL_Load_ID','LoadSMW']].merge(
-        fractions,left_on='NREL_Load_ID',right_on='substation',validate='many_to_many')
-    idx = pd.Index(buses.bus).get_indexer(allocation.BusNum)
-    base = buses.base_mw.to_numpy()[idx]
-    zip_weights = np.divide(allocation.LoadSMW,base,out=np.zeros(len(base)),where=base>0)*allocation.fraction
-    zips,zi = np.unique(allocation.zip,return_inverse=True)
-    if np.any(np.bincount(idx,weights=zip_weights,minlength=len(buses))>1.00001):
-        raise ValueError('ZIP demand weights exceed bus demand')
+    zips, zi, idx, zip_weights = feeder_zip_weights(folder, buses, connections, totals)
     demand = np.array([b[0] for b in blocks])
     date_ticks = starts if dt<=1 else pd.date_range(starts[0],periods=summary['hours'],freq='h')
     dates = date_ticks.tz_convert('America/Chicago').date

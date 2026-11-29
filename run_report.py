@@ -8,7 +8,7 @@ import zipfile
 
 import matplotlib as mpl
 from matplotlib.backends.backend_pdf import PdfFile, PdfPages
-from matplotlib.collections import PolyCollection
+from matplotlib.collections import PathCollection, PolyCollection
 from matplotlib.figure import Figure
 from matplotlib.image import imread
 from matplotlib.path import Path as PlotPath
@@ -87,6 +87,7 @@ def table(fig, rect, columns, rows, widths=None):
         cell.set_edgecolor('white')
         cell.set_facecolor('#dceae8' if r==0 else ('#f3f6f5' if r%2 else 'white'))
         cell.set_text_props(color=INK,weight='bold' if r==0 else 'normal')
+    return t
 
 
 def axis(fig,rect,ylabel):
@@ -127,7 +128,7 @@ def timing_page(pages,s,rows):
     return daily
 
 
-def service_page(pages,s,folder):
+def legacy_block_groups(ax,folder,palette):
     out=folder/'Service map'
     mapped=json.loads((out/'Summary.json').read_text())
     geo_file=ROOT/'geography'/('Map geometry '+mapped['crosswalk_sha256'][:16]+'.js')
@@ -135,11 +136,6 @@ def service_page(pages,s,folder):
     geometry=json.loads(source[source.index('{'):].rstrip(';\n '))
     with zipfile.ZipFile(out/'Outage tables.zip') as archive, archive.open('Texas block groups.csv') as stream:
         energy=pd.read_csv(stream,usecols=['geoid','unserved_MWh'],dtype={'geoid':str}).set_index('geoid').unserved_MWh.to_dict()
-    fig=pages.page('Statewide electrical outages','Estimated unserved electrical energy allocated to Texas Census block groups. '
-        'Each area shows its ensemble-mean energy shortfall over the simulation window. Gray indicates unmapped territory.')
-    ax=fig.add_axes([.10,.31,.80,.48])
-    palette=['#d8d8da','#e3efec','#abd3c7','#58a99a','#147d77','#164e5a']
-    labels=['Unmapped','Zero','>0–10','>10–100','>100–1,000','>1,000']
     polygons=[]; colors=[]
     for region in geometry['regions']:
         value=energy.get(region[0],np.nan)
@@ -150,16 +146,64 @@ def service_page(pages,s,folder):
                 polygons.append(coords); colors.append(color)
     ax.add_collection(PolyCollection(polygons,facecolors=colors,edgecolors='none',rasterized=True))
     ax.set(xlim=(0,geometry['width']),ylim=(geometry['height'],0),aspect='equal')
-    ax.axis('off')
     for name,x,y in geometry['labels']:
         if name in ('Houston','Dallas','Austin'):
             ax.text(x,y,name,size=7,color=INK,bbox=dict(facecolor='white',alpha=.8,edgecolor='none',pad=1))
+    return [mapped[k] for k in ('system_mwh','geographic_mwh','unresolved_mwh')]
+
+
+def texas7k_block_groups(ax,folder,data_dir,summary,palette):
+    from statewide_outage_map import CITY_COORDS, project, region_paths
+
+    source = summary['statewide_geography']['files']['block_group']['event_summary']
+    energy = pd.read_csv(folder/source, dtype={'block_group_id':str}).set_index(
+        'block_group_id', verify_integrity=True)
+    unresolved = energy['mean_unserved_mwh'].get('UNASSIGNED', 0.)
+    energy = energy.drop(index='UNASSIGNED', errors='ignore')
+    features = json.loads((data_dir/'geography/block_groups.geojson').read_text())['features']
+    ids = pd.Index([str(f['id']) for f in features])
+    if not ids.is_unique or not energy.index.sort_values().equals(ids.sort_values()):
+        raise ValueError('Block-group results and Texas7k boundaries must identify the same areas.')
+    energy = energy.loc[ids]
+    mapped = energy.mean_unserved_mwh.sum()
+    system = summary['unserved_mwh']
+    if not np.isclose(mapped + unresolved, system, rtol=1e-9, atol=1e-6):
+        raise ValueError('Block-group energy does not reconcile with statewide unserved energy.')
+
+    paths = []
+    for feature in features:
+        _, _, rings = region_paths(feature['geometry'])
+        paths.append(PlotPath.make_compound_path(*(PlotPath(r,closed=True) for r in rings)))
+    bands = 1 + np.searchsorted([0,10,100,1000], energy.mean_unserved_mwh)
+    colors = np.asarray(palette)[np.where(energy.requested_mwh > 0,bands,0)]
+    ax.add_collection(PathCollection(paths,facecolors=colors,edgecolors='none',rasterized=True))
+    ax.autoscale_view()
+    ax.invert_yaxis()
+    ax.set_aspect('equal')
+    for name,lon,lat in CITY_COORDS:
+        x,y = project([(lon,lat)])[0]
+        ax.text(x,y,name,size=7,color=INK,bbox=dict(facecolor='white',alpha=.8,edgecolor='none',pad=1))
+    return [system,mapped,unresolved]
+
+
+def service_page(pages,s,folder,data_dir=None):
+    native = s.get('transmission_case') == 'Texas7k_20210804'
+    no_data = 'No allocated demand' if native else 'Unmapped'
+    subtitle = ('Gray marks areas with no allocated demand.' if native else 'Gray indicates unmapped territory.')
+    fig=pages.page('Statewide electrical outages','Estimated unserved electrical energy allocated to Texas Census block groups. '
+        'Each area shows its ensemble-mean energy shortfall over the simulation window. '+subtitle)
+    ax=fig.add_axes([.10,.31,.80,.48])
+    palette=['#d8d8da','#e3efec','#abd3c7','#58a99a','#147d77','#164e5a']
+    labels=[no_data,'Zero','>0–10','>10–100','>100–1,000','>1,000']
+    totals = texas7k_block_groups(ax,folder,data_dir,s,palette) if native else legacy_block_groups(ax,folder,palette)
+    ax.axis('off')
     fig.legend([Patch(color=c) for c in palette],labels,loc='center',bbox_to_anchor=(.5,.292),
                ncol=3,frameon=False,fontsize=8,title='Unserved energy (MWh)')
     heading(fig,.206,'Mapped and unresolved energy')
     table(fig,[.08,.116,.84,.065],['System','Mapped by territory','Unresolved'],
-          [[f'{number(mapped[k])} MWh' for k in ('system_mwh','geographic_mwh','unresolved_mwh')]])
-    paragraph(fig,.091,'The interactive service map and its interval tables are saved alongside this PDF.')
+          [[f'{number(value)} MWh' for value in totals]])
+    paragraph(fig,.091,'Block-group totals include distribution and direct transmission loads.' if native
+              else 'The interactive service map and its interval tables are saved alongside this PDF.')
     pages.save(fig)
 
 
@@ -191,8 +235,8 @@ def workflow_page(pages, s, hazard):
         ax = fig.add_axes([.055,.17,.89,.59])
         ax.imshow(imread(ROOT/'report_figures'/f'{hazard}_workflow.png'))
         ax.axis('off')
-        caption = ('Study workflow. The figure illustrates the 30 m Houston flood example and alternative fragilities. '
-                   'Section 2 identifies the inputs for this run.' if hazard == 'flood' else
+        caption = ('The diagram uses the 2K Houston flood example to illustrate the workflow. '
+                   'Section 2 gives the hazard inputs for this run, and section 3 shows its selected fragility.' if hazard == 'flood' else
                    'Study workflow. The structural wind analysis shown at the right is performed offline. '
                    'The simulator uses the resulting tower curves or supplied circuit probabilities.')
         paragraph(fig,.145,caption)
@@ -591,6 +635,59 @@ def damage_page(pages,groups,draws,s,stage,weights=None):
     return counts
 
 
+
+def houston_customer_page(pages, folder, data_dir, rows, stage):
+    from houston_customer_report import customer_intervals, matched_doe_reports, DOE_ARCHIVE, HARC_SOURCE
+    from matplotlib.dates import AutoDateLocator, DateFormatter
+
+    intervals = customer_intervals(folder, data_dir, rows)
+    if intervals is None:
+        return
+    matches = matched_doe_reports(intervals)
+    intervals.to_csv(stage/'Houston customer outages by interval.csv', index=False)
+    matches.to_csv(stage/'DOE CenterPoint customer outage comparison.csv', index=False)
+
+    fig = pages.page('Houston customer outages',
+                     'Estimated customer accounts without power across 198 Houston-area ZIP codes, compared with '
+                     'CenterPoint outages reported by the U.S. Department of Energy during the run window.')
+    ax = axis(fig, [.15,.60,.75,.19], 'Customer accounts out')
+    start, end = intervals.start_houston.iloc[0], intervals.end_houston.iloc[-1]
+    times = [*intervals.start_houston, end]
+    values = intervals.estimated_customers_out.to_numpy()
+    ax.step(times, np.r_[values, values[-1]], where='post', color=TEAL, lw=1.9, label='Simulation estimate')
+    if not matches.empty:
+        ax.scatter(matches.snapshot_houston, matches.reported_customers_out, color=ORANGE, s=23, marker='D',
+                   zorder=4, label='CenterPoint reported by DOE')
+    ax.set_xlim(start, end)
+    ax.set_ylim(bottom=0, top=max(1, ax.get_ylim()[1]))
+    ax.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+    ax.xaxis.set_major_locator(AutoDateLocator(tz=start.tz, minticks=3, maxticks=6))
+    ax.xaxis.set_major_formatter(DateFormatter('%b %d\n%H:%M', tz=start.tz))
+    ax.set_xlabel('Houston local time', fontsize=9)
+    ax.legend(frameon=False, fontsize=8)
+    heading(fig,.505,'CenterPoint reports within the simulated period')
+    if len(matches):
+        def count(value):
+            return f'{value:,.0f}' if pd.notna(value) else 'Unavailable'
+        cells = [[f'#{r.report_number}', r.snapshot_houston.strftime('%b %d, %H:%M %Z'),
+                  f'{r.reported_customers_out:,}', count(r.estimated_customers_out), count(r.estimated_minus_reported)]
+                 for r in matches.itertuples()]
+        height = .019 * (len(cells) + 1)
+        t = table(fig, [.08,.479-height,.84,height], ['DOE report','Houston time','Reported','Estimated','Est. − reported'],
+                  cells, [.15,.29,.17,.18,.21])
+        for i, url in enumerate(matches.source_url, start=1):
+            t[i, 0].get_text().set_url(url)
+    else:
+        paragraph(fig,.46,'No bundled DOE CenterPoint snapshot falls inside this run. The reference series spans '
+                  'August 26 through September 1, 2017.')
+    paragraph(fig,.16,'Each ZIP’s modeled share of demand unserved is multiplied by its 2017 customer count. '
+              'The estimates use total electrical shortfall in each dispatch interval. DOE reports count customers '
+              'interrupted across CenterPoint’s territory from all storm causes, including distribution outages.')
+    fig.text(.08,.085,'DOE Harvey situation reports', url=DOE_ARCHIVE, color=TEAL, size=8.5)
+    fig.text(.48,.085,'HARC / CenterPoint ZIP account data', url=HARC_SOURCE, color=TEAL, size=8.5)
+    pages.save(fig)
+
+
 def performance_page(pages,s,rows,draws,traces,weights=None):
     if 'flood_attribution' in s:
         reference = s['flood_attribution']['reference']
@@ -654,6 +751,15 @@ def performance_page(pages,s,rows,draws,traces,weights=None):
 
 
 def houston_results(folder,s,rows,data_dir):
+    if s.get('transmission_case') == 'Texas7k_20210804':
+        # Daily feeder-service rows split dispatch intervals at Houston midnight.
+        daily = pd.read_csv(folder/'Houston ZIP feeder service.csv',dtype={'zip':str})
+        summary = daily.groupby('zip')[['requested_mwh','unserved_mwh']].sum()
+        summary = summary.loc[summary.requested_mwh > 0].copy()
+        summary['unserved_pct'] = 100 * summary.unserved_mwh / summary.requested_mwh
+        daily = daily.rename(columns={'transferred_customer_outage_pct':'estimated_customer_outage_pct'})
+        return zip_customer_statistics(summary,daily)
+
     from houston_flood_estimator import zip_weights
     buses = pd.read_csv(data_dir/'buses.csv').set_index('bus')
     with np.load(folder/'grid_results.npz') as grid:
@@ -670,23 +776,28 @@ def houston_results(folder,s,rows,data_dir):
     supported = requested > 0
     summary = pd.DataFrame({'zip':zips[supported].astype(str),'requested_mwh':requested[supported],
                             'unserved_mwh':lost[supported],'unserved_pct':100*lost[supported]/requested[supported]}).set_index('zip')
-    stats = pd.DataFrame()
+    current = pd.DataFrame()
     if s.get('zip_estimates') == 'Houston ZIP outage estimates.csv':
         current = pd.read_csv(folder/s['zip_estimates'],dtype={'zip':str})
-        if not current.empty:
-            if 'houston_date' not in current:
-                current['houston_date'] = '2017-08-27'
-                current['hours_covered'] = 19
-            stats = current.groupby('houston_date').agg(mean_rate=('estimated_customer_outage_pct','mean'),
-                hours=('hours_covered','first'),zips=('zip','nunique'),above_five=('estimated_customer_outage_pct',lambda x:(x>=5).sum()))
-            date = stats.mean_rate.idxmax()
-            selected = current.loc[current.houston_date.eq(date)].set_index('zip')
-            summary['estimated_customer_outage_pct'] = selected.estimated_customer_outage_pct
-            summary['customer_estimate_local_date'] = date
+        if 'houston_date' not in current:
+            current['houston_date'] = '2017-08-27'
+            current['hours_covered'] = 19
+    return zip_customer_statistics(summary,current)
+
+
+def zip_customer_statistics(summary,current):
+    stats = pd.DataFrame()
+    if not current.empty and 'estimated_customer_outage_pct' in current:
+        stats = current.groupby('houston_date').agg(mean_rate=('estimated_customer_outage_pct','mean'),
+            hours=('hours_covered','first'),zips=('zip','nunique'),above_five=('estimated_customer_outage_pct',lambda x:(x>=5).sum()))
+        date = stats.mean_rate.idxmax()
+        selected = current.loc[current.houston_date.eq(date)].set_index('zip')
+        summary['estimated_customer_outage_pct'] = selected.estimated_customer_outage_pct
+        summary['customer_estimate_local_date'] = date
     return summary.sort_index(),stats
 
 
-def zip_map(pages,results,stats):
+def zip_map(pages,results,stats,*,feeder_service=False,transferred_fit=False):
     have_rates = not stats.empty
     fig = pages.page('Houston outages by ZIP code',
         'Customer outage estimates give the percentage of accounts without power. Electrical outage estimates '
@@ -727,10 +838,12 @@ def zip_map(pages,results,stats):
                   f'The unweighted mean was {row.mean_rate:.2f}% across {int(row.zips)} ZIPs. '
                   f'{int(row.above_five)} ZIPs reached 5%. The following tables list individual ZIP results.')
     else:
-        paragraph(fig,.244,'This window has no event-specific customer estimate. The map and following tables '
-                  'show each ZIP’s electrical shortfall from the current simulation.')
-    paragraph(fig,.135,'Boundaries: Houston Advanced Research Center and CenterPoint Energy. The map colors use '
-              'the current simulation. Detailed results appear in Houston ZIP electrical outages.csv.')
+        paragraph(fig,.244,'The map and following tables show each ZIP’s electrical shortfall from the current simulation.')
+    geography_note = ('ZIP electrical losses cover modeled distribution-feeder demand. ' if feeder_service else '')
+    if transferred_fit:
+        geography_note += 'Customer estimates use coefficients transferred from the 2,000-bus model. '
+    paragraph(fig,.17,geography_note+'Boundaries supplied by Houston Advanced Research Center and CenterPoint Energy. '
+              'Detailed results appear in Houston ZIP electrical outages.csv.')
     pages.save(fig)
 
     if len(stats)>1:
@@ -753,9 +866,10 @@ def zip_map(pages,results,stats):
     page_size=90
     for first in range(0,len(results),page_size):
         part=results.iloc[first:first+page_size]
-        note=('Grid loss is percent of requested energy unserved over the entire run. '
-              + (f'Customers is the estimated percent of accounts out on {date} ({int(row.hours)} local hours).'
-                 if have_rates else 'The current run supplies electrical losses only.'))
+        demand_label = 'requested feeder energy' if feeder_service else 'requested energy'
+        note=f'Grid loss is percent of {demand_label} unserved over the entire run.'
+        if have_rates:
+            note += f' Customers is the estimated percent of accounts out on {date} ({int(row.hours)} local hours).'
         fig=pages.page(f'Houston ZIP detail  ·  {part.index[0]}–{part.index[-1]}',note)
         for k in range(3):
             group=part.iloc[k*30:(k+1)*30]
@@ -785,6 +899,48 @@ def wind_assets(folder,data_dir):
         represented = inventory.loc[inventory.sample_count>0,keys]
         circuits=circuits.merge(represented,on=keys,validate='one_to_one')
     return circuits
+
+
+def texas7k_network_maps(pages,folder,stage,data_dir,s,maps,stations,circuits,counts):
+    from statewide_hazard_overlay import display_routes, overlay_pages
+    from statewide_damage_map import damage_map_pages
+
+    report_outputs = []
+    overlays = {}
+    route_features = json.loads((data_dir/'transmission_routes.geojson').read_text())['features']
+    routes = display_routes(route_features)
+    for hazard,assets in [('flood',stations),('wind',circuits)]:
+        if assets is None:
+            continue
+        if hazard not in maps:
+            overlays[hazard] = dict(status='No geographic field supplied. Supply --'+hazard+'-grid to plot the overlay.')
+            continue
+        try:
+            figures = overlay_pages(pages,maps[hazard],hazard,s,routes,stage)
+        except ModuleNotFoundError as error:
+            if error.name!='rasterio':
+                raise
+            # Pre-overlay raster archives contain native coordinates only.
+            # Reuse the last rendered figures during a base-installation rebuild.
+            figures = s.get('statewide_hazard_overlays',{}).get(hazard,{}).get('figures',[])
+            if not figures or not all((folder/name).is_file() for name in figures):
+                overlays[hazard] = dict(status='Install requirements-maps.txt to plot this older raster archive.')
+                continue
+            for name in figures:
+                fig = Figure(figsize=(11,8.5),facecolor='white')
+                ax = fig.add_axes([0,0,1,1])
+                ax.imshow(imread(folder/name))
+                ax.set_axis_off()
+                pages.index += 1
+                pages.save(fig)
+        report_outputs.extend(stage/name for name in figures if (stage/name).is_file())
+        overlays[hazard] = dict(figures=figures, source_archive=maps[hazard].name)
+    s['statewide_hazard_overlays'] = overlays
+    damage_maps = damage_map_pages(pages,stage,folder,data_dir,s,routes,route_features,
+                                   stations,circuits,counts,FLOOD_MODEL_NAMES.get(s.get('fragility')))
+    s['statewide_facility_damage_maps'] = damage_maps
+    report_outputs.extend(stage/item['figure'] for item in damage_maps.values() if 'figure' in item)
+    return report_outputs
 
 
 def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, refresh_geography=False):
@@ -824,9 +980,10 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
                 from statewide_outages import ensure_maximum_outage
                 ensure_maximum_outage(folder,s)
         maps = {}
-        texas_overlay = (s.get('transmission_case')=='Texas7k_20210804' and
-                         not s.get('grid_only', 'connection_map' not in s and 'zip_figure' not in geography)
-                         and (data_dir/'transmission_routes.geojson').is_file())
+        texas7k = s.get('transmission_case') == 'Texas7k_20210804'
+        has_network_maps = 'connection_map' in s or 'zip_figure' in geography or 'houston_delivery_map' in s
+        mapped_texas7k = texas7k and not s.get('grid_only', not has_network_maps)
+        texas_overlay = mapped_texas7k and (data_dir/'transmission_routes.geojson').is_file()
         for hazard,active in [('flood',flood),('wind',wind)]:
             source=(map_sources or {}).get(hazard)
             if source and not active:
@@ -847,49 +1004,14 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
             label=f"{s['case'].capitalize()}   /   {s['model'].upper()}   /   {s['solver']}   /   {s['hours']} hours   /   {s['realizations']} damage histories"
             if s.get('draw') is not None:
                 label+=f"   /   diagnostic draw {s['draw']}"
-            if s.get('transmission_case')=='Texas7k_20210804':
+            if texas7k:
                 label = 'Texas7k   /   '+label
             pages=Pages(pdf,label)
             pages.section=SECTIONS[0]
-            for hazard in (['flood','wind'] if flood and wind else [s['case']]):
-                if s.get('transmission_case')=='Texas7k_20210804' and hazard!='intact':
-                    from texas7k_service import workflow_page as texas_workflow
-                    texas_workflow(pages,folder,data_dir,s,hazard)
-                else:
-                    workflow_page(pages,s,hazard)
+            hazards = ['flood','wind'] if flood and wind else [s['case']]
+            for hazard in hazards:
+                workflow_page(pages,s,hazard)
             pages.section=SECTIONS[1]
-            if texas_overlay and (flood or wind):
-                from statewide_hazard_overlay import display_routes, overlay_pages
-                overlays = {}
-                route_features = json.loads((data_dir/'transmission_routes.geojson').read_text())['features']
-                routes = display_routes(route_features)
-                for hazard,active in [('flood',flood),('wind',wind)]:
-                    if not active:
-                        continue
-                    if hazard not in maps:
-                        overlays[hazard] = dict(status='No geographic field supplied. Supply --'+hazard+'-grid to plot the overlay.')
-                        continue
-                    try:
-                        figures = overlay_pages(pages,maps[hazard],hazard,s,routes,stage)
-                    except ModuleNotFoundError as error:
-                        if error.name!='rasterio':
-                            raise
-                        # Pre-overlay raster archives contain native coordinates only.
-                        # Reuse the last rendered figures during a base-installation rebuild.
-                        figures = s.get('statewide_hazard_overlays',{}).get(hazard,{}).get('figures',[])
-                        if not figures or not all((folder/name).is_file() for name in figures):
-                            overlays[hazard] = dict(status='Install requirements-maps.txt to plot this older raster archive.')
-                            continue
-                        for name in figures:
-                            fig = Figure(figsize=(11,8.5),facecolor='white')
-                            ax = fig.add_axes([0,0,1,1])
-                            ax.imshow(imread(folder/name))
-                            ax.set_axis_off()
-                            pages.index += 1
-                            pages.save(fig)
-                    report_outputs.extend(stage/name for name in figures if (stage/name).is_file())
-                    overlays[hazard] = dict(figures=figures, source_archive=maps[hazard].name)
-                s['statewide_hazard_overlays'] = overlays
             hazard_page(pages,s,rows,stations,circuits,data_dir,folder,maps)
             pages.section=SECTIONS[2]
             groups=[]
@@ -907,19 +1029,32 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
             if groups:
                 s['facility_probability_counts'] = dict(figure=PROBABILITY_FIGURE,table=PROBABILITY_TABLE)
                 report_outputs.append(stage/PROBABILITY_FIGURE)
-                if texas_overlay:
-                    from statewide_damage_map import damage_map_pages
-                    damage_maps = damage_map_pages(pages,stage,folder,data_dir,s,routes,route_features,
-                                                   stations,circuits,counts,FLOOD_MODEL_NAMES.get(s.get('fragility')))
-                    s['statewide_facility_damage_maps'] = damage_maps
-                    report_outputs.extend(stage/item['figure'] for item in damage_maps.values() if 'figure' in item)
             pages.section=SECTIONS[4]
             performance_page(pages,s,rows,draws,traces,weights)
+            houston_customer_page(pages,folder,data_dir,rows,stage)
             daily=timing_page(pages,s,rows)
             daily.index.name='elapsed_day_zero_based'
             daily.to_csv(stage/'daily_energy.csv')
-            if s.get('transmission_case')=='Texas7k_20210804':
-                from texas7k_service import report_page
+            if s.get('service_map') or (mapped_texas7k and 'block_group' in geography.get('files',{})):
+                service_page(pages,s,folder,data_dir)
+            if s.get('service_map') or (mapped_texas7k and (folder/'Houston ZIP feeder service.csv').is_file()):
+                zips,stats=houston_results(folder,s,rows,data_dir)
+                zips.to_csv(stage/'Houston ZIP electrical outages.csv')
+                zip_map(pages,zips,stats,feeder_service=texas7k,
+                        transferred_fit=s.get('customer_estimator') == 'Transferred 2,000-bus coefficients')
+            elif not texas7k:
+                fig=pages.page('Geographic outage reporting','Grid-only mode reports systemwide electrical performance. '
+                               'Run without --grid-only on the bundled grid to include the Texas map and Houston ZIP estimates.')
+                pages.save(fig)
+            if texas7k:
+                from texas7k_service import report_page, workflow_page as feeder_workflow
+                pages.section = 'Appendix  ·  Texas7k network results'
+                for hazard in hazards:
+                    if hazard != 'intact':
+                        feeder_workflow(pages,folder,data_dir,s,hazard)
+                if texas_overlay and groups:
+                    report_outputs.extend(texas7k_network_maps(
+                        pages,folder,stage,data_dir,s,maps,stations,circuits,counts))
                 report_page(pages,folder,s)
                 if 'zip_figure' in geography:
                     fig = Figure(figsize=(11, 8.5), facecolor='white')
@@ -930,15 +1065,6 @@ def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, 
                     fig.text(.06,.045,pages.settings,size=8,color=GRAY)
                     fig.text(.94,.045,str(pages.index),ha='right',size=8,color=GRAY)
                     pages.save(fig)
-            elif s.get('service_map'):
-                service_page(pages,s,folder)
-                zips,stats=houston_results(folder,s,rows,data_dir)
-                zips.to_csv(stage/'Houston ZIP electrical outages.csv')
-                zip_map(pages,zips,stats)
-            else:
-                fig=pages.page('Geographic outage reporting','Grid-only mode reports systemwide electrical performance. '
-                               'Run without --grid-only on the bundled grid to include the Texas map and Houston ZIP estimates.')
-                pages.save(fig)
         if refresh_geography and ('files' in geography or 'statewide_hazard_overlays' in s or groups):
             (stage/'summary.json').write_text(json.dumps(s,indent=2)+'\n')
             report_outputs.append(stage/'summary.json')

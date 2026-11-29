@@ -1,5 +1,8 @@
 """Keep the native-cell peak hazard over the reported simulation window."""
+import hashlib
 import json
+import shutil
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +49,29 @@ def cell_edges(centres):
 
 def map_name(hazard):
     return f'{hazard.capitalize()} hazard map.npz'
+
+
+def reuse_prepared_flood_map(source, start, hours, stage):
+    """Reuse a native flood grid paired with this station table and reporting window."""
+    stamp = pd.to_datetime(start, utc=True).strftime('%Y%m%dT%H%M%SZ')
+    archive = source.parent/(source.stem+'.maps')/f'{stamp}_{hours}h.npz'
+    if not archive.is_file():
+        return
+    digest = hashlib.sha256()
+    with source.open('rb') as stream:
+        for part in iter(lambda: stream.read(1024*1024), b''):
+            digest.update(part)
+    with np.load(archive, allow_pickle=False) as saved:
+        if str(saved['station_input_sha256']) != digest.hexdigest():
+            warnings.warn(f'{archive.name} was prepared for different station input data. '
+                          'Supply a matching --flood-grid to include the full flood map.', stacklevel=2)
+            return
+        grids = json.loads(str(saved['metadata']))
+        if not grids or any(grid['field'] != 'depth_m' or grid['hours'] != hours or
+                            pd.to_datetime(grid['start_utc'], utc=True) != pd.to_datetime(start, utc=True)
+                            for grid in grids):
+            raise ValueError(f'{archive.name} does not match the requested flood field and study window.')
+    shutil.copyfile(archive, stage/map_name('flood'))
 
 
 def hazard_classes(field, values):
@@ -166,6 +192,8 @@ def build_hazard_map(path,hazard,summary,stage,variable=None,*,companion=False,t
     elif is_prepared(path,hazard):
         if companion:
             raise ValueError('Supply a geographic source for the companion hazard map.')
+        if hazard == 'flood':
+            reuse_prepared_flood_map(path,start,hours,stage)
         return
     else:
         table=pd.read_csv(path)
