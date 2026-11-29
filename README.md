@@ -8,7 +8,7 @@ The simulation measures power delivered to the distribution connections. At a bu
 
 Figure 1 shows substations as copper dots over the corrected routes and remaining straight connections. Dots coincide where substations share coordinates. Labeled diamonds mark cities. [Open Figure 1 (PDF)](Texas7k%20statewide%20transmission%20routes.pdf)
 
-The 2,000-bus correction was applied to the endpoints and nominal voltages of all 7,173 Texas7k line circuits. It selected 1,591 mapped corridor proxies, retained 5,578 straight connections, and recorded four co-located circuits as points. The geographic search uses the archived HIFLD transmission layer, a 5 km endpoint search, at least 80% mapped length and a maximum route length of three times the direct distance. The selected paths are geographic estimates for the synthetic grid. [GIS routes](texas7k_data/transmission_routes.geojson) · [Coverage and method](texas7k_data/transmission_route_summary.json)
+The straight line correction was applied to the endpoints and nominal voltages of all 7,173 Texas7k line circuits based on HIFLD transmission data. It selected 1,591 mapped corridor proxies, retained 5,578 straight connections, and recorded four co-located circuits as points. The selected paths are geographic estimates for the synthetic grid. [GIS routes](texas7k_data/transmission_routes.geojson) · [Coverage and method](texas7k_data/transmission_route_summary.json)
 
 Raw geographic wind inputs sample these routes with the existing support count per circuit and the local direction of each segment. The Houston flood-only model samples depth at stations and dispatches on the electrical network.
 
