@@ -61,6 +61,19 @@ python simulate.py --model dc --hours 72 --dispatch-minutes 180 --sampling rando
 
 Storm runs sample 200 damage histories by default. Use `--draw 1` for a single diagnostic history. Flood failures disconnect the station’s buses, incident branches and local generation. Wind failures disable individual circuits. Use `--wind-rule threshold-0.5` to reproduce the deterministic circuit-failure rule. A fixed threshold for each asset and draw makes its failures persistent. The default start is August 25, 2017 at 00:00 UTC.
 
+### Runtime on the 7K Houston flood case
+
+Both models used the same 30 m Hurricane Harvey flood depths and linear whole-station fragility on the Texas7k grid. The benchmark covered 72 simulated hours starting August 25, 2017 at 00:00 UTC, with 200 randomized Latin hypercube draws and 24 three-hour dispatch intervals. Each model also solved a matched flood-free baseline.
+
+| Model | Solver configuration | Total elapsed time |
+|---|---|---:|
+| DC power flow | HiGHS, 8 worker processes | 18 min 06 sec |
+| Base-case unit commitment (SCUC) | CPLEX, 6 worker processes | 3 hr 24 min 40 sec |
+
+With these worker counts, SCUC took **11.3 times as long** as DC power flow. The DC timing covers a fresh run through report generation. The SCUC timing covers the original launch through completion, including one checkpoint restart. The resumed dispatch took 1 hr 21 min 25 sec and reused 1,290 previously solved scheduling windows.
+
+This branch provides DC power flow. The SCUC benchmark used the full Texas7k simulator.
+
 ## Flood-attributable outage
 
 Flood and combined runs pair each draw with a flood-free dispatch at the same demand and with the same wind damage. A flood-only reference uses the intact grid. When wind is also present, its outages occur in both histories.
