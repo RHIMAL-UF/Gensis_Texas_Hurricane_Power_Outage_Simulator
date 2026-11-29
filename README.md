@@ -74,6 +74,24 @@ With these worker counts, SCUC took **11.3 times as long** as DC power flow. The
 
 This branch provides DC power flow. The SCUC benchmark used the full Texas7k simulator.
 
+### 192-hour Houston flood outage and runtime comparison
+
+The 192-hour benchmark extended the same 30 m Houston flood case from August 25, 2017 at 00:00 UTC through September 2 at 00:00 UTC. Both models used linear whole-station fragility, the same 200 randomized Latin hypercube damage draws (seed `20261124`), and 64 three-hour dispatch intervals. The statewide figures measure flood-attributable outages. Both flood-free baselines had zero unserved energy.
+
+| 192-hour result | DC power flow (HiGHS) | Base-case SCUC (CPLEX, full simulator) |
+|---|---:|---:|
+| Mean statewide unserved energy | 77.44 GWh | 77.87 GWh |
+| 5th–95th percentile of unserved energy across draws | 41.34–124.71 GWh | 41.47–125.82 GWh |
+| Peak of the mean statewide outage | 688.2 MW | 703.3 MW |
+| First three-hour interval at peak (hours from start) | 135–138 | 111–114 |
+| Peak estimated Houston customer accounts without power | 71,579 | 72,306 |
+| Worker processes | 2 | 8 |
+| Elapsed runtime | 2 hr 36 min 08 sec from launch | 6 hr 54 min 22 sec from checkpoint restart |
+
+SCUC estimated **0.43 GWh more unserved energy (+0.55%)** over the event. Its mean outage peaked 24 hours earlier and 15.1 MW higher. The runs used identical station damage histories across all 12,800 draw-intervals.
+
+The models ran concurrently. DC started with an empty cache, and its elapsed time includes report generation from the saved dispatch solutions. **SCUC resumed from the 72-hour checkpoint**. Its elapsed time covers restoring 2,354 scheduling windows, solving 8,040 new windows for the remaining 120 hours, and generating the full 192-hour report. The time previously spent computing the first 72 hours is excluded from that runtime.
+
 ## Flood-attributable outage
 
 Flood and combined runs pair each draw with a flood-free dispatch at the same demand and with the same wind damage. A flood-only reference uses the intact grid. When wind is also present, its outages occur in both histories.
