@@ -9,9 +9,18 @@ DEFAULT_CASE = Path(__file__).resolve().parent/'texas7k_data'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', choices=['dc'], default='dc', help='DC power flow dispatch.')
+    parser.add_argument('--model', choices=['dc','scuc'], default='dc',
+                        help='Use DC dispatch (default) or unit commitment with CPLEX.')
+    parser.add_argument('--scuc-security',choices=['base-case','n-1'],
+                        help='Use the realized grid (default: base-case), or check one additional transmission or generator outage (n-1).')
+    parser.add_argument('--reserve-response-minutes',type=float,
+                        help='Select N-1 and set its reserve response time in minutes (default for N-1: 10).')
+    parser.add_argument('--scuc-workers',type=int,default=1,
+                        help='Local processes for distinct draw schedules. Parallel workers each use one CPLEX thread.')
+    parser.add_argument('--scuc-checkpoint',type=Path,
+                        help='Save verified SCUC windows to this file for reuse if the run is interrupted.')
     parser.add_argument('--solver', type=str.lower, choices=['highs','cplex'],
-                        help='Linear optimization solver for DC dispatch (default HiGHS).')
+                        help='SCUC requires CPLEX. DC defaults to HiGHS and also supports CPLEX.')
     parser.add_argument('--dispatch-minutes', type=int, choices=[15,60,180],
                         help='Dispatch interval. Texas7k defaults to 60 minutes. The legacy grid defaults to 180.')
     parser.add_argument('--hours',type=int,default=192,help='Duration in whole hours (default 192)')
@@ -52,6 +61,11 @@ def main():
         parser.add_argument(f'--{hazard}-grid',type=Path,help='Companion geographic field for the report map')
         parser.add_argument(f'--{hazard}-grid-variable',help='Variable name for a companion NetCDF field')
     args = parser.parse_args()
+    texas7k = (args.data/'load_interfaces.csv').is_file()
+    if args.scuc_workers<1 or (args.model!='scuc' and (args.scuc_workers!=1 or args.scuc_checkpoint is not None)):
+        parser.error('Worker and checkpoint options require SCUC and a positive worker count.')
+    if args.model!='scuc' and (args.scuc_security is not None or args.reserve_response_minutes is not None):
+        parser.error('Contingency security options apply only to SCUC.')
     if args.seed < 0:
         parser.error('--seed must be a nonnegative integer.')
     if args.wind_intensity=='mean-10m' and (not args.wind or args.wind.suffix.lower() not in ('.nc','.nc4','.cdf')):
@@ -67,7 +81,6 @@ def main():
     if args.case is None:
         args.case = ('combined' if args.flood and args.wind else 'flood' if args.flood
                      else 'wind' if args.wind else 'intact')
-    texas7k = (args.data/'load_interfaces.csv').is_file()
     if args.sampling is None:
         args.sampling = 'lhs' if texas7k else 'random'
     stochastic = args.case in ('flood','combined') or (args.case=='wind' and args.wind_rule=='sampled')
@@ -102,11 +115,13 @@ def main():
         from ensemble import STATION_DRAW_FILE, solve_run
         from estimators import control_variate_damage
         from run_report import write_report
-        from solver_backends import check_solver, resolve_solver
+        from solver_backends import check_solver, resolve_solver, resolve_scuc_security
     except ImportError as error:
         parser.exit(2,f'Missing software ({error}). Follow Install in README.md.\n')
     try:
         args.solver = resolve_solver(args.model,args.solver)
+        if args.model=='scuc':
+            args.scuc_security = resolve_scuc_security(args.scuc_security,args.reserve_response_minutes)
     except ValueError as error:
         parser.error(str(error))
     if args.design is not None and (not texas7k or args.fragility!='two-bay'):
@@ -125,7 +140,7 @@ def main():
     if texas7k and args.wind and not args.check:
         assignment['tower_detail'] = {}
     try:
-        grid, blocks, starts, hourly = read_case(args.data,args.hours,args.case,args.draw,args.flood,args.wind,args.start_utc, fragility=args.fragility, include_depths=True, assignment=assignment)
+        grid, blocks, starts, hourly = read_case(args.data,args.hours,args.case,args.draw,args.flood,args.wind,args.start_utc, fragility=args.fragility, include_depths=True, assignment=assignment, model=args.model)
     except (ValueError,KeyError,OSError,AttributeError) as error:
         parser.exit(2,f'Input check failed: {error}\n')
     buses,gen,lines,_,_ = grid
@@ -149,6 +164,8 @@ def main():
     realizations = max(len(np.atleast_2d(mask)) for mask in blocks[0][1:])
     draw_label = f'  |  {args.fragility}  |  {realizations} realization(s)' if args.fragility else f'  |  {realizations} realization(s)'
     print(f'{args.model.upper()}  |  {args.solver}  |  {args.hours} hours  |  {args.dispatch_minutes}-minute dispatch  |  {args.case}{draw_label}  |  {sampling_method}',flush=True)
+    if args.model=='scuc':
+        print(f'SCUC security: {args.scuc_security}',flush=True)
     print(f'{len(buses)} buses, {len(gen)} generators, {len(lines)} lines. Input check passed.',flush=True)
     if args.check:
         if geography is not None:
@@ -175,10 +192,11 @@ def main():
         if geography is not None:
             geography.stage = stage
         dispatch_start = perf_counter()
-        table, shedding, generation, _, traces = solve_run(
+        table, shedding, generation, commitments, traces = solve_run(
             grid,blocks,starts,args.model,args.solver,args.draw, station_output=stage/STATION_DRAW_FILE,
             likelihood_ratios=sampling_info['likelihood_weights'], geographic_output=geography,
-            flood_attribution=args.case in ('flood','combined'))
+            scuc_security=args.scuc_security,response_minutes=args.reserve_response_minutes,
+            workers=args.scuc_workers,checkpoint=args.scuc_checkpoint,flood_attribution=args.case in ('flood','combined'))
         dispatch_seconds = perf_counter()-dispatch_start
         draws = traces.groupby('draw').agg(unserved_mwh=('unserved_mwh','sum'),
             peak_unserved_mw=('unserved_mw','max'), final_failed_stations=('flood_failed_stations','last'),
@@ -194,6 +212,11 @@ def main():
         traces.to_csv(stage/'draw_intervals.csv',index=False)
         pd.DataFrame(table).to_csv(stage/'intervals.csv',index=False)
         arrays = dict(bus_ids=buses.bus.to_numpy(),unserved_mw=shedding,generator_mw=generation)
+        if commitments:
+            if realizations==1:
+                arrays['commitment'] = np.asarray(commitments,dtype=bool)
+            else:
+                arrays['commitment_fraction'] = np.asarray(commitments)
         np.savez_compressed(stage/'grid_results.npz',**arrays)
         energy = sum(r['unserved_mwh'] for r in table)
         summary = dict(dispatch_minutes=args.dispatch_minutes,dispatch_wall_seconds=dispatch_seconds,model=args.model,solver=args.solver,case=args.case,hours=args.hours,
@@ -208,7 +231,13 @@ def main():
                 reference='same wind damage without flooding' if args.case=='combined' else 'intact grid',
                 mean_flood_attributable_mwh=float(draws.normalized_weight @ draws.flood_attributable_mwh),
                 mean_flood_free_unserved_mwh=float(draws.normalized_weight @ draws.flood_free_unserved_mwh))
+        if args.model=='scuc':
+            summary['damage_lookahead'] = 'Use currently realized damage with forecast demand in the next interval.'
         summary['grid_only'] = args.grid_only
+        if args.model=='scuc':
+            summary['scuc_security'] = traces.attrs['scuc_security']
+            if 'scuc_execution' in traces.attrs:
+                summary['scuc_execution'] = traces.attrs['scuc_execution']
         summary['sampling_design'] = sampling_info['design']
         if sampling_method=='importance' and args.draw is None:
             summary['importance_effective_sample_size'] = float(1. / (draws.normalized_weight @ draws.normalized_weight))

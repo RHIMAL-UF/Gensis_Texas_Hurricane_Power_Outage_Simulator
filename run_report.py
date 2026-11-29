@@ -243,7 +243,7 @@ def workflow_page(pages, s, hazard):
     else:
         heading(fig,.69,'From demand to delivered electricity')
         paragraph(fig,.63,'Grid inputs describe demand at each bus, generator capacity and transmission limits. '
-                  'DC dispatch uses the surviving network to estimate deliverable power at each interval.')
+                  'DC dispatch solves each interval separately. SCUC also schedules generator starts, stops and output across intervals.')
         heading(fig,.45,'What the results measure')
         paragraph(fig,.39,'Electrical shortfall is the power the grid cannot deliver. The simulator integrates '
                   'shortfall over time to calculate unserved energy and allocates it to supported service areas.')
@@ -354,13 +354,20 @@ def hazard_page(pages,s,rows,stations,circuits,data_dir,folder,maps):
     end = start + pd.Timedelta(hours=s['hours'])
     fig = pages.page('Storm inputs and study window',
         f'{start:%d %b %Y, %H:%M} to {end:%d %b %Y, %H:%M} UTC. ' +
-        'DC dispatch estimates deliverable power by solving each interval independently.')
+        ('SCUC uses DC flows and schedules generator commitment, output and ramping across intervals.'
+         if s['model']=='scuc' else 'DC dispatch gives a fast approximation of deliverable power by solving each interval independently.'))
     def filename(key):
         return '\n'.join(textwrap.wrap(inputs.get(key) or 'None applied', 54))
     with np.load(folder/'grid_results.npz') as grid:
         buses, generators = len(grid['bus_ids']), grid['generator_mw'].shape[1]
     branches = len(pd.read_csv(data_dir/'lines.csv',usecols=['circuit']))
     model_label = f"{s['model'].upper()} / {s['solver']}"
+    if s['model']=='scuc':
+        security = s.get('scuc_security',{})
+        if security.get('mode')=='n-1':
+            model_label += f" / N−1 / {security['response_minutes']:g}-minute reserve"
+        else:
+            model_label += ' / base-case limits'
     settings = [['Scenario',s['case'].capitalize()],['Power model and solver',model_label],
                 ['Electrical network',f'{buses:,} buses / {generators:,} generators / {branches:,} branches'],
                 ['Time steps',f"{len(rows)} intervals of {rows.duration_h.iloc[0]*60:g} minutes"],['Damage histories',str(s['realizations'])],
@@ -945,8 +952,6 @@ def texas7k_network_maps(pages,folder,stage,data_dir,s,maps,stations,circuits,co
 
 def write_report(folder, s, rows, draws, traces, data_dir, map_sources=None, *, refresh_geography=False):
     """Render from saved results. Publish the finished PDF after all pages render."""
-    if s.get('model') != 'dc':
-        raise ValueError('This edition generates reports for DC dispatch results.')
     flood = s['case'] in ('flood','combined')
     wind = s['case'] in ('wind','combined')
     stations = (pd.read_csv(folder/'station_exposure.csv',float_precision='round_trip')

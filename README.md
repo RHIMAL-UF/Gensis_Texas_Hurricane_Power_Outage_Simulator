@@ -14,7 +14,7 @@ Raw geographic wind inputs sample these routes with the existing support count p
 
 ## Run the simulator
 
-Texas7k defaults to DC power flow with HiGHS. Flood and combined wind–flood runs use linear whole-station fragility by default.
+Texas7k includes DC power flow and security-constrained unit commitment (SCUC). The default is DC dispatch with HiGHS. Select `--model scuc` for unit commitment with CPLEX. Flood and combined wind–flood runs use linear whole-station fragility by default.
 
 Open a terminal in the extracted simulator folder with 64-bit Python 3.10. Install the dependencies, check the bundled grid and solver, then run a three-hour practice case using the Houston flood input.
 
@@ -26,12 +26,12 @@ python simulate.py --model dc --hours 3 --flood "Harvey inputs/houston_30m.csv" 
 
 Open `Simulation report.pdf` in `Results/practice` for the outage and damage results, or `Texas geographic outages.html` for the statewide map. Use a new output folder for each run. Omit `--output` to create a timestamped folder under `Results`.
 
-HiGHS is the default solver and is included with SciPy. To use the optional CPLEX linear solver with a licensed IBM CPLEX Studio 22.2.0 installation, run the following setup and input check.
+HiGHS comes with SciPy. For SCUC, install IBM ILOG CPLEX Optimization Studio 22.2.0 with a license that supports the full grid size. From the same Python environment, install the matching Python runtime, point it at your Studio installation, and check it against the bundled grid. DC dispatch can also use licensed CPLEX with `--model dc --solver cplex`.
 
 ```sh
 python -m pip install -r requirements-cplex.txt
 docplex config --upgrade "path to your licensed CPLEX Studio"
-python simulate.py --solver cplex --check
+python simulate.py --model scuc --check
 ```
 
 ### Choose a study
@@ -77,23 +77,29 @@ Use `--wind-rule threshold-0.5` to reproduce the historical deterministic circui
 
 ## Choosing a power system model
 
-Both models in the benchmarks use lossless DC transmission flow, balance active power at each bus, and enforce branch thermal limits. A flooded station disconnects its load, generators, and incident branches. A failed transmission circuit removes that connection. Power can reroute over the surviving network up to its ratings. The 7K model measures delivery at transmission loads and feeder connections.
+Both models use lossless DC transmission flow, balance active power at each bus, and enforce branch thermal limits. A flooded station disconnects its load, generators, and incident branches. A failed transmission circuit removes that connection. Power can reroute over the surviving network up to its ratings. The 7K model measures delivery at transmission loads and feeder connections.
 
 ### DC power flow for rapid outage screening
 
-This branch runs DC dispatch (`--model dc`), with HiGHS as its default solver. Each interval independently minimizes total unserved MW. Any available generator can supply between zero and its maximum output immediately. For the same demand and damage, this gives a lower bound on **total statewide unserved MW** before subtracting the flood-free baseline. Use DC dispatch to screen many storm scenarios or compare sampling methods.
+Select `--model dc` for DC dispatch with HiGHS. Each interval independently minimizes total unserved MW. Any available generator can supply between zero and its maximum output immediately. For the same demand and damage, this gives a lower bound on **total statewide unserved MW** before subtracting the flood-free baseline. Use DC dispatch to screen many storm scenarios or compare sampling methods.
 
 ### Base-case unit commitment for generator scheduling
 
-The SCUC benchmarks used the separate full Texas7k simulator and licensed CPLEX. Base-case unit commitment selects which generators run and their output, accounting for minimum output, ramp rates, minimum up and down times, start and stop costs, and production costs. Its objective places a high penalty on unserved energy. At each update it plans the current and next interval where available, using forecast demand and the damage known at the start. It implements the first interval and carries generator status and output forward. Use this formulation when generator operating limits matter to the outage estimate.
+Select `--model scuc` to schedule generators with CPLEX. Base-case security is the default for SCUC and was used for both Houston benchmarks. Base-case unit commitment selects which generators run and their output, accounting for minimum output, ramp rates, minimum up and down times, start and stop costs, and production costs. Its objective places a high penalty on unserved energy. At each update it plans the current and next interval where available, using forecast demand and the damage known at the start. It implements the first interval and carries generator status and output forward. Use this formulation when generator operating limits matter to the outage estimate.
 
-**Full Texas7k simulator only.** From that edition’s folder, complete the CPLEX installation above and use this command to check a one-draw Houston trial. Remove `--check` to run it.
+After the CPLEX input check above, run a single Houston flood draw on this branch with the following command.
 
 ```sh
-python simulate.py --model scuc --solver cplex --scuc-security base-case --hours 24 --dispatch-minutes 180 --flood "Harvey inputs/houston_30m.csv" --draw 1 --check
+python simulate.py --model scuc --solver cplex --scuc-security base-case --hours 24 --dispatch-minutes 180 --flood "Harvey inputs/houston_30m.csv" --draw 1 --output "Results/Houston SCUC trial"
 ```
 
-For a full-edition ensemble, omit `--draw 1`, select the study duration, and add `--scuc-workers 8 --scuc-checkpoint "checkpoints/houston.sqlite"`. Each worker can solve one independent scheduling window at a time. To resume an interrupted run, use the same grid, inputs, settings, and checkpoint path. The public branch’s optional `--solver cplex` selects CPLEX for DC dispatch.
+For the 192-hour, 200-draw Houston base-case study, use the following command.
+
+```sh
+python simulate.py --model scuc --scuc-security base-case --hours 192 --dispatch-minutes 180 --flood "Harvey inputs/houston_30m.csv" --fragility linear --sampling lhs --seed 20261124 --scuc-workers 8 --scuc-checkpoint "checkpoints/houston-192h.sqlite" --output "Results/Houston SCUC 192h"
+```
+
+Each worker solves one independent scheduling window at a time with one CPLEX thread. To resume an interrupted run, repeat the command using the same simulator version, grid, inputs, settings, and checkpoint path. To study an additional single branch or generator outage, select `--scuc-security n-1` and use a separate checkpoint and output folder.
 
 ### Runtime on the 7K Houston flood case
 
@@ -106,13 +112,11 @@ Both models used the same 30 m Hurricane Harvey flood depths and linear whole-st
 
 With these worker counts, SCUC took **11.3 times as long** as DC power flow. The DC timing covers a fresh run through report generation. The SCUC timing covers the original launch through completion, including one checkpoint restart. The resumed dispatch took 1 hr 21 min 25 sec and reused 1,290 previously solved scheduling windows.
 
-This branch provides DC power flow. The SCUC benchmark used the full Texas7k simulator.
-
 ### 192-hour Houston flood outage and runtime comparison
 
 The 192-hour benchmark extended the same 30 m Houston flood case from August 25, 2017 at 00:00 UTC through September 2 at 00:00 UTC. Both models used linear whole-station fragility, the same 200 randomized Latin hypercube damage draws (seed `20261124`), and 64 three-hour dispatch intervals. The statewide figures measure flood-attributable outages. Both flood-free baselines had zero unserved energy.
 
-| 192-hour result | DC power flow (HiGHS) | Base-case SCUC (CPLEX, full simulator) |
+| 192-hour result | DC power flow (HiGHS) | Base-case SCUC (CPLEX) |
 |---|---:|---:|
 | Mean statewide unserved energy | 77.44 GWh | 77.87 GWh |
 | 5th–95th percentile of unserved energy across draws | 41.34–124.71 GWh | 41.47–125.82 GWh |
@@ -208,7 +212,7 @@ Flood damage uses the observations effective by the start of each dispatch, incl
 |---|---|
 | `intervals.csv`, `daily_energy.csv` | Ensemble mean unserved power by dispatch interval (MW) and daily unserved energy (MWh). Multiply interval MW by its duration in hours to get MWh. |
 | `draw_intervals.csv`, `draw_totals.csv` | Statewide shortfall by draw and interval, each draw’s event total and peak, and its sampling weight. |
-| `grid_results.npz` | Bus-level unserved MW and generator output by interval, averaged across draws using the sampling weights. |
+| `grid_results.npz` | Bus-level unserved MW and generator output by interval, averaged across draws using the sampling weights. SCUC also saves generator commitment for a single draw or the weighted fraction of draws committed for each generator. |
 | `summary.json` | Run settings and event totals. `dispatch_wall_seconds` measures dispatch for that invocation. The benchmark tables above use elapsed time through report generation. |
 
 **Simulation report.pdf** follows the same five sections as the 2K edition. They cover the software workflow, hazard inputs, fragility functions, simulated asset damage and power-grid performance. For mapped runs, the performance section shows statewide unserved energy by census block group and Houston feeder shortfall by ZIP. The Houston ZIP map and detail tables use the same values saved in **Houston ZIP electrical outages.csv**. Grid loss is the share of requested feeder energy unserved over the full run. The Texas7k appendix covers the feeder connections, available hazard and damage maps, and statewide ZIP outage scenarios.
@@ -313,13 +317,13 @@ with np.load(run / "zip_draw_intervals.npz") as result:
 
 ## Package readiness
 
-From the simulator folder, run `python simulate.py --check` to check the bundled grid and HiGHS installation. Use `python check_models.py` for small DC dispatch cases and `python check_ensemble.py` for draw aggregation and the per-draw substation archive.
+From the simulator folder, run `python simulate.py --check` for the default DC inputs and `python simulate.py --model scuc --check` to check the CPLEX runtime and license on the bundled grid. Use `python check_models.py` for DC dispatch and `python check_ensemble.py` for draw aggregation and the per-draw substation archive. With licensed CPLEX, `python check_scuc_models.py` checks generator scheduling and `python check_scuc_security.py` checks contingencies and checkpoint reuse.
 
 | Requirement | Current Texas7k release |
 | --- | --- |
 | Hazard input and spatial assignment | Reads the geographic formats described above for individual and combined hazards. The original hourly Houston 1 km flood raster was checked over 192 hours against the prepared series at the 570 stations in their common footprint. |
 | Facility fragility | Three substation functions are selectable. The two-bay model is under calibration. Geographic wind runs use the original directional curves and save per-circuit results, individual modeled tower probabilities with IDs and coordinates, and counts by probability band. |
-| Dispatch | Hourly DC dispatch uses HiGHS by default and also supports CPLEX. Dispatch intervals of 15, 60 and 180 minutes are available. |
+| Dispatch | DC dispatch defaults to HiGHS. SCUC uses CPLEX with base-case or N−1 security. Both support 15-, 60- and 180-minute dispatch intervals. |
 | Sampling | Four methods are selectable for 200-draw storm runs. Randomized Latin hypercube is the Texas7k default. Run outputs retain the sampling design, seed, raw draws and weights. |
 | Outage and geography | Each draw preserves statewide, substation, block-group and ZIP electrical shortfalls. Statewide ZIP tables include per-draw event results and interval and event statistics. Both geographic layers reconcile with statewide demand and shortfall. |
 | Figures | Figure 1 shows all modeled substations and the corrected statewide transmission routes. The package also includes geographic hazard overlays, facility counts and statewide facility maps in the five failure-probability bins, the outage time series with variation, and the ZIP comparison at the interval of widest coverage. |
